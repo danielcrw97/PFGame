@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: Strike
+  m_EditorClassIdentifier: Assembly-CSharp:PFGame.Data:ActionSO
+  Guid:
+    a: 386175071
+    b: -1099817408
+    c: -247773248
+    d: 1644834535
+  ActionData:
+    ActionCost: 1
+    SelectionType: 0
+    Range: 5
+    AnimationReference:
+      m_AssetGUID: 
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0

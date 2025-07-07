@@ -1,0 +1,85 @@
+using Data;
+using NUnit.Framework;
+using PFGame.Character;
+using PFGame.Party;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.InputSystem;
+
+namespace PFGame.Player
+{
+    public class PlayerDefaultState : PlayerState
+    {
+        InputAction _selectAction;
+        InputAction _selectAllAction;
+
+        List<PFHero> _orderedPartyMemebers = new List<PFHero>(4);
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+
+            _selectAction = InputSystem.actions.FindAction("Select");
+            _selectAllAction = InputSystem.actions.FindAction("SelectAll");
+        }
+        public override void Process()
+        {
+            base.Process();
+
+            GameSelectionManager selectionManager = GameManagerMap.GetManager<GameSelectionManager>();
+            RaycastHit selectionHit = selectionManager.GetSelectionHit();
+
+            if(_selectAllAction.WasPressedThisFrame())
+            {
+                GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
+                partyManager.SelectAll();
+            }
+
+            if (selectionHit.collider && _selectAction.WasPressedThisFrame())
+            {
+                // TODO check if this is selectable somehow and run logic (e.g. player moves to entity and loots)
+                if(selectionHit.collider.gameObject.TryGetComponent<ISelectable>(out ISelectable selectable))
+                {
+                    selectable.OnSelected();
+                }
+                else
+                {
+                    ProcessMoveParty(selectionHit);
+                }
+            }
+        }
+
+        void ProcessMoveParty(RaycastHit selectionHit)
+        {
+            GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
+            partyManager.GetOrderedControlledPartyMembers(ref _orderedPartyMemebers);
+
+            Unity.Assertions.Assert.IsTrue(_orderedPartyMemebers.Count > 0, "PlayerDefaultState - 0 party members currently being controlled!");
+
+            GlobalPartySettings partySettings = GlobalSOManager.GetGlobalSO<GlobalPartySettings>();
+
+            Vector3 initialDesiredPos = selectionHit.point;
+
+            Vector3 flatDirToPoint = initialDesiredPos - _orderedPartyMemebers[0].transform.position;
+            flatDirToPoint.y = 0.0f;
+            flatDirToPoint.Normalize();
+            Quaternion flatDirRotation = Quaternion.LookRotation(flatDirToPoint, Vector3.up);
+
+            for(int i = 0; i < _orderedPartyMemebers.Count; ++i)
+            {
+                PFHero hero = _orderedPartyMemebers[i];
+
+                Vector2 formationOffset = partySettings.PartyFormations.Length > i ? partySettings.PartyFormations[i] : Vector2.zero;
+                Vector3 formationWorldSpace = new Vector3(formationOffset.x, 0.0f, formationOffset.y);
+                Vector3 formationRotated = flatDirRotation * formationWorldSpace;
+                Vector3 formationPoint = selectionHit.point + formationRotated;
+
+                Vector3 navmeshAdjustedPoint = AstarPath.active.GetNearest(formationPoint).position;
+                hero.CommandMoveToPosition(navmeshAdjustedPoint);
+            }
+
+            _orderedPartyMemebers.Clear();
+        }
+    }
+}

@@ -1,0 +1,50 @@
+using NUnit.Framework;
+using Pathfinding;
+using PFGame.Player;
+using PFGame.VFX;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace PFGame.Character
+{
+    public class PFCharacter : MonoBehaviour
+    {
+        FollowerEntity _navComp;
+        protected PFCharacterData _characterData;
+
+        List<ICharacterComponent> _characterComponents = new List<ICharacterComponent>(8);
+
+        protected virtual void Awake()
+        {
+            _navComp = GetComponent<FollowerEntity>();
+
+            // Components all characters need - for high detail anyway, might be able to remove some of these for 'low lod'
+            gameObject.AddComponent<HighlightController>();
+            gameObject.AddComponent<RelationshipComponent>();
+        }
+
+        protected virtual void Start()
+        {
+            GetComponents<ICharacterComponent>(_characterComponents);
+        }
+
+        public void SetPosition(Vector3 position)
+        {
+            _navComp.Teleport(position);
+        }
+
+        public void CommandMoveToPosition(Vector3 position)
+        {
+            _navComp.SetDestination(position);
+        }
+
+        public void UpdateCharacter()
+        {
+            foreach(ICharacterComponent characterComponent in _characterComponents)
+            {
+                characterComponent.Process();
+            }
+        }
+    }
+}

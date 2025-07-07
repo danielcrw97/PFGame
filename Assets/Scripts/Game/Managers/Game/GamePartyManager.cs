@@ -1,0 +1,87 @@
+using Cysharp.Threading.Tasks;
+using Data;
+using NUnit.Framework;
+using PFGame.Character;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+
+namespace PFGame.Party
+{
+    public class GamePartyManager : BaseGameManager
+    {
+        List<PFHero> _partyHeroes = new List<PFHero>();
+
+        GlobalPartySettings _partySettings;
+
+        public override void Init()
+        {
+            base.Init();
+
+            _partySettings = GlobalSOManager.GetGlobalSO<GlobalPartySettings>();
+        }
+
+        public override async UniTask OnLoadLevel(LevelData levelData)
+        {
+            await base.OnLoadLevel(levelData);
+
+            if (levelData.LevelHeros.Count > 0)
+            {
+                for(int i = 0; i < (levelData.LevelHeros.Count < _partySettings.MaxPartySize ? levelData.LevelHeros.Count : _partySettings.MaxPartySize); ++i)
+                {
+                    GameObject heroObject = await levelData.LevelHeros[i].InstantiateAsync();
+                    PFHero heroComp = heroObject.GetComponent<PFHero>();
+                    UnityEngine.Assertions.Assert.IsNotNull(heroComp);
+
+                    Vector2 formationOffset = _partySettings.PartyFormations[i];
+                    Vector3 desiredSpawnPos = levelData.SpawnPosition + new Vector3(formationOffset.x, 0.0f, formationOffset.y);
+
+                    Unity.Assertions.Assert.IsNotNull(AstarPath.active, string.Format("GamePartyManager::OnLoadLevel - Null AStarPath, scene {0} needs AStar graph set up.", levelData.name));
+                    Vector3 modifiedPos = (Vector3)AstarPath.active.GetNearest(desiredSpawnPos).position;
+
+                    heroComp.SetPosition(modifiedPos);
+                    heroComp.transform.rotation = Quaternion.LookRotation(levelData.SpawnFacingDir, Vector3.up);
+
+                    PFPartyMember partyComp = heroObject.AddComponent<PFPartyMember>();
+                    partyComp.AddToParty((sbyte)i);
+
+                    _partyHeroes.Add(heroComp);
+                }
+            }
+        }
+
+        public void GetOrderedControlledPartyMembers(ref List<PFHero> orderedPartyMembers)
+        {
+            foreach(PFHero hero in _partyHeroes)
+            {
+                if(hero.TryGetComponent<PFPartyMember>(out PFPartyMember partyMember) && partyMember.IsControlled())
+                {
+                    orderedPartyMembers.Add(hero);
+                }
+            }
+        }
+
+        public void SelectAll()
+        {
+            foreach(PFHero hero in _partyHeroes)
+            {
+                if (hero.TryGetComponent<PFPartyMember>(out PFPartyMember partyMember))
+                {
+                    partyMember.SetControlled(true);
+                }
+            }
+        }
+
+        public void ClearSelections()
+        {
+            foreach (PFHero hero in _partyHeroes)
+            {
+                if(hero.TryGetComponent<PFPartyMember>(out PFPartyMember partyMember))
+                {
+                    partyMember.SetControlled(false);
+                }
+            }
+        }
+    }
+}

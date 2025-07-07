@@ -1,0 +1,13 @@
+using UnityEngine;
+
+namespace PFGame.Data
+{
+    [CreateAssetMenu(fileName = "ActionGuidManager", menuName = "Scriptable Objects/Actions/ActionGuidManager")]
+    public class ActionGuidManagerSO : GuidObjectManagerSO<ActionSO>
+    {
+        protected override void AddToManager(ActionSO GuidObjectSO)
+        {
+            GuidManagerMap.ActionManager.AddGuidObject(GuidObjectSO.Guid, GuidObjectSO.ActionData);
+        }
+    }
+}

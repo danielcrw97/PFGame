@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 726a1ab52ff897145ad2d3f44c86ce58, type: 3}
+  m_Name: GlobalCameraData
+  m_EditorClassIdentifier: 
+  Name: GlobalCameraData
+  MainCameraBrain:
+    m_AssetGUID: be38574cea43930418bc289ae34347a8
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  IsometricCamera:
+    m_AssetGUID: bbc00bd5201079942a6e562b9aea6781
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  IsometricCameraTarget:
+    m_AssetGUID: 32466ba51bc0ba0499a93362958902e0
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
+  RotationDamping: {x: 0, y: 0, z: 0}
+  PositionDamping: {x: 1, y: 1, z: 1}
+  DistanceOffset: 18

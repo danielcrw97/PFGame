@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdbfa79b5b078194c898af21537fcfcd, type: 3}
+  m_Name: AppInitData
+  m_EditorClassIdentifier: 
+  GlobalSOInitObject: {fileID: 11400000, guid: 8840c5dc5bfd77844bb7f2987304400e, type: 2}
+  GuidManagerContainer: {fileID: 11400000, guid: 71816ac45cde3b24198b28a31c569efa, type: 2}
+  PrototypeSceneData: {fileID: 11400000, guid: 325aac911cc5905419c3691d4c239a7e, type: 2}
