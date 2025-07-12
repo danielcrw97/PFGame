@@ -95,7 +95,7 @@ namespace HighlightPlus {
             if (raycastCamera == null) {
                 raycastCamera = GetCamera();
                 if (raycastCamera == null) {
-                    Debug.LogError("Highlight Manager: no camera found!");
+                    Debug.LogWarning("Highlight Manager: no camera found!");
                 }
             }
             hitInfo2D = new RaycastHit2D[1];

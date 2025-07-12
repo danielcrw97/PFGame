@@ -1,0 +1,32 @@
+using UnityEngine;
+
+namespace PFGame.UI.View
+{
+    [RequireComponent(typeof(Canvas), typeof(RectTransform))]
+    public class CanvasView : MonoBehaviour
+    {
+        RectTransform _rectTransform;
+        Canvas _canvas;
+
+        void Awake()
+        {
+            _canvas = GetComponent<Canvas>();
+            _rectTransform = GetComponent<RectTransform>();
+        }
+
+        public void EnableView()
+        {
+            _canvas.enabled = true;
+        }
+
+        public void DisableView()
+        {
+            _canvas.enabled = false;
+        }
+
+        protected RectTransform GetRectTransform()
+        {
+            return _rectTransform;
+        }
+    }
+}
