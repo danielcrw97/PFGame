@@ -39,7 +39,7 @@ namespace PFGame.AI
             PFCharacter character = GetCharacter();
             if (_navComponent)
             {
-                _navComponent.S
+               
             }
         }
     }
