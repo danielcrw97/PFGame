@@ -1,3 +1,4 @@
+using Library;
 using NUnit.Framework;
 using Pathfinding;
 using PFGame.Player;
@@ -12,6 +13,8 @@ namespace PFGame.Character
     {
         FollowerEntity _navComp;
         protected PFCharacterData _characterData;
+
+        List<SGuid> ActionList = new List<SGuid>();
 
         List<ICharacterComponent> _characterComponents = new List<ICharacterComponent>(8);
 

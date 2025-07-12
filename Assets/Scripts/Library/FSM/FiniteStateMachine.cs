@@ -117,9 +117,9 @@ namespace Library.FSM
 
     public class FSMState
     {
-        public Action<FSMState, FSMState> SwitchToStateEvent;
-        public Action<FSMState> CreatedStateEvent;
-        public Action<FSMState> QuitStateEvent;
+        public event Action<FSMState, FSMState> SwitchToStateEvent = default;
+        public event Action<FSMState> CreatedStateEvent = default;
+        public event Action<FSMState> QuitStateEvent = default;
 
         FSMState _childState;
         bool _paused;
@@ -140,6 +140,11 @@ namespace Library.FSM
         }
 
         public virtual void LateProcess()
+        {
+
+        }
+
+        protected virtual void OnSwitchToState()
         {
 
         }

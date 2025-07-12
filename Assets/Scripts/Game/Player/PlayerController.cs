@@ -16,5 +16,10 @@ namespace PFGame.Player
         {
             _playerFSM.UpdateStates();
         }
+
+        public void Cleanup()
+        {
+            _playerFSM.Cleanup();
+        }
     }
 }

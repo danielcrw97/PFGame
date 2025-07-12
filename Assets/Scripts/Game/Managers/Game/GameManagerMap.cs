@@ -23,13 +23,13 @@ public static class GameManagerMap
 
     public static void InitManagers()
     {
-        GamePartyManager partyManager = new GamePartyManager();
-        partyManager.Init();
-        _gameManagers[typeof(GamePartyManager)] = partyManager;
-
         GameCameraManager cameraManager = new GameCameraManager();
         cameraManager.Init();
         _gameManagers[typeof(GameCameraManager)] = cameraManager;
+
+        GamePartyManager partyManager = new GamePartyManager();
+        partyManager.Init();
+        _gameManagers[typeof(GamePartyManager)] = partyManager;
 
         GameCharacterManager characterManager = new GameCharacterManager();
         characterManager.Init();

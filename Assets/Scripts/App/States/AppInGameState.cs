@@ -33,6 +33,8 @@ namespace App
         public override void OnExit()
         {
             base.OnExit();
+
+            _controller.Cleanup();
         }
     }
 }

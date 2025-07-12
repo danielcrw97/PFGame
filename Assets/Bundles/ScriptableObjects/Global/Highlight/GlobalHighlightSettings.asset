@@ -13,5 +13,8 @@ MonoBehaviour:
   m_Name: GlobalHighlightSettings
   m_EditorClassIdentifier: 
   Name: 
-  AllyHighlightSelection: {fileID: 11400000, guid: 8dc73e54ae4852b4eb254529ada8a1a6, type: 2}
-  EnemyHighlightSelection: {fileID: 0}
+  AllySelectedHighlight: {fileID: 11400000, guid: ee598ac1ad830d94dbdca469943b4c91, type: 2}
+  AllyHoverHighlight: {fileID: 11400000, guid: 8dc73e54ae4852b4eb254529ada8a1a6, type: 2}
+  AllyDestinationHighlight: {fileID: 0}
+  EnemySelectedHighlight: {fileID: 0}
+  EnemyHoverHighlight: {fileID: 0}

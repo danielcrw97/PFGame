@@ -1,4 +1,5 @@
 using PFGame.Player;
+using System;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -8,6 +9,13 @@ namespace PFGame.Party
     {
         sbyte _partyIndex;
         bool _isControlled;
+
+        public event Action OnSetControlled;
+        public event Action OnClearControlled;
+
+        void Awake()
+        {
+        }
 
         public void AddToParty(sbyte partyIndex)
         {
@@ -27,6 +35,18 @@ namespace PFGame.Party
 
         public void SetControlled(bool controlled)
         {
+            if(controlled != _isControlled)
+            {
+                if(controlled)
+                {
+                    OnSetControlled.Invoke();
+                }
+                else
+                {
+                    OnClearControlled.Invoke();
+                }
+            }
+
             _isControlled = controlled;
         }
 
@@ -39,7 +59,8 @@ namespace PFGame.Party
             // Clear other party members being controlled and select this one
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
             partyManager.ClearSelections();
-            _isControlled = true;
+
+            SetControlled(true);
         }
     }
 }

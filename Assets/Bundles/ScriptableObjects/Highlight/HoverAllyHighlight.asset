@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e9253636bf2648bd813257f451f8486, type: 3}
-  m_Name: SelectAllyHighlight
+  m_Name: HoverAllyHighlight
   m_EditorClassIdentifier: 
   effectGroup: 0
   effectGroupLayer:
@@ -83,7 +83,7 @@ MonoBehaviour:
   outlineGradientInLocalSpace: 0
   outlineBlurPasses: 2
   outlineWidth: 0.45
-  outlineQuality: 3
+  outlineQuality: 1
   outlineEdgeMode: 0
   outlineEdgeThreshold: 0.995
   outlineSharpness: 1
@@ -141,7 +141,7 @@ MonoBehaviour:
   innerGlowBlendMode: 0
   innerGlowColor: {r: 1, g: 1, b: 1, a: 1}
   innerGlowVisibility: 0
-  targetFX: 1
+  targetFX: 0
   targetFXStyle: 0
   targetFXFrameWidth: 0.1
   targetFXCornerLength: 0.25
