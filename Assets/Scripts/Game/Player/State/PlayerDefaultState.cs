@@ -1,5 +1,6 @@
 using Data;
 using NUnit.Framework;
+using PFGame.AI;
 using PFGame.Character;
 using PFGame.Party;
 using System.Collections.Generic;
@@ -76,7 +77,11 @@ namespace PFGame.Player
                 Vector3 formationPoint = selectionHit.point + formationRotated;
 
                 Vector3 navmeshAdjustedPoint = AstarPath.active.GetNearest(formationPoint).position;
-                hero.CommandMoveToPosition(navmeshAdjustedPoint);
+                if(hero.TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComponent))
+                {
+                    MoveToPositionTask moveTask = new MoveToPositionTask(hero, navmeshAdjustedPoint);
+                    taskComponent.SetNewTask(moveTask);
+                }
             }
 
             _orderedPartyMemebers.Clear();

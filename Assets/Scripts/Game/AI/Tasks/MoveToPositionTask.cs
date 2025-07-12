@@ -37,9 +37,19 @@ namespace PFGame.AI
             base.Process();
 
             PFCharacter character = GetCharacter();
-            if (_navComponent)
+            if (_navComponent.reachedEndOfPath)
             {
-               
+                QuitState();
+            }
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+
+            if(_navComponent)
+            {
+                _navComponent.destination = GetCharacter().transform.position;
             }
         }
     }

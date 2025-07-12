@@ -1,15 +1,19 @@
 using Library.FSM;
 using PFGame.AI;
+using PFGame.Character;
 using PFGame.Party;
 using UnityEngine;
 using UnityEngine.Networking;
 
+[RequireComponent(typeof(PFCharacter))]
 public class PFTaskComponent : MonoBehaviour, ICharacterComponent
 {
+    PFCharacter _characterComp;
     FiniteStateMachine<BaseTask> _taskFSM = new FiniteStateMachine<BaseTask>();
 
     void Awake()
     {
+        _characterComp = GetComponent<PFCharacter>();
         SetupDefaultState();
     }
 
@@ -25,11 +29,12 @@ public class PFTaskComponent : MonoBehaviour, ICharacterComponent
     public void SetNewTask(BaseTask newTask)
     {
         _taskFSM.Cleanup();
+        _taskFSM.PushState(newTask);
     }
 
     void SetupDefaultState()
     {
-        _taskFSM.PushState(new IdleTask());
+        _taskFSM.PushState(new IdleTask(_characterComp));
     }
 
     void OnDestroy()

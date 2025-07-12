@@ -24,6 +24,7 @@ namespace PFGame.Character
 
             // Components all characters need - for high detail anyway, might be able to remove some of these for 'low lod'
             gameObject.AddComponent<HighlightController>();
+            gameObject.AddComponent<PFTaskComponent>();
             gameObject.AddComponent<RelationshipComponent>();
         }
 

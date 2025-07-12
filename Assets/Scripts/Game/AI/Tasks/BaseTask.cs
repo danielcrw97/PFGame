@@ -10,7 +10,7 @@ namespace PFGame.AI
 
         protected BaseTask(PFCharacter character)
         {
-            Unity.Assertions.Assert.IsNotNull(character, "Constructed task with null character")
+            Unity.Assertions.Assert.IsNotNull(character, "Constructed task with null character");
             _character = character;
         }
 
