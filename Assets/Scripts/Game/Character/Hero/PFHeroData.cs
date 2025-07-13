@@ -13,5 +13,7 @@ namespace PFGame.Character
     public struct PFHeroData
     {
         public HeroClass Class;
+
+        public Sprite MediumImage;
     }
 }

@@ -7,18 +7,21 @@ namespace PFGame.UI.View
     [RequireComponent(typeof(Button))]
     public class ActionBarSlot : MonoBehaviour
     {
+        public Image ActionImage;
         Button _button;
-        Image _image;
 
         SGuid _actionGuid;
 
         void Awake()
         {
-            _button = gameObject.AddComponent<Button>();
-            _image = gameObject.AddComponent<Image>();
+            _button = gameObject.GetComponent<Button>();
 
             _button.enabled = false;
-            _image.enabled = false;
+
+            if(ActionImage)
+            {
+                ActionImage.enabled = false;
+            }
         }
 
         public void SetAction(SGuid actionGuid)
@@ -28,7 +31,11 @@ namespace PFGame.UI.View
             if(actionGuid == SGuid.NullGuid)
             {
                 _button.enabled = false;
-                _image.enabled = false;
+
+                if(ActionImage)
+                {
+                    ActionImage.enabled = false;
+                }
             }
         }
     }

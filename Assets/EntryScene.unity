@@ -172,6 +172,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1326050634381283749, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
+      propertyPath: m_Spacing.x
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326050634381283749, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
+      propertyPath: m_CellSize.x
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326050634381283749, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
+      propertyPath: m_CellSize.y
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326050634381283749, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
+      propertyPath: m_ChildAlignment
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3413761025934583914, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -275,6 +291,10 @@ PrefabInstance:
     - target: {fileID: 4121947592682050571, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5641117854806431647, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 8147874692679503907, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
       propertyPath: m_AnchorMax.y

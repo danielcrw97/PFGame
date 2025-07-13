@@ -9,28 +9,22 @@ namespace PFGame.UI.View
     public class ActionBarView : CanvasView
     {
         public int NumBarSlots = 10;
-        public Sprite SlotOutlineImage;
+        public ActionBarSlot SlotPrefab;
 
         List<ActionBarSlot> _slotList = new List<ActionBarSlot>();
         GridLayoutGroup _layoutGroup;
 
         private void Awake()
         {
-            Unity.Assertions.Assert.IsNotNull(SlotOutlineImage);
+            Unity.Assertions.Assert.IsNotNull(SlotPrefab);
 
             _layoutGroup = GetComponent<GridLayoutGroup>();
 
             _slotList.Capacity = NumBarSlots;
             for(int i = 0; i < NumBarSlots; ++i)
             {
-                GameObject barSlotObject = new GameObject(string.Format("ActionSlot{0}", i));
-                barSlotObject.transform.SetParent(transform);
-
-                Image slotOutline = barSlotObject.AddComponent<Image>();
-                slotOutline.sprite = SlotOutlineImage;
-
-                ActionBarSlot slotComp = barSlotObject.AddComponent<ActionBarSlot>();
-                _slotList.Add(slotComp);
+                ActionBarSlot newSlot = Instantiate(SlotPrefab, transform);
+                _slotList.Add(newSlot);
             }
         }
     }

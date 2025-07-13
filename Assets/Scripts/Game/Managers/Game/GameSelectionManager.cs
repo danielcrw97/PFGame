@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class GameSelectionManager : BaseGameManager
@@ -33,7 +34,15 @@ public class GameSelectionManager : BaseGameManager
 
         Collider prevObject = _selectionRay.collider;
 
-        Physics.Raycast(mouseRay, out _selectionRay);
+        // If we are on a UI object don't select anything
+        if(EventSystem.current.IsPointerOverGameObject())
+        {
+            _selectionRay = new RaycastHit();
+        }
+        else
+        {
+            Physics.Raycast(mouseRay, out _selectionRay);
+        }
 
         if(prevObject != _selectionRay.collider)
         {

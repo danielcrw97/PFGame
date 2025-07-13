@@ -47,7 +47,7 @@ namespace PFGame.AI
         {
             base.OnExit();
 
-            if(_navComponent)
+            if(_navComponent && _navComponent.entityExists)
             {
                 _navComponent.destination = GetCharacter().transform.position;
             }

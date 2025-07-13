@@ -23,5 +23,8 @@ namespace PFGame.Data
         [Header("Animation")]
         public AssetReferenceT<AnimationClip> AnimationReference;
         public bool ApplyEffectsOnHit;
+
+        [Header("UI")]
+        public AssetReferenceT<Sprite> ActionImage;
     }
 }
