@@ -1,6 +1,8 @@
+using Data;
 using Library;
 using NUnit.Framework;
 using Pathfinding;
+using PFGame.Data;
 using PFGame.Player;
 using PFGame.VFX;
 using System.Collections.Generic;
@@ -12,9 +14,9 @@ namespace PFGame.Character
     public class PFCharacter : MonoBehaviour
     {
         FollowerEntity _navComp;
-        protected PFCharacterData _characterData;
 
-        List<SGuid> ActionList = new List<SGuid>();
+        protected PFCharacterData _characterData;
+        protected HashSet<SGuid> _actionSet = new HashSet<SGuid>();
 
         List<ICharacterComponent> _characterComponents = new List<ICharacterComponent>(8);
 
@@ -31,6 +33,7 @@ namespace PFGame.Character
         protected virtual void Start()
         {
             GetComponents<ICharacterComponent>(_characterComponents);
+            PopulateActions();
         }
 
         public void SetPosition(Vector3 position)
@@ -38,16 +41,20 @@ namespace PFGame.Character
             _navComp.Teleport(position);
         }
 
-        public void CommandMoveToPosition(Vector3 position)
-        {
-            _navComp.SetDestination(position);
-        }
-
         public void UpdateCharacter()
         {
             foreach(ICharacterComponent characterComponent in _characterComponents)
             {
                 characterComponent.Process();
+            }
+        }
+
+        public virtual void PopulateActions()
+        {
+            GlobalDefaultActions defaultActions = GlobalSOManager.GetGlobalSO<GlobalDefaultActions>();
+            foreach(ActionSO actionSO in defaultActions.DefaultActions)
+            {
+                _actionSet.Add(actionSO.Guid);
             }
         }
     }
