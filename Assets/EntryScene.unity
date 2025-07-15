@@ -174,7 +174,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1326050634381283749, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
       propertyPath: m_Spacing.x
-      value: 8
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1326050634381283749, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
       propertyPath: m_CellSize.x
@@ -294,7 +294,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5641117854806431647, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 500
+      value: 640
       objectReference: {fileID: 0}
     - target: {fileID: 8147874692679503907, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
       propertyPath: m_AnchorMax.y
@@ -373,7 +373,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NumBarSlots: 10
-  SlotOutlineImage: {fileID: 21300000, guid: e3ce8de0c9c898348a3fa838c9f70868, type: 3}
+  SlotPrefab: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
