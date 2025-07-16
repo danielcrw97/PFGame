@@ -1,4 +1,5 @@
 using Library;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,7 +11,7 @@ namespace PFGame.UI.View
         public Image ActionImage;
         Button _button;
 
-        SGuid _actionGuid;
+        Guid _actionGuid;
 
         void Awake()
         {
@@ -24,11 +25,11 @@ namespace PFGame.UI.View
             }
         }
 
-        public void SetAction(SGuid actionGuid)
+        public void SetAction(Guid actionGuid)
         {
             _actionGuid = actionGuid;
 
-            if(actionGuid == SGuid.NullGuid)
+            if(actionGuid == Guid.Empty)
             {
                 _button.enabled = false;
 

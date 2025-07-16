@@ -5,56 +5,66 @@ using UnityEngine.Rendering;
 namespace Library
 {
     [Serializable]
-    public struct SGuid : IEquatable<SGuid>
+    public struct SGuid : IEquatable<SGuid>, ISerializationCallbackReceiver
     {
-        public int a, b, c, d;
+        public string GuidString;
 
-        public static SGuid NullGuid = new SGuid { a = 0, b = 0, c = 0, d = 0 };
+        public Guid SysGuid { get { return _sysGuid; } }
+        System.Guid _sysGuid;
+
+        public static SGuid NullGuid = new SGuid { GuidString = null, _sysGuid = System.Guid.Empty };
 
         public static SGuid Generate()
         {
             SGuid guid;
-            guid.a = UnityEngine.Random.Range(int.MinValue, int.MaxValue);
-            guid.b = UnityEngine.Random.Range(int.MinValue, int.MaxValue);
-            guid.c = UnityEngine.Random.Range(int.MinValue, int.MaxValue);
-            guid.d = UnityEngine.Random.Range(int.MinValue, int.MaxValue);
+            guid.GuidString = null;
+            guid._sysGuid = System.Guid.NewGuid();
 
             return guid;
         }
 
         public SGuid(System.Guid guid)
         {
-            byte[] byteArray = guid.ToByteArray();
-            a = BitConverter.ToInt32(byteArray, 0);
-            b = BitConverter.ToInt32(byteArray, 4);
-            c = BitConverter.ToInt32(byteArray, 8);
-            d = BitConverter.ToInt32(byteArray, 12);
+            GuidString = null;
+            _sysGuid = guid;
         }
 
         public SGuid(SGuid copy)
         {
-            a = copy.a;
-            b = copy.b;
-            c = copy.c;
-            d = copy.d;
+            GuidString = copy.GuidString;
+            _sysGuid = copy._sysGuid;
         }
 
         public override int GetHashCode()
         {
-            return HashCode.Combine<int, int, int, int>(a, b, c, d);
+            return _sysGuid.GetHashCode();
         }
 
         public bool Equals(SGuid other)
         {
-            return a == other.a
-                && b == other.b
-                && c == other.c
-                && d == other.d;
+            return _sysGuid == other._sysGuid;
         }
 
         public override bool Equals(object obj)
         {
             return Equals((SGuid)obj);
+        }
+
+        public void OnBeforeSerialize()
+        {
+            GuidString = _sysGuid.ToString("D");
+        }
+
+        public void OnAfterDeserialize()
+        {
+            if(GuidString == null)
+            {
+                _sysGuid = System.Guid.Empty;
+            }
+            else
+            {
+                _sysGuid = new System.Guid(GuidString);
+            }
         }
 
         public static bool operator ==(SGuid lhs, SGuid rhs)

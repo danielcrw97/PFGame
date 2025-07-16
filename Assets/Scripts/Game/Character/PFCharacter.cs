@@ -5,6 +5,7 @@ using Pathfinding;
 using PFGame.Data;
 using PFGame.Player;
 using PFGame.VFX;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,7 +17,7 @@ namespace PFGame.Character
         FollowerEntity _navComp;
 
         protected PFCharacterData _characterData;
-        protected HashSet<SGuid> _actionSet = new HashSet<SGuid>();
+        protected HashSet<Guid> _actionSet = new HashSet<Guid>();
 
         List<ICharacterComponent> _characterComponents = new List<ICharacterComponent>(8);
 
@@ -54,7 +55,7 @@ namespace PFGame.Character
             GlobalDefaultActions defaultActions = GlobalSOManager.GetGlobalSO<GlobalDefaultActions>();
             foreach(ActionSO actionSO in defaultActions.DefaultActions)
             {
-                _actionSet.Add(actionSO.Guid);
+                _actionSet.Add(actionSO.Guid.SysGuid);
             }
         }
     }

@@ -72,7 +72,8 @@ namespace HighlightPlus {
         RootToChildren,
         LayerInScene,
         LayerInChildren,
-        Scripting
+        Scripting,
+        FirstChild
     }
 
     public enum Visibility {
@@ -2717,6 +2718,22 @@ namespace HighlightPlus {
             for (var i = 0; i < tempRR.Count; i++) {
                 Renderer r = tempRR[i];
                 if (!ValidRenderer(r)) {
+                    tempRR.RemoveAt(i);
+                    i--;
+                }
+            }
+            return tempRR.ToArray();
+        }
+
+        Renderer[] FindFirstRenderer(Transform parent)
+        {
+            tempRR.Clear();
+            parent.GetComponentsInChildren(true, tempRR);
+            for (var i = 0; i < tempRR.Count; i++)
+            {
+                Renderer r = tempRR[i];
+                if (!ValidRenderer(r))
+                {
                     tempRR.RemoveAt(i);
                     i--;
                 }

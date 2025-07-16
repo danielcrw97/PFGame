@@ -9,20 +9,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 67dab2842d3cceb499b17e45200cddf2, type: 3}
   m_Name: Strike
-  m_EditorClassIdentifier: Assembly-CSharp:PFGame.Data:ActionSO
+  m_EditorClassIdentifier: 
   Guid:
-    a: 386175071
-    b: -1099817408
-    c: -247773248
-    d: 1644834535
+    GuidString: ce84f527-4677-45f2-8f10-9a453a22370d
   ActionData:
     ActionCost: 1
     SelectionType: 0
     Range: 5
     AnimationReference:
       m_AssetGUID: 
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    ApplyEffectsOnHit: 0
+    ActionImage:
+      m_AssetGUID: 913049fbce00fa1488723285a835a7e7
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 

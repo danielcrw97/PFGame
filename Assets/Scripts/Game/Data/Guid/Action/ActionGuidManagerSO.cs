@@ -7,7 +7,7 @@ namespace PFGame.Data
     {
         protected override void AddToManager(ActionSO GuidObjectSO)
         {
-            GuidManagerMap.ActionManager.AddGuidObject(GuidObjectSO.Guid, GuidObjectSO.ActionData);
+            GuidManagerMap.ActionManager.AddGuidObject(GuidObjectSO.Guid.SysGuid, GuidObjectSO.ActionData);
         }
     }
 }

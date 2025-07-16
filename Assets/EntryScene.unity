@@ -333,9 +333,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8628127809099783913, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1396650677}
-    - targetCorrespondingSourceObject: {fileID: 2826744301342021344, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1396650679}
   m_SourcePrefab: {fileID: 100100000, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
 --- !u!1 &1396650676 stripped
 GameObject:
@@ -354,26 +351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09535d65100dc394b8ca892ab3be4793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ActionBarView: {fileID: 1396650679}
---- !u!1 &1396650678 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2826744301342021344, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
-  m_PrefabInstance: {fileID: 1396650675}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1396650679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1396650678}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a269dbfd7b3bbd438018aaa1846dc11, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  NumBarSlots: 10
-  SlotPrefab: {fileID: 0}
+  ActionBarView: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
