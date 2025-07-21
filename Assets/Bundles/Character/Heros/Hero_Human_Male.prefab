@@ -1876,6 +1876,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: d93bec721049611438bc4eba5e9b248b, type: 2}
+    - target: {fileID: 6528457070550759053, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
+      propertyPath: MainCharacterMesh
+      value: 
+      objectReference: {fileID: 9103342345569872566}
     - target: {fileID: 7463397130467769696, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
       propertyPath: m_Name
       value: Hero_Human_Male

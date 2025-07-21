@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e9253636bf2648bd813257f451f8486, type: 3}
   m_Name: SelectAllyHighlight
   m_EditorClassIdentifier: 
-  effectGroup: 0
+  effectGroup: 6
   effectGroupLayer:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -194,7 +194,7 @@ MonoBehaviour:
   labelMode: 0
   labelShowInEditorMode: 1
   labelAlignment: 0
-  seeThrough: 1
+  seeThrough: 2
   seeThroughOccluderMask:
     serializedVersion: 2
     m_Bits: 4294967295

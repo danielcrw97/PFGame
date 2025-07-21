@@ -2507,6 +2507,9 @@ namespace HighlightPlus {
                 case TargetOptions.Children:
                     rr = FindRenderersInChildren(target);
                     break;
+                case TargetOptions.FirstChild:
+                    rr = FindFirstRenderer(target);
+                    break;
                 case TargetOptions.Scripting:
                     UpdateMaterialProperties();
                     return;
@@ -2736,6 +2739,15 @@ namespace HighlightPlus {
                 {
                     tempRR.RemoveAt(i);
                     i--;
+                }
+                else
+                {
+                    for(var j = i + 1; j < tempRR.Count; ++j)
+                    {
+                        tempRR.RemoveAt(j);
+                    }
+
+                    break;
                 }
             }
             return tempRR.ToArray();

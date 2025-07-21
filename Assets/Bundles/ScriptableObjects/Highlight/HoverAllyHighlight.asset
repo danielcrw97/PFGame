@@ -194,7 +194,7 @@ MonoBehaviour:
   labelMode: 0
   labelShowInEditorMode: 1
   labelAlignment: 0
-  seeThrough: 1
+  seeThrough: 2
   seeThroughOccluderMask:
     serializedVersion: 2
     m_Bits: 4294967295

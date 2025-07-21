@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -6505836074705262863}
   - component: {fileID: 8882852156074564022}
   - component: {fileID: 7066835689107354310}
+  - component: {fileID: 8912774272829013499}
   m_Layer: 6
   m_Name: BaseChar
   m_TagString: Untagged
@@ -151,3 +152,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fbea9a16d504ef4408db6391f836933d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8912774272829013499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5096497815871649302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33ca3e698288b394989a56038a75c829, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MainCharacterMesh: {fileID: 0}

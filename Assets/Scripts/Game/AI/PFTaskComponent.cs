@@ -24,6 +24,8 @@ public class PFTaskComponent : MonoBehaviour, ICharacterComponent
         {
             SetupDefaultState();
         }
+
+        _taskFSM.UpdateStates();
     }
 
     public void SetNewTask(BaseTask newTask)

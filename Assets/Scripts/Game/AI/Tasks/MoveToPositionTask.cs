@@ -1,5 +1,6 @@
 using Pathfinding;
 using PFGame.Character;
+using PFGame.VFX;
 using TMPro;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
@@ -10,6 +11,8 @@ namespace PFGame.AI
     {
         Vector3 _destination;
         FollowerEntity _navComponent;
+
+        HighlightController _highlightController;
 
         public MoveToPositionTask(PFCharacter character, Vector3 position) : base(character)
         {
@@ -22,7 +25,7 @@ namespace PFGame.AI
             base.OnEnter();
 
             PFCharacter character = GetCharacter();
-            if(_navComponent)
+            if (_navComponent)
             {
                 _navComponent.SetDestination(_destination);
             }
@@ -30,11 +33,21 @@ namespace PFGame.AI
             {
                 QuitState();
             }
+
+            if (character.TryGetComponent<HighlightController>(out _highlightController))
+            {
+                _highlightController.TriggerDestinationHighlight(_destination);
+            }
         }
 
         public override void Process()
         {
             base.Process();
+
+            if(_highlightController)
+            {
+                _highlightController.UpdateDestination(_destination);
+            }
 
             PFCharacter character = GetCharacter();
             if (_navComponent.reachedEndOfPath)
@@ -50,6 +63,12 @@ namespace PFGame.AI
             if(_navComponent && _navComponent.entityExists)
             {
                 _navComponent.destination = GetCharacter().transform.position;
+            }
+
+            PFCharacter character = GetCharacter();
+            if (_highlightController)
+            {
+                _highlightController.ClearDestinationHighlight();
             }
         }
     }

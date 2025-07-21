@@ -329,29 +329,8 @@ PrefabInstance:
     - {fileID: 5503359451534391424, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
     - {fileID: 2700558658134959405, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8628127809099783913, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1396650677}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
---- !u!1 &1396650676 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8628127809099783913, guid: 70b255746a0489441b62fa7249ae52ec, type: 3}
-  m_PrefabInstance: {fileID: 1396650675}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1396650677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1396650676}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09535d65100dc394b8ca892ab3be4793, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ActionBarView: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

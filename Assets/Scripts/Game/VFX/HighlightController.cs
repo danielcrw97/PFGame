@@ -24,15 +24,16 @@ namespace PFGame.VFX
         HighlightEffect _hoverHighlightEffect;
         HighlightEffect _selectedHighlightEffect;
 
+        HighlightEffect _destinationHighlightEffect;
+
         void Awake()
         {
             _hoverHighlightEffect = gameObject.AddComponent<HighlightEffect>();
             _hoverHighlightEffect.highlighted = false;
 
-            if(TryGetComponent<PFCharacter>(out PFCharacter character))
+            if(TryGetComponent<PFHero>(out PFHero character))
             {
-                _selectedHighlightEffect = gameObject.AddComponent<HighlightEffect>();
-                _selectedHighlightEffect.highlighted = false;
+                SetupPlayableCharacterHighlights();
             }
         }
 
@@ -57,14 +58,26 @@ namespace PFGame.VFX
             _hoverHighlightEffect.highlighted = false;
         }
 
-        public void OnSetControl()
+        public void TriggerDestinationHighlight(Vector3 destinationPos)
         {
-            _selectedHighlightEffect.highlighted = true;
+            if(_destinationHighlightEffect)
+            {
+                _destinationHighlightEffect.targetFXOffset = destinationPos - transform.position;
+                _destinationHighlightEffect.highlighted = true;
+            }
         }
 
-        public void OnReleaseControl()
+        public void UpdateDestination(Vector3 destination)
         {
-            _selectedHighlightEffect.highlighted = false;
+            _destinationHighlightEffect.targetFXOffset = destination - transform.position;
+        }
+
+        public void ClearDestinationHighlight()
+        {
+            if (_destinationHighlightEffect)
+            {
+                _destinationHighlightEffect.highlighted = false;
+            }
         }
 
         public void SetSettingsForPartyRelationship(PartyRelationship _relationship)
@@ -73,6 +86,10 @@ namespace PFGame.VFX
             switch (_relationship)
             {
                 case PartyRelationship.Member:
+                    _hoverHighlightEffect.ProfileLoad(highlightSettings.AllyHoverHighlight);
+                    _selectedHighlightEffect.ProfileLoad(highlightSettings.AllySelectedHighlight);
+                    _destinationHighlightEffect.ProfileLoad(highlightSettings.AllyDestinationHighlight);
+                    break;
                 case PartyRelationship.Ally:
                     _hoverHighlightEffect.ProfileLoad(highlightSettings.AllyHoverHighlight);
                     _selectedHighlightEffect.ProfileLoad(highlightSettings.AllySelectedHighlight);
@@ -82,6 +99,25 @@ namespace PFGame.VFX
                     _selectedHighlightEffect.ProfileLoad(highlightSettings.EnemySelectedHighlight);
                     break;
             }
+        }
+
+        void SetupPlayableCharacterHighlights()
+        {
+            _selectedHighlightEffect = gameObject.AddComponent<HighlightEffect>();
+            _selectedHighlightEffect.highlighted = false;
+
+            _destinationHighlightEffect = gameObject.AddComponent<HighlightEffect>();
+            _destinationHighlightEffect.highlighted = false;
+        }
+
+        void OnSetControl()
+        {
+            _selectedHighlightEffect.highlighted = true;
+        }
+
+        void OnReleaseControl()
+        {
+            _selectedHighlightEffect.highlighted = false;
         }
     }
 }
