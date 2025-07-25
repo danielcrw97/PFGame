@@ -4,7 +4,7 @@ using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
 
-namespace PFCamera
+namespace PFGame.PFCamera
 {
     public class GameCameraManager : BaseGameManager
     {

@@ -31,6 +31,11 @@ namespace PFGame.Character
             }
         }
 
+        public List<Guid> GetActionBarList()
+        {
+            return _actionBarList;
+        }
+
         void GenerateCharacterDataFromHeroData()
         {
 

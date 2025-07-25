@@ -1,5 +1,5 @@
 using NUnit.Framework;
-using PFCamera;
+using PFGame.PFCamera;
 using PFGame.Player;
 using System.Collections.Generic;
 using Unity.Cinemachine;

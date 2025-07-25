@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2a8ad27216e0904799947f4219e98c1, type: 3}
+  m_Name: GlobalCursorData
+  m_EditorClassIdentifier: 
+  Name: 
+  DefaultCursor:
+    CursorSprite: {fileID: 2800000, guid: 3b1e951f179d34342b1aca960ba77e4a, type: 3}
+    CursorHotspot: {x: 0, y: 0}

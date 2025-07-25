@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.InputSystem;
 
-namespace PFCamera
+namespace PFGame.PFCamera
 {
     public class IsometricCameraTarget : MonoBehaviour
     {

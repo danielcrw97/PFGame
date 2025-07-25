@@ -8,7 +8,7 @@ namespace PFGame.UI.View
         RectTransform _rectTransform;
         Canvas _canvas;
 
-        void Awake()
+        protected virtual void Awake()
         {
             _canvas = GetComponent<Canvas>();
             _rectTransform = GetComponent<RectTransform>();

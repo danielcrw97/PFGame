@@ -1,16 +1,23 @@
 using PFGame.Player;
+using PFGame.UI.Controller;
+using PFGame.UI.View;
 using UnityEngine;
 
 namespace App
 {
     public class AppInGameState : AppState
     {
-        PlayerController _controller;
+        PlayerController _playerController;
+        MainHUDController _hudController;
         LevelData _levelData;
 
         public AppInGameState(LevelData levelData)
         {
-            _controller = new PlayerController();
+            _playerController = new PlayerController();
+
+            MainHUDView hudView = GameObject.FindFirstObjectByType<MainHUDView>();
+            _hudController = new MainHUDController(hudView);
+
             _levelData = levelData;
         }
 
@@ -18,7 +25,9 @@ namespace App
         {
             base.OnEnter();
 
-            _controller.Init();
+            _playerController.Init();
+
+            _hudController.Init();
         }
 
         public override void Process()
@@ -26,7 +35,9 @@ namespace App
             base.Process();
 
             GameManagerMap.UpdateManagers();
-            _controller.Process();
+            _playerController.Process();
+
+            _hudController.Process();
         }
 
         // TODO - Unload level code
@@ -34,7 +45,9 @@ namespace App
         {
             base.OnExit();
 
-            _controller.Cleanup();
+            _hudController.Cleanup();
+
+            _playerController.Cleanup();
         }
     }
 }

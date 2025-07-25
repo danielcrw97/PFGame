@@ -7,5 +7,10 @@ namespace App
     public class GuidManagerContainer : ScriptableObject
     {
         public ActionGuidManagerSO ActionGuidObjectList;
+
+        public void LoadGuidData()
+        {
+            ActionGuidObjectList.LoadGuidObjects();
+        }
     }
 }

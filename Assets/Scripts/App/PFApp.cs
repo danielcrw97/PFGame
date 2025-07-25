@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using Data;
 using Library.FSM;
+using PFGame.Data;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -24,10 +25,19 @@ namespace App
         async UniTask InitApp()
         {
             await Addressables.InitializeAsync(true);
+
+            GuidManagerMap.ResetManagers();
+
+            // Load static guid data
+            InitData.GuidManagerContainer.LoadGuidData();
             
             // Init global SO data
             GlobalSOManager.Init(InitData.GlobalSOInitObject.GlobalSOList);
 
+            GlobalCursorData globalCursorData = GlobalSOManager.GetGlobalSO<GlobalCursorData>();
+            Cursor.SetCursor(globalCursorData.DefaultCursor.CursorSprite, globalCursorData.DefaultCursor.CursorHotspot, CursorMode.Auto);
+
+            // Init game managers
             GameManagerMap.InitManagers();
 
             _appFSM.PushState(new AppLoadLevelState(InitData.PrototypeSceneData));

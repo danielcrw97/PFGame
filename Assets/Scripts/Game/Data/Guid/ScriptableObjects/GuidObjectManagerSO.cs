@@ -14,7 +14,7 @@ public abstract class GuidObjectManagerSO<T> : ScriptableObject, ISerializationC
     {
     }
 
-    void OnEnable()
+    public void LoadGuidObjects()
     {
         if(Application.isPlaying)
         {

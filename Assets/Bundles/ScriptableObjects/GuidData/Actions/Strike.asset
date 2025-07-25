@@ -27,7 +27,8 @@ MonoBehaviour:
     ApplyEffectsOnHit: 0
     ActionImage:
       m_AssetGUID: 913049fbce00fa1488723285a835a7e7
-      m_SubObjectName: 
-      m_SubObjectType: 
+      m_SubObjectName: ICON_FantasyWarrior_Stat_Strength02_Clean
+      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
       m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
+      m_EditorAssetChanged: 1

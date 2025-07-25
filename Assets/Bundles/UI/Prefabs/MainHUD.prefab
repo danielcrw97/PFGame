@@ -128,6 +128,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ActionBar
       objectReference: {fileID: 0}
+    - target: {fileID: 4472938931315048963, guid: 27688f44ed9e382458837f9585da4c9d, type: 3}
+      propertyPath: m_Spacing.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7078885149952115769, guid: 27688f44ed9e382458837f9585da4c9d, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -154,11 +158,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7078885149952115769, guid: 27688f44ed9e382458837f9585da4c9d, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 500
+      value: 640
       objectReference: {fileID: 0}
     - target: {fileID: 7078885149952115769, guid: 27688f44ed9e382458837f9585da4c9d, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 7078885149952115769, guid: 27688f44ed9e382458837f9585da4c9d, type: 3}
       propertyPath: m_LocalPosition.x

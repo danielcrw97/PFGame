@@ -18,6 +18,12 @@ public class GuidObjectManager<T>
 
     public bool TryGetGuidObject(Guid guid, out T guidObj)
     {
+        if(guid == Guid.Empty)
+        {
+            guidObj = default(T);
+            return false;
+        }
+
         return GuidObjectMap.TryGetValue(guid, out guidObj);
     }
 

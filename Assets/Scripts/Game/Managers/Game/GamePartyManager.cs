@@ -3,6 +3,7 @@ using Data;
 using NUnit.Framework;
 using PFGame.Character;
 using PFGame.Serialization;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -16,6 +17,8 @@ namespace PFGame.Party
         List<IDynamicallyLoaded> _dynamicallyLoadComponents = new List<IDynamicallyLoaded>();
 
         GlobalPartySettings _partySettings;
+
+        public event Action OnSelectionChanged;
 
         public override void Init()
         {
@@ -53,6 +56,7 @@ namespace PFGame.Party
                     {
                         dynamicallyLoadedComp.OnFinishedLoad();
                     }
+
                     _dynamicallyLoadComponents.Clear();
 
                     _partyHeroes.Add(heroComp);
@@ -62,6 +66,8 @@ namespace PFGame.Party
 
         public void GetOrderedControlledPartyMembers(ref List<PFHero> orderedPartyMembers)
         {
+            orderedPartyMembers.Clear();
+
             foreach(PFHero hero in _partyHeroes)
             {
                 if(hero.TryGetComponent<PFPartyMember>(out PFPartyMember partyMember) && partyMember.IsControlled())
@@ -80,6 +86,8 @@ namespace PFGame.Party
                     partyMember.SetControlled(true);
                 }
             }
+
+            InvokeSelectionChanged();
         }
 
         public void ClearSelections()
@@ -91,6 +99,11 @@ namespace PFGame.Party
                     partyMember.SetControlled(false);
                 }
             }
+        }
+
+        public void InvokeSelectionChanged()
+        {
+            OnSelectionChanged.Invoke();
         }
     }
 }

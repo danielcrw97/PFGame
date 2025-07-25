@@ -150,7 +150,7 @@ MonoBehaviour:
   targetFXColor: {r: 0.1509126, g: 0.8490566, b: 0.1281595, a: 1}
   targetFXRotationSpeed: 50
   targetFXRotationAngle: 0
-  targetFXInitialScale: 4
+  targetFXInitialScale: 1.5
   targetFXEndScale: 1.5
   targetFXScaleToRenderBounds: 0
   targetFXSquare: 1
@@ -165,7 +165,7 @@ MonoBehaviour:
   targetFxCenterOnHitPosition: 0
   targetFxAlignToNormal: 0
   targetFXTransitionDuration: 0.5
-  targetFXStayDuration: 1.5
+  targetFXStayDuration: 0
   targetFXVisibility: 1
   targetFXGroundMinAltitude: -1000
   iconFX: 0

@@ -1,5 +1,5 @@
 using Cysharp.Threading.Tasks;
-using PFCamera;
+using PFGame.PFCamera;
 using PFGame.Character;
 using PFGame.Party;
 using System;

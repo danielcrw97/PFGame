@@ -61,6 +61,8 @@ namespace PFGame.Party
             partyManager.ClearSelections();
 
             SetControlled(true);
+
+            partyManager.InvokeSelectionChanged();
         }
     }
 }

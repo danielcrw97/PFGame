@@ -6,8 +6,10 @@ namespace PFGame.UI.View
     {
         public ActionBarView ActionBarView;
 
-        void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+
             Unity.Assertions.Assert.IsNotNull(ActionBarView);
             DontDestroyOnLoad(gameObject);
         }

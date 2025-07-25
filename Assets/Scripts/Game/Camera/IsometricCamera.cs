@@ -2,7 +2,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace PFCamera
+namespace PFGame.PFCamera
 {
     [RequireComponent(typeof(CinemachineCamera), typeof(CinemachineFollow))]
     public class IsometricCamera : MonoBehaviour
