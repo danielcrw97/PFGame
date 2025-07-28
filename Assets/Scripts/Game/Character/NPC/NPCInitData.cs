@@ -7,6 +7,7 @@ namespace PFGame.Character
     public class NPCInitData : ScriptableObject
     {
         public PFCharacterData CharacterData;
+        public PartyRelationship InitialPartyAttitude;
 
         // TODO NPC specific fields
     }

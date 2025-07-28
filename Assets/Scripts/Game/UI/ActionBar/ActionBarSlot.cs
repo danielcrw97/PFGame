@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using Library;
 using System;
 using UnityEngine;
@@ -10,6 +11,8 @@ namespace PFGame.UI.View
         public Image ActionImage;
         public Button ActionButton;
 
+        public event Action<Guid> BarSlotClicked;
+
         Guid _actionGuid = Guid.Empty;
 
         void Awake()
@@ -19,6 +22,8 @@ namespace PFGame.UI.View
 
             ActionButton.enabled = false;
             ActionImage.enabled = false;
+
+            ActionButton.onClick.AddListener(OnSlotClicked);
         }
 
         public void SetAction(Guid actionGuid)
@@ -38,6 +43,11 @@ namespace PFGame.UI.View
         public Guid GetAction()
         {
             return _actionGuid;
+        }
+
+        void OnSlotClicked()
+        {
+            BarSlotClicked.Invoke(_actionGuid);
         }
     }
 }

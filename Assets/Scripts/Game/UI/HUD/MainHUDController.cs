@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using PFGame.Character;
 using PFGame.Party;
+using PFGame.Player;
 using PFGame.UI.Cotnroller;
 using PFGame.UI.View;
 using System.Collections.Generic;
@@ -16,6 +17,8 @@ namespace PFGame.UI.Controller
         List<PFHero> _cachedSelectionList = new List<PFHero>();
         PFHero _hudCharacter;
 
+        bool _hidingHUD = false;
+
         public MainHUDController(MainHUDView hudView)
         {
             _hudView = hudView;
@@ -29,11 +32,23 @@ namespace PFGame.UI.Controller
             _barController.Init();
 
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
-            partyManager.OnSelectionChanged += OnPartySelectionChanged;
+            partyManager.OnPartyControlChanged += OnPartySelectionChanged;
         }
 
         public void Process()
         {
+            bool shouldHideHUD = ShouldHideHUD();
+            if(shouldHideHUD && !_hidingHUD)
+            {
+                _hudView.DisableView();
+                _hidingHUD = true;
+            }
+            else if(!shouldHideHUD && _hidingHUD)
+            {
+                _hudView.EnableView();
+                _hidingHUD = false;
+            }
+
             _barController.Process();
         }
 
@@ -57,10 +72,6 @@ namespace PFGame.UI.Controller
                 {
                     UpdateHUDForCharacter(selectedCharacter);
                 }
-                else
-                {
-                    ClearCharacterHUD();
-                }
 
                 _hudCharacter = selectedCharacter;
             }
@@ -75,6 +86,21 @@ namespace PFGame.UI.Controller
         {
             // Cleanup HUD referencing a single character
             _barController.HideBar();
+        }
+
+        // TODO Later need to split this up into hiding action bar vs hiding everything (like when selecting targets etc)
+        bool ShouldHideHUD()
+        {
+            // Check we have a valid character for hiding the HUD
+            if (!_hudCharacter)
+                return true;
+
+            // Check the player state
+            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
+            if (playerManager.GetCurrentPlayerState().ShouldHideHUD())
+                return true;
+
+            return false;
         }
     }
 }

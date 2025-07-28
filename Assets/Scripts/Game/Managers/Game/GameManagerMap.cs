@@ -5,6 +5,7 @@ using PFGame.Party;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using PFGame.Player;
 
 public static class GameManagerMap
 {
@@ -23,21 +24,12 @@ public static class GameManagerMap
 
     public static void InitManagers()
     {
-        GameCameraManager cameraManager = new GameCameraManager();
-        cameraManager.Init();
-        _gameManagers[typeof(GameCameraManager)] = cameraManager;
+        InstantiateManagers();
 
-        GamePartyManager partyManager = new GamePartyManager();
-        partyManager.Init();
-        _gameManagers[typeof(GamePartyManager)] = partyManager;
-
-        GameCharacterManager characterManager = new GameCharacterManager();
-        characterManager.Init();
-        _gameManagers[typeof(GameCharacterManager)] = characterManager;
-
-        GameSelectionManager selectionManager = new GameSelectionManager();
-        selectionManager.Init();
-        _gameManagers[typeof(GameSelectionManager)] = selectionManager;
+        foreach (BaseGameManager manager in _gameManagers.Values)
+        {
+            manager.Init();
+        }
 
         foreach (BaseGameManager manager in _gameManagers.Values)
         {
@@ -59,5 +51,24 @@ public static class GameManagerMap
         {
             manager.Process();
         }
+    }
+
+    static void InstantiateManagers()
+    {
+        // TODO Automate this!
+        GameCameraManager cameraManager = new GameCameraManager();
+        _gameManagers[typeof(GameCameraManager)] = cameraManager;
+
+        GamePartyManager partyManager = new GamePartyManager();
+        _gameManagers[typeof(GamePartyManager)] = partyManager;
+
+        GameCharacterManager characterManager = new GameCharacterManager();
+        _gameManagers[typeof(GameCharacterManager)] = characterManager;
+
+        GameSelectionManager selectionManager = new GameSelectionManager();
+        _gameManagers[typeof(GameSelectionManager)] = selectionManager;
+
+        GamePlayerManager playerManager = new GamePlayerManager();
+        _gameManagers[typeof(GamePlayerManager)] = playerManager;
     }
 }

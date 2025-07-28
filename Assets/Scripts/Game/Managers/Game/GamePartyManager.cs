@@ -18,7 +18,7 @@ namespace PFGame.Party
 
         GlobalPartySettings _partySettings;
 
-        public event Action OnSelectionChanged;
+        public event Action OnPartyControlChanged;
 
         public override void Init()
         {
@@ -87,7 +87,7 @@ namespace PFGame.Party
                 }
             }
 
-            InvokeSelectionChanged();
+            InvokePartyControlChanged();
         }
 
         public void ClearSelections()
@@ -101,9 +101,9 @@ namespace PFGame.Party
             }
         }
 
-        public void InvokeSelectionChanged()
+        public void InvokePartyControlChanged()
         {
-            OnSelectionChanged.Invoke();
+            OnPartyControlChanged.Invoke();
         }
     }
 }

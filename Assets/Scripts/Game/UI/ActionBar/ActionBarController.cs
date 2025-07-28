@@ -1,6 +1,10 @@
+using NUnit.Framework;
 using PFGame.Character;
 using PFGame.Party;
+using PFGame.Player;
 using PFGame.UI.View;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PFGame.UI.Cotnroller
@@ -17,6 +21,12 @@ namespace PFGame.UI.Cotnroller
         public void Init()
         {
             GameManagerMap.GetManager<GamePartyManager>();
+
+            List<ActionBarSlot> barSlots = _barView.GetBarSlots();
+            foreach (ActionBarSlot slot in barSlots)
+            {
+                slot.BarSlotClicked += SlotClicked;
+            }
         }
 
         public void Process()
@@ -26,7 +36,11 @@ namespace PFGame.UI.Cotnroller
 
         public void Cleanup()
         {
-
+            List<ActionBarSlot> barSlots = _barView.GetBarSlots();
+            foreach (ActionBarSlot slot in barSlots)
+            {
+                slot.BarSlotClicked -= SlotClicked;
+            }
         }
 
         public void UpdateForCharacter(PFHero hero)
@@ -39,6 +53,17 @@ namespace PFGame.UI.Cotnroller
         public void HideBar()
         {
             _barView.DisableView();
+        }
+
+        void SlotClicked(Guid actionGuid)
+        {
+            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
+
+            SelectTargetParams selectTargetParams = new SelectTargetParams();
+            selectTargetParams.ActionGuid = actionGuid;
+
+            PlayerSelectTargetState selectTargetState = new PlayerSelectTargetState(selectTargetParams);
+            playerManager.SetPlayerState(selectTargetState);
         }
     }
 }

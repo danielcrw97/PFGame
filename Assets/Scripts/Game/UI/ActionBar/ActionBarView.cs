@@ -36,6 +36,11 @@ namespace PFGame.UI.View
             }
         }
 
+        public List<ActionBarSlot> GetBarSlots()
+        {
+            return _slotList;
+        }
+
         public void UpdateActionBarWithActions(List<Guid> actionGuidList)
         {
             // Release sprites

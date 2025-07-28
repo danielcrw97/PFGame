@@ -62,7 +62,7 @@ namespace PFGame.Party
 
             SetControlled(true);
 
-            partyManager.InvokeSelectionChanged();
+            partyManager.InvokePartyControlChanged();
         }
     }
 }
