@@ -6,10 +6,10 @@ namespace PFGame.Character
     // In order from best -> worst
     public enum PartyRelationship
     {
-        Member,
-        Ally,
-        Neutral,
         Enemy,
+        Neutral,
+        Ally,
+        Member
     }
 
     public class RelationshipComponent : MonoBehaviour

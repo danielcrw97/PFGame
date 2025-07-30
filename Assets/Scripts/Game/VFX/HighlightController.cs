@@ -83,6 +83,10 @@ namespace PFGame.VFX
         public void SetSettingsForPartyRelationship(PartyRelationship _relationship)
         {
             GlobalHighlightSettings highlightSettings = GlobalSOManager.GetGlobalSO<GlobalHighlightSettings>();
+
+            if (!highlightSettings)
+                return;
+
             switch (_relationship)
             {
                 case PartyRelationship.Member:

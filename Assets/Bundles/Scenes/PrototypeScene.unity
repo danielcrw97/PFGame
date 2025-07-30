@@ -317,127 +317,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4175081708114804, guid: 748c68c5dafc82b41a9d4c998986c382, type: 3}
   m_PrefabInstance: {fileID: 304236019}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &410087039
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 410087041}
-  - component: {fileID: 410087040}
-  - component: {fileID: 410087042}
-  m_Layer: 0
-  m_Name: Directional Light
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!108 &410087040
-Light:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 410087039}
-  m_Enabled: 0
-  serializedVersion: 11
-  m_Type: 1
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 2
-  m_Range: 10
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize: 10
-  m_Shadows:
-    m_Type: 2
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 5000
-  m_UseColorTemperature: 1
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
---- !u!4 &410087041
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 410087039}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
-  m_LocalPosition: {x: 0, y: 3, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!114 &410087042
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 410087039}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Version: 3
-  m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
-  m_LightLayerMask: 1
-  m_RenderingLayers: 1
-  m_CustomShadowLayers: 0
-  m_ShadowLayerMask: 1
-  m_ShadowRenderingLayers: 1
-  m_LightCookieSize: {x: 1, y: 1}
-  m_LightCookieOffset: {x: 0, y: 0}
-  m_SoftShadowQuality: 1
 --- !u!1 &417258044
 GameObject:
   m_ObjectHideFlags: 0
@@ -938,7 +817,7 @@ Transform:
   m_GameObject: {fileID: 672118298}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.54, y: 4.84, z: -4.02}
+  m_LocalPosition: {x: 3.37, y: 7.5, z: -4.02}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1882,7 +1761,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   version: 1073741824
   data:
-    dataString: UEsDBBQAAAgIAAAAIexL3bCuSQIAALkEAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGVU01z2jAQ/SuMz00HcEqhxxqaHpLQwcw0k04Pi7TYGmSJSjIfyeS/d1fYYNpeevL47b79ePv0mogSHIiAbgFS1T751Ou///Culwhrgq3dAxxmzllH+JBR1DpXLxjThpy3B72BlcavqIoyNGktmGlVrc4lKzjk2m6ZnPZP/zNZ4D2aIpTMjKAyCyyUNU2blDCUKli3VBobcDAcExwa4Okv5PmM1B6Zx3sFVyMhW3T3cET3YKVaKwGBenH4x08KSlWh8YRQlBsl0xZIpwnFVyA2hbO1kUsHO3QeVkqrcOTU783SnOdQ4w5MuHOwLfParUHguaR9tGGBv2rlYq6wWqPgMXIMQZmCp3ntwC0xju2Zsi2PXgmfCzQcMbXWf6DD6QXXcV3wG67bS3aga2bdDHpvrBkUTSwq4MCTGUjDjPoryQ3P0p1jD+jLqOkatL+KLNE5UOYfnKXD7hnCKfFkmwq2U7s3HqqtJgG+kCGj5dJGHp5j0RaaYgCl+cIUtSY76XQeiZfmvZwN8banpQ/sQkKPzfeFv3H/tXUC5We+qc/QUI//YTSGbPIH/ZZx21IIiiRf2j3POK8DrYgXITjwSBfOrDGne3eFbWmNhy40g+DQh5w+opwbfXx67tDQsBMfYVcRN6ujrS7colby2gtJ2hdjOViNJtAfjaA/ucHbySjFcSom45HEj+skbqGMCgr0N6qvQ6sMPWnT6W2giiUXKOhkvfgE2LTSwf5OvVS24wJl1jYX5Awzvy7i6dSgSVw5i4+/8zSS17fk7TdQSwMEFAAACAgAAAAh7D2xRQluAAAAeQAAAAkAJABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGrVipLLSrOzM9TslIw1TPWs9BRUEovSizIKAYKGII4pZkpIHa0krFBskWKYZKZZaKBmVmigaVuqomlmXGqhXGypYVZSqp5mlIsUH1JZUGqX2JuKkRPQGJJRlpmXkpmXrpeUGpyYnGJO8hwpdhaAFBLAQItABQAAAgIAAAAIexL3bCuSQIAALkEAAALACQAAAAAAAAAAAAAAAAAAABncmFwaDAuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLAQItABQAAAgIAAAAIew9sUUJbgAAAHkAAAAJACQAAAAAAAAAAAAAAJYCAABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwUGAAAAAAIAAgC4AAAATwMAAAAA
+    dataString: UEsDBBQAAAgIAAAAIey53q55cgIAANsEAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFtVF1z2jAQ/CuMnxvG2NjgPhZo+pCPDmammXT6cMiHrUGWqCRDCJP/Hp2wwWn65GH3dk93WnEKWAUamEW9hII3Jvg6CIfJl0HAlLSq0ffwstBaaYdHhKIQOX9FXxZR3QHEFtYCfyAvK9uWdeBM8Hp9sazhJRdqR+I4PP9eFCXeoSxtRUoPcrnEkivZtokdhgW3Sq+4wBYcRVMH2xZ4+oQ8X5DGIOloLqsbdMgO9R0cUd+rgm84A+t6Ef37jyMLXqM0DnEsNQrmHRDPA8evgW1LrRpZrDTsURtYc8HtkUp/tUNTnUaBe5D2VsOuyhu9AYYXS/Wg7BL/Nlz7WqaEQEbHyNFaLks6zakHd0J/bEOSXXU0nJmcoSTm9PYPFs07VPhRwWwJGAR7EA0pbkYDYi2ULeen12BcENz+Zq43L6jZZW0X7h5N5fe5AWE+MCvUGrj8j2alsX8F9lx4jkwNu7k6SAP1Trjhv7sw+rjF7WroHMvOaI4WuKDbdaySs/OOLkeSjRA0l1bW3+t56BdKoEOP7feVvn7+jdIMi290n2aG0vW4KuJhMgnjLJx0ymGWZpMki1qHm3g4iZJkHH9yakPa+oy71tFwnIbjaZwkrcMoGYZhmGbR2FuYSh1oksfGukXgdV1EPLgMzJSU50T019/J2pRdZRJBo7G5+7DqUYrj03NPhpKy+gD72mlnjQ/eVVs2vPiYmCAO2bQYrdMMwjSFMLvBcZbGOI1ZNk0LnGwCPwWX3HIQP52/sN3G3aOXvd4Sam+5ROYuduAfCcW60HC45a+16mWFy43KmcuPfPxoYlwgQLhVFwv/99B7PMHpLXh7B1BLAwQUAAAICAAAACHsIKDJ7XQAAACFAAAACQAkAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAatWKkstKs7Mz1OyUjDVM9az0FFQSi9KLMgoBgoYgTilmSkgdrSSsUGyRYphkpllooGZWaKBpW6qiaWZcaqFcbKlhVlKqnmako5CXmlOTixQV0llQapfYm4qRGdAYklGWmZeSmZeul5QanJicYk7yAqY+loAUEsBAi0AFAAACAgAAAAh7LnernlyAgAA2wQAAAsAJAAAAAAAAAAAAAAAAAAAAGdyYXBoMC5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsBAi0AFAAACAgAAAAh7CCgye10AAAAhQAAAAkAJAAAAAAAAAAAAAAAvwIAAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLBQYAAAAAAgACALgAAAB+AwAAAAA=
     file_cachedStartup: {fileID: 0}
     cacheStartup: 0
   showNavGraphs: 1
@@ -1931,7 +1810,7 @@ Transform:
   m_GameObject: {fileID: 1755324470}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.99087, y: 0.0214, z: 11.03015}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2153,7 +2032,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -8.21
+      value: -6.48
       objectReference: {fileID: 0}
     - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2187,6 +2066,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SkeletonChampion
       objectReference: {fileID: 0}
+    - target: {fileID: 8657264673474928241, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: NPCInitData
+      value: 
+      objectReference: {fileID: 11400000, guid: a1a16b216d9a91747b50dc626c43ba68, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2328,7 +2211,6 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 417258045}
   - {fileID: 1755324472}

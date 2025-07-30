@@ -1,10 +1,11 @@
 using Library;
+using Sirenix.OdinInspector;
 using System;
 using System.ComponentModel;
 using Unity.Collections;
 using UnityEngine;
 
-public abstract class GuidObjectSO : ScriptableObject, ISerializationCallbackReceiver
+public abstract class GuidObjectSO : SerializedScriptableObject, ISerializationCallbackReceiver
 {
     public SGuid Guid;
 
@@ -24,14 +25,5 @@ public abstract class GuidObjectSO : ScriptableObject, ISerializationCallbackRec
         {
             Guid = SGuid.Generate();
         }
-    }
-
-    public void OnBeforeSerialize()
-    {
-        Debug.Log("Deserialized Object!");
-    }
-
-    public void OnAfterDeserialize()
-    {
     }
 }

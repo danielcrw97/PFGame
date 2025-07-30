@@ -12,23 +12,79 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67dab2842d3cceb499b17e45200cddf2, type: 3}
   m_Name: Strike
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: ActionData
+      Entry: 7
+      Data: PFGame.Data.ActionData, Assembly-CSharp
+    - Name: ActionCost
+      Entry: 3
+      Data: 1
+    - Name: SelectionType
+      Entry: 3
+      Data: 0
+    - Name: TargetCondition
+      Entry: 6
+      Data: 
+    - Name: Range
+      Entry: 4
+      Data: 0
+    - Name: AnimationReference
+      Entry: 7
+      Data: 0|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
+        UnityEngine.AnimationModule]], Unity.Addressables
+    - Name: m_AssetGUID
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectName
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectType
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectGUID
+      Entry: 6
+      Data: 
+    - Name: m_EditorAssetChanged
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ApplyEffectsOnHit
+      Entry: 5
+      Data: false
+    - Name: ActionImage
+      Entry: 7
+      Data: 1|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+        UnityEngine.CoreModule]], Unity.Addressables
+    - Name: m_AssetGUID
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectName
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectType
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectGUID
+      Entry: 6
+      Data: 
+    - Name: m_EditorAssetChanged
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   Guid:
-    GuidString: ce84f527-4677-45f2-8f10-9a453a22370d
-  ActionData:
-    ActionCost: 1
-    SelectionType: 0
-    Range: 5
-    AnimationReference:
-      m_AssetGUID: 
-      m_SubObjectName: 
-      m_SubObjectType: 
-      m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
-    ApplyEffectsOnHit: 0
-    ActionImage:
-      m_AssetGUID: 913049fbce00fa1488723285a835a7e7
-      m_SubObjectName: ICON_FantasyWarrior_Stat_Strength02_Clean
-      m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0,
-        Culture=neutral, PublicKeyToken=null
-      m_SubObjectGUID: 
-      m_EditorAssetChanged: 1
+    GuidString: 080f798c-e9f2-40eb-b713-f4f6b22fc6c7

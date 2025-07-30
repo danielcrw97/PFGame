@@ -27,7 +27,7 @@ namespace Data
                 return (T)globalSO;
             }
 
-            Debug.LogError(string.Format("GlobalSOManager::GetGlobalSO - No instance of Global SO {0}, must be added to resources", typeof(T).Name));
+            Debug.LogWarning(string.Format("GlobalSOManager::GetGlobalSO - No instance of Global SO {0}, must be added to GlobalSOContainer", typeof(T).Name));
             return null;
         }
     }

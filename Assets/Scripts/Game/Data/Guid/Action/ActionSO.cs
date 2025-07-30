@@ -1,3 +1,4 @@
+using Sirenix.Serialization;
 using UnityEngine;
 
 namespace PFGame.Data
