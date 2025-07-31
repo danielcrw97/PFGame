@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace PFGame.Data
 {
-    [CreateAssetMenu(fileName = "PFConditionIsEnemy", menuName = "Scriptable Objects/Conditions/IsEnemy")]
     public class PFConditionIsEnemy : PFCondition
     {
         public override bool Evaluate(PFConditionContext context)

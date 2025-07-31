@@ -11,6 +11,7 @@ namespace PFGame.UI.Cotnroller
 {
     public class ActionBarController
     {
+        PFHero _currentHero;
         ActionBarView _barView;
 
         public ActionBarController(ActionBarView barView)
@@ -45,8 +46,8 @@ namespace PFGame.UI.Cotnroller
 
         public void UpdateForCharacter(PFHero hero)
         {
+            _currentHero = hero;
             _barView.EnableView();
-
             _barView.UpdateActionBarWithActions(hero.GetActionBarList());
         }
 
@@ -57,10 +58,14 @@ namespace PFGame.UI.Cotnroller
 
         void SlotClicked(Guid actionGuid)
         {
+            if (!_currentHero)
+                return;
+
             GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
 
             SelectTargetParams selectTargetParams = new SelectTargetParams();
             selectTargetParams.ActionGuid = actionGuid;
+            selectTargetParams.SourceCharacter = _currentHero;
 
             PlayerSelectTargetState selectTargetState = new PlayerSelectTargetState(selectTargetParams);
             playerManager.SetPlayerState(selectTargetState);

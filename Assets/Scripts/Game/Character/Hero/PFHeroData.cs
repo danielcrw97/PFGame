@@ -9,11 +9,9 @@ namespace PFGame.Character
         Fighter,
     }
 
-    [Serializable]
     public struct PFHeroData
     {
         public HeroClass Class;
-
         public Sprite MediumImage;
     }
 }

@@ -18,6 +18,11 @@ namespace PFGame.Player
 
         public void Process()
         {
+            if(!_playerFSM.HasStates())
+            {
+                _playerFSM.PushState(new PlayerDefaultState());
+            }
+
             _playerFSM.UpdateStates();
         }
 

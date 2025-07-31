@@ -100,7 +100,6 @@ namespace PFGame.VFX
                     break;
                 default:
                     _hoverHighlightEffect.ProfileLoad(highlightSettings.EnemyHoverHighlight);
-                    _selectedHighlightEffect.ProfileLoad(highlightSettings.EnemySelectedHighlight);
                     break;
             }
         }

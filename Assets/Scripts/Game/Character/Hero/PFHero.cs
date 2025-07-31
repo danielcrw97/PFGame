@@ -19,6 +19,8 @@ namespace PFGame.Character
             base.Awake();
 
             GenerateCharacterDataFromHeroData();
+
+            BuildComponentsFromCharacterData();
         }
 
         protected override void Start()

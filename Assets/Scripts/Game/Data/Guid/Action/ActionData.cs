@@ -14,6 +14,8 @@ namespace PFGame.Data
 
     public struct ActionData
     {
+        [Header("General")]
+        public string Name;
         public byte ActionCost;
 
         [Header("Targeting")]
@@ -22,6 +24,7 @@ namespace PFGame.Data
         public float Range;
 
         [Header("Behaviours")]
+        public List<PFBehaviour> Behaviours;
 
         [Header("Animation")]
         public AssetReferenceT<AnimationClip> AnimationReference;

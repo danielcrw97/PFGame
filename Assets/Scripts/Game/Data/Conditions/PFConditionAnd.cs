@@ -7,7 +7,6 @@ using UnityEngine;
 
 namespace PFGame.Data
 {
-    [CreateAssetMenu(fileName = "PFConditionAnd", menuName = "Scriptable Objects/Conditions/ConditionAnd")]
     public class PFConditionAnd : PFCondition
     {
         public List<PFCondition> Conditions;

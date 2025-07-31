@@ -15,6 +15,8 @@ public class PFNPC : PFCharacter
 
         // Initilaize NPC stats
         InitializeNPCStats(NPCInitData);
+
+        BuildComponentsFromCharacterData();
     }
 
     void InitializeNPCStats(NPCInitData initData)

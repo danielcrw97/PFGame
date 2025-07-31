@@ -10,7 +10,7 @@ namespace PFGame.Character
     public struct PFCharacterData
     {
         public byte Speed;
-        public ushort BaseHP;
+        public short BaseHP;
         public sbyte Perception;
         public sbyte FortSave;
         public sbyte ReflexSave;

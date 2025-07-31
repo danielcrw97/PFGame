@@ -8,6 +8,5 @@ public class GlobalHighlightSettings : GlobalScriptableObject
     public HighlightProfile AllyHoverHighlight;
     public HighlightProfile AllyDestinationHighlight;
 
-    public HighlightProfile EnemySelectedHighlight;
     public HighlightProfile EnemyHoverHighlight;
 }

@@ -9,5 +9,11 @@ namespace PFGame.Player
         {
             return false;
         }
+
+        protected void ReturnToDefaultState()
+        {
+            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
+            playerManager.SetPlayerState(new PlayerDefaultState());
+        }
     }
 }

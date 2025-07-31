@@ -3,6 +3,7 @@ using Library;
 using NUnit.Framework;
 using Pathfinding;
 using PFGame.Data;
+using PFGame.Health;
 using PFGame.Player;
 using PFGame.VFX;
 using System;
@@ -29,6 +30,7 @@ namespace PFGame.Character
             gameObject.AddComponent<HighlightController>();
             gameObject.AddComponent<PFTaskComponent>();
             gameObject.AddComponent<RelationshipComponent>();
+
         }
 
         protected virtual void Start()
@@ -57,6 +59,12 @@ namespace PFGame.Character
             {
                 _actionSet.Add(actionSO.Guid.SysGuid);
             }
+        }
+
+        protected void BuildComponentsFromCharacterData()
+        {
+            HealthComponent healthComponent = gameObject.AddComponent<HealthComponent>();
+            healthComponent.Init(_characterData);
         }
     }
 }

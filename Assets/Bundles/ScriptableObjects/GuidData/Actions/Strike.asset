@@ -24,6 +24,9 @@ MonoBehaviour:
     - Name: ActionData
       Entry: 7
       Data: PFGame.Data.ActionData, Assembly-CSharp
+    - Name: Name
+      Entry: 1
+      Data: Strike
     - Name: ActionCost
       Entry: 3
       Data: 1
@@ -31,14 +34,36 @@ MonoBehaviour:
       Entry: 3
       Data: 0
     - Name: TargetCondition
-      Entry: 6
+      Entry: 7
+      Data: 0|PFGame.Data.PFConditionIsEnemy, Assembly-CSharp
+    - Name: 
+      Entry: 8
       Data: 
     - Name: Range
       Entry: 4
-      Data: 0
+      Data: 5
+    - Name: Behaviours
+      Entry: 7
+      Data: 1|System.Collections.Generic.List`1[[PFGame.Data.PFBehaviour, Assembly-CSharp]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 2|PFGame.Data.PFBehaviourPerformWeaponAttack, Assembly-CSharp
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: AnimationReference
       Entry: 7
-      Data: 0|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
+      Data: 3|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
         UnityEngine.AnimationModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 6
@@ -63,23 +88,24 @@ MonoBehaviour:
       Data: false
     - Name: ActionImage
       Entry: 7
-      Data: 1|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+      Data: 4|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
-      Entry: 6
-      Data: 
+      Entry: 1
+      Data: 913049fbce00fa1488723285a835a7e7
     - Name: m_SubObjectName
-      Entry: 6
-      Data: 
+      Entry: 1
+      Data: ICON_FantasyWarrior_Stat_Strength02_Clean
     - Name: m_SubObjectType
-      Entry: 6
-      Data: 
+      Entry: 1
+      Data: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
     - Name: m_SubObjectGUID
-      Entry: 6
+      Entry: 1
       Data: 
     - Name: m_EditorAssetChanged
       Entry: 5
-      Data: false
+      Data: true
     - Name: 
       Entry: 8
       Data: 

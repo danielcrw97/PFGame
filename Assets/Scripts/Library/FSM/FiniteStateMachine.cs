@@ -56,6 +56,11 @@ namespace Library.FSM
             return _stateArray.Count > 0 ? _stateArray[_stateArray.Count - 1] : null;
         }
 
+        public bool HasStates()
+        {
+            return _stateArray.Count > 0;
+        }
+
         public void UpdateStates()
         {
             _currentStateUpdateIndex = 0;
@@ -85,13 +90,13 @@ namespace Library.FSM
         {
             OnQuitState(oldState);
 
-            Unity.Assertions.Assert.IsTrue(newState is T, string.Format("FinieStateMachine::OnSwitchState - Adding state of type {0} to machine with types {1}", newState.GetType().Name, typeof(T).Name));
+            Unity.Assertions.Assert.IsTrue(newState.GetType().IsSubclassOf(typeof(T)), string.Format("FinieStateMachine::OnSwitchState - Adding state of type {0} to machine with types {1}", newState.GetType().Name, typeof(T).Name));
             PushState((T)newState);
         }
 
         void OnCreatedChild(FSMState newState)
         {
-            Unity.Assertions.Assert.IsTrue(newState is T, string.Format("FinieStateMachine::OnCreatedChild - Adding state of type {0} to machine with types {1}", newState.GetType().Name, typeof(T).Name));
+            Unity.Assertions.Assert.IsTrue(newState.GetType().IsSubclassOf(typeof(T)), string.Format("FinieStateMachine::OnCreatedChild - Adding state of type {0} to machine with types {1}", newState.GetType().Name, typeof(T).Name));
             PushState((T)newState);
         }
 
@@ -121,7 +126,7 @@ namespace Library.FSM
         public event Action<FSMState> CreatedStateEvent = default;
         public event Action<FSMState> QuitStateEvent = default;
 
-        FSMState _childState;
+        protected FSMState _childState;
         bool _paused;
 
         public virtual void OnEnter()
@@ -161,8 +166,8 @@ namespace Library.FSM
                 _childState.QuitState();
             }
 
-            CreatedStateEvent.Invoke(_childState);
             _childState = newState;
+            CreatedStateEvent.Invoke(_childState);
         }
 
         protected void QuitState()
