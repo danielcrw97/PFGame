@@ -27,6 +27,11 @@ namespace PFGame.AI
             _taskParams = taskParams;
         }
 
+        public override PFTaskType GetTaskType()
+        {
+            return PFTaskType.PerformAction;
+        }
+
         public override void OnEnter()
         {
             base.OnEnter();

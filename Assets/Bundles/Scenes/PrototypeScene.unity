@@ -185,6 +185,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4175081708114804, guid: 748c68c5dafc82b41a9d4c998986c382, type: 3}
   m_PrefabInstance: {fileID: 177801510}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &231373476 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5479241206770136513, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+  m_PrefabInstance: {fileID: 1960225717}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &231373484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 231373476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bee0a6fa1f5d4f4db481219040523c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1073741824
+  graphMask:
+    value: -1
+  type: 5
+  mesh: {fileID: 0}
+  rectangleSize: {x: 1, y: 1}
+  circleRadius: 0.3
+  circleResolution: 6
+  height: 1
+  meshScale: 1
+  center: {x: 0, y: 0, z: 0}
+  updateDistance: 0.4
+  isDual: 0
+  radiusExpansionMode: 1
+  cutsAddedGeom: 1
+  updateRotationDistance: 10
+  useRotationAndScale: 0
 --- !u!1001 &272336010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1043,7 +1077,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 938217419}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1764de1de43cc4d19af52679d3eaae06, type: 3}
   m_Name: 
@@ -2066,6 +2100,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SkeletonChampion
       objectReference: {fileID: 0}
+    - target: {fileID: 7855173811964457378, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8657264673474928241, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
       propertyPath: NPCInitData
       value: 
@@ -2073,7 +2111,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5479241206770136513, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 231373484}
   m_SourcePrefab: {fileID: 100100000, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
 --- !u!1001 &2084777352
 PrefabInstance:

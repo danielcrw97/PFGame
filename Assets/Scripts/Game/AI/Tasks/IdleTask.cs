@@ -8,5 +8,10 @@ namespace PFGame.AI
         public IdleTask(PFCharacter character) : base(character)
         {
         }
+
+        public override PFTaskType GetTaskType()
+        {
+            return PFTaskType.Idle;
+        }
     }
 }

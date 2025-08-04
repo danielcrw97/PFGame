@@ -82,7 +82,7 @@ MonoBehaviour:
     m_NumAlphaKeys: 2
   outlineGradientInLocalSpace: 0
   outlineBlurPasses: 2
-  outlineWidth: 0.45
+  outlineWidth: 0.25
   outlineQuality: 1
   outlineEdgeMode: 0
   outlineEdgeThreshold: 0.995

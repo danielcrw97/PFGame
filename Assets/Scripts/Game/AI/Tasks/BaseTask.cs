@@ -4,9 +4,19 @@ using UnityEngine;
 
 namespace PFGame.AI
 {
+    public enum PFTaskType
+    {
+        Idle,
+        MoveToPosition,
+        PerformAction,
+        WeaponAttack
+    }
+
     public abstract class BaseTask : FSMState
     {
         PFCharacter _character;
+
+        public abstract PFTaskType GetTaskType();
 
         protected BaseTask(PFCharacter character)
         {

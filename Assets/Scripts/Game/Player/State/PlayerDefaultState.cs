@@ -15,6 +15,8 @@ namespace PFGame.Player
         InputAction _selectAction;
         InputAction _selectAllAction;
 
+        int _floorLayer;
+
         List<PFHero> _orderedPartyMemebers = new List<PFHero>(4);
 
         public override void OnEnter()
@@ -23,6 +25,8 @@ namespace PFGame.Player
 
             _selectAction = InputSystem.actions.FindAction("Select");
             _selectAllAction = InputSystem.actions.FindAction("SelectAll");
+
+            _floorLayer = LayerMask.NameToLayer("Floor");
         }
         public override void Process()
         {
@@ -44,7 +48,7 @@ namespace PFGame.Player
                 {
                     selectable.OnSelected();
                 }
-                else
+                else if(selectionHit.collider.gameObject.layer == _floorLayer)
                 {
                     ProcessMoveParty(selectionHit);
                 }

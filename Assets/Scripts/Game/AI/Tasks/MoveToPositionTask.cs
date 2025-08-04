@@ -20,6 +20,11 @@ namespace PFGame.AI
             character.TryGetComponent<FollowerEntity>(out _navComponent);
         }
 
+        public override PFTaskType GetTaskType()
+        {
+            return PFTaskType.MoveToPosition;
+        }
+
         public override void OnEnter()
         {
             base.OnEnter();
