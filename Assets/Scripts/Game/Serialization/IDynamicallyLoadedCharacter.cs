@@ -1,7 +1,7 @@
 
 namespace PFGame.Serialization
 {
-    public interface IDynamicallyLoaded
+    public interface IDynamicallyLoadedCharacter
     {
         public void OnFinishedLoad();
     }

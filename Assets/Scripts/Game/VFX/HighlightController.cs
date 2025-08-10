@@ -19,7 +19,7 @@ namespace PFGame.VFX
     }
 
 
-    public class HighlightController : MonoBehaviour, IHoverable, IDynamicallyLoaded
+    public class HighlightController : MonoBehaviour, IHoverable, IDynamicallyLoadedCharacter
     {
         HighlightEffect _hoverHighlightEffect;
         HighlightEffect _selectedHighlightEffect;

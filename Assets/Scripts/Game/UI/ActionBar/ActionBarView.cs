@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using PFGame.Data;
+using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,29 +10,29 @@ using UnityEngine.UI;
 
 namespace PFGame.UI.View
 {
-    [RequireComponent(typeof(GridLayoutGroup))]
     public class ActionBarView : CanvasView
     {
         public int NumBarSlots = 10;
+        public GridLayoutGroup GridLayout;
+
+        [AssetsOnly]
         public ActionBarSlot SlotPrefab;
 
         List<AsyncOperationHandle<Sprite>> _loadedSprites = new List<AsyncOperationHandle<Sprite>>();
 
         List<ActionBarSlot> _slotList = new List<ActionBarSlot>();
-        GridLayoutGroup _layoutGroup;
 
         protected override void Awake()
         {
             base.Awake();
 
+            Unity.Assertions.Assert.IsNotNull(GridLayout);
             Unity.Assertions.Assert.IsNotNull(SlotPrefab);
-
-            _layoutGroup = GetComponent<GridLayoutGroup>();
 
             _slotList.Capacity = NumBarSlots;
             for(int i = 0; i < NumBarSlots; ++i)
             {
-                ActionBarSlot newSlot = Instantiate(SlotPrefab, transform);
+                ActionBarSlot newSlot = Instantiate(SlotPrefab, GridLayout.transform);
                 _slotList.Add(newSlot);
             }
         }

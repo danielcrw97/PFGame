@@ -15,6 +15,11 @@ public class BaseGameManager
         await UniTask.CompletedTask; 
     }
 
+    public virtual void PostLoad()
+    {
+
+    }
+
     public virtual void OnUnloadLevel() 
     {
     }

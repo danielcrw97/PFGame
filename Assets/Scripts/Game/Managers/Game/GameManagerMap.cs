@@ -6,6 +6,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using PFGame.Player;
+using PFGame.Serialization;
+using PFGame;
 
 public static class GameManagerMap
 {
@@ -43,6 +45,11 @@ public static class GameManagerMap
         {
             await manager.OnLoadLevel(levelData);
         }
+
+        foreach (BaseGameManager manager in _gameManagers.Values)
+        {
+            manager.PostLoad();
+        }
     }
 
     public static void UpdateManagers()
@@ -56,19 +63,11 @@ public static class GameManagerMap
     static void InstantiateManagers()
     {
         // TODO Automate this!
-        GameCameraManager cameraManager = new GameCameraManager();
-        _gameManagers[typeof(GameCameraManager)] = cameraManager;
-
-        GamePartyManager partyManager = new GamePartyManager();
-        _gameManagers[typeof(GamePartyManager)] = partyManager;
-
-        GameCharacterManager characterManager = new GameCharacterManager();
-        _gameManagers[typeof(GameCharacterManager)] = characterManager;
-
-        GameSelectionManager selectionManager = new GameSelectionManager();
-        _gameManagers[typeof(GameSelectionManager)] = selectionManager;
-
-        GamePlayerManager playerManager = new GamePlayerManager();
-        _gameManagers[typeof(GamePlayerManager)] = playerManager;
+        _gameManagers[typeof(GameCameraManager)] = new GameCameraManager();
+        _gameManagers[typeof(GameNavigationManager)] = new GameNavigationManager();
+        _gameManagers[typeof(GamePartyManager)] = new GamePartyManager();
+        _gameManagers[typeof(GameCharacterManager)] = new GameCharacterManager();
+        _gameManagers[typeof(GameSelectionManager)] = new GameSelectionManager();
+        _gameManagers[typeof(GamePlayerManager)] = new GamePlayerManager();
     }
 }

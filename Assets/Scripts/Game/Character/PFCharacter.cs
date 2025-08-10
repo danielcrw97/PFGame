@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static Pathfinding.BlockManager;
 
 namespace PFGame.Character
 {
@@ -30,6 +31,9 @@ namespace PFGame.Character
             gameObject.AddComponent<HighlightController>();
             gameObject.AddComponent<PFTaskComponent>();
             gameObject.AddComponent<RelationshipComponent>();
+
+            BlockManager blockManager = GameObject.FindFirstObjectByType<BlockManager>();
+            _navComp.pathfindingSettings.traversalProvider = new BlockManager.TraversalProvider(blockManager, BlockManager.BlockMode.AllExceptSelector, new List<SingleNodeBlocker>());
 
         }
 

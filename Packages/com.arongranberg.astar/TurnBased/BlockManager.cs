@@ -72,12 +72,12 @@ namespace Pathfinding {
 			}
 
 			public uint GetTraversalCost (Path path, GraphNode node) {
-				// Same as default implementation
-				return path.GetTagPenalty((int)node.Tag) + node.Penalty;
-			}
+                // Same as default implementation
+                return node.Penalty + (path != null ? path.GetTagPenalty((int)node.Tag) : 0);
+            }
 
-			// This can be omitted in Unity 2021.3 and newer because a default implementation (returning true) can be used there.
-			public bool filterDiagonalGridConnections {
+            // This can be omitted in Unity 2021.3 and newer because a default implementation (returning true) can be used there.
+            public bool filterDiagonalGridConnections {
 				get {
 					return true;
 				}

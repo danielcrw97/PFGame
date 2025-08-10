@@ -1,23 +1,25 @@
 using Pathfinding;
 using PFGame.Character;
 using PFGame.VFX;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
+using static Pathfinding.BlockManager;
 
 namespace PFGame.AI
 {
     public class MoveToPositionTask : BaseTask
     {
         Vector3 _destination;
-        FollowerEntity _navComponent;
+        NavigationComponent _navComponent;
 
         HighlightController _highlightController;
 
         public MoveToPositionTask(PFCharacter character, Vector3 position) : base(character)
         {
             _destination = position;
-            character.TryGetComponent<FollowerEntity>(out _navComponent);
+            character.TryGetComponent<NavigationComponent>(out _navComponent);
         }
 
         public override PFTaskType GetTaskType()
@@ -29,10 +31,17 @@ namespace PFGame.AI
         {
             base.OnEnter();
 
+            if(!_navComponent)
+            {
+                Debug.LogError("MoveToPositionTask::OnEnter - Null nav component for character");
+                QuitState();
+                return;
+            }
+
             PFCharacter character = GetCharacter();
             if (_navComponent)
             {
-                _navComponent.SetDestination(_destination);
+                _navComponent.SetNavDestination(_destination);
             }
             else
             {
@@ -55,7 +64,7 @@ namespace PFGame.AI
             }
 
             PFCharacter character = GetCharacter();
-            if (_navComponent.reachedEndOfPath)
+            if (_navComponent.GetFollowerEntity().reachedEndOfPath)
             {
                 QuitState();
             }
@@ -65,9 +74,9 @@ namespace PFGame.AI
         {
             base.OnExit();
 
-            if(_navComponent && _navComponent.entityExists)
+            if(_navComponent && _navComponent.GetFollowerEntity().entityExists)
             {
-                _navComponent.destination = GetCharacter().transform.position;
+                _navComponent.GetFollowerEntity().destination = GetCharacter().transform.position;
             }
 
             PFCharacter character = GetCharacter();

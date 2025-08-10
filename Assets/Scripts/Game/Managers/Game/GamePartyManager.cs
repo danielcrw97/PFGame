@@ -14,7 +14,6 @@ namespace PFGame.Party
     public class GamePartyManager : BaseGameManager
     {
         List<PFHero> _partyHeroes = new List<PFHero>();
-        List<IDynamicallyLoaded> _dynamicallyLoadComponents = new List<IDynamicallyLoaded>();
 
         GlobalPartySettings _partySettings;
 
@@ -50,14 +49,6 @@ namespace PFGame.Party
 
                     PFPartyMember partyComp = heroObject.AddComponent<PFPartyMember>();
                     partyComp.AddToParty((sbyte)i);
-
-                    heroObject.GetComponentsInChildren<IDynamicallyLoaded>(_dynamicallyLoadComponents);
-                    foreach(IDynamicallyLoaded dynamicallyLoadedComp in _dynamicallyLoadComponents)
-                    {
-                        dynamicallyLoadedComp.OnFinishedLoad();
-                    }
-
-                    _dynamicallyLoadComponents.Clear();
 
                     _partyHeroes.Add(heroComp);
                 }
