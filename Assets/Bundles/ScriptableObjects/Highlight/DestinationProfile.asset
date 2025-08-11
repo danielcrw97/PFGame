@@ -158,7 +158,7 @@ MonoBehaviour:
   targetFXGroundMaxDistance: 15
   targetFXGroundLayerMask:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 384
   targetFXFadePower: 32
   targetFXUseEnclosingBounds: 0
   targetFXOffset: {x: 0, y: 0, z: 0}

@@ -15,7 +15,7 @@ namespace PFGame.Player
         InputAction _selectAction;
         InputAction _selectAllAction;
 
-        int _floorLayer;
+        LayerMask _navigatableLayer;
 
         List<PFHero> _orderedPartyMemebers = new List<PFHero>(4);
 
@@ -26,7 +26,8 @@ namespace PFGame.Player
             _selectAction = InputSystem.actions.FindAction("Select");
             _selectAllAction = InputSystem.actions.FindAction("SelectAll");
 
-            _floorLayer = LayerMask.NameToLayer("Floor");
+            // TODO dcrowe - Put this into data
+            _navigatableLayer = (1 << LayerMask.NameToLayer("Floor")) | (1 << LayerMask.NameToLayer("Stairs"));
         }
         public override void Process()
         {
@@ -48,7 +49,7 @@ namespace PFGame.Player
                 {
                     selectable.OnSelected();
                 }
-                else if(selectionHit.collider.gameObject.layer == _floorLayer)
+                else if((1 << selectionHit.collider.gameObject.layer & _navigatableLayer) != 0)
                 {
                     ProcessMoveParty(selectionHit);
                 }
