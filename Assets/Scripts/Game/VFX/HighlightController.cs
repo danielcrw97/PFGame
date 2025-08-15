@@ -37,6 +37,16 @@ namespace PFGame.VFX
             }
         }
 
+        void OnDestroy()
+        {
+            if (TryGetComponent<PFPartyMember>(out PFPartyMember partyComp))
+            {
+                partyComp.OnSetControlled -= OnSetControl;
+                partyComp.OnClearControlled -= OnReleaseControl;
+            }
+
+        }
+
         public void OnFinishedLoad()
         {
             if (TryGetComponent<PFPartyMember>(out PFPartyMember partyComp))

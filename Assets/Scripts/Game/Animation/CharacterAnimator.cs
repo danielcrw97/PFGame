@@ -1,24 +1,25 @@
 using Pathfinding;
+using PFGame.Character;
 using UnityEngine;
 using UnityEngine.InputSystem.Utilities;
 
-[RequireComponent(typeof(Animator), typeof(FollowerEntity))]
+[RequireComponent(typeof(Animator), typeof(NavigationComponent))]
 public class CharacterAnimator : MonoBehaviour, ICharacterComponent
 {
     Animator _animator;
-    FollowerEntity _followerEntity;
+    NavigationComponent _navComponent;
 
     static readonly int _speedHash = Animator.StringToHash("Speed");
 
     void Awake()
     {
         _animator = GetComponent<Animator>();
-        _followerEntity = GetComponent<FollowerEntity>();
+        _navComponent = GetComponent<NavigationComponent>();
     }
 
     public void Process()
     {
-        float currentSpeed = _followerEntity.velocity.magnitude;
+        float currentSpeed = _navComponent.GetCurrentSpeed();
         _animator.SetFloat(_speedHash, currentSpeed);
     }
 }

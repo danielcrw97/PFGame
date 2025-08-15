@@ -9,6 +9,8 @@ namespace PFGame.Character
     [Serializable]
     public struct PFCharacterData
     {
+        public string Name;
+
         public byte Speed;
         public short BaseHP;
         public sbyte Perception;

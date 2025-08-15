@@ -1,0 +1,49 @@
+using System;
+using UnityEngine;
+
+namespace PFGame.Combat
+{
+    public class PFCombatComponent : MonoBehaviour
+    {
+        public event Action AddedToEncounterEvent;
+        public event Action RemovedFromEncounterEvent;
+        public event Action TurnStartEvent;
+
+        byte _actionsRemaining;
+
+        const byte _numInitialActions = 3;
+
+        public void OnAddedToEncounter()
+        {
+            AddedToEncounterEvent.Invoke();
+        }
+
+        public void OnRemovedFromEncounter()
+        {
+            RemovedFromEncounterEvent.Invoke();
+        }
+
+        public void OnTurnStart()
+        {
+            CalculateInitialActions();
+            TurnStartEvent.Invoke();
+        }
+
+        public void SpendActions(byte actionCost)
+        {
+            actionCost = (byte)(actionCost >= _actionsRemaining ? 0 : _actionsRemaining - actionCost);
+        }
+
+        void OnDestroy()
+        {
+            AddedToEncounterEvent = null;
+            RemovedFromEncounterEvent = null;
+        }
+
+        // TODO - Handle extra actions through things like haste etc.
+        void CalculateInitialActions()
+        {
+            _actionsRemaining = 3;
+        }
+    }
+}

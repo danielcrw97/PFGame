@@ -136,7 +136,6 @@ namespace Library.FSM
 
         public virtual void OnExit()
         {
-
         }
 
         public virtual void Process()

@@ -1,3 +1,4 @@
+using PFGame.Character;
 using PFGame.Player;
 using System;
 using UnityEngine;
@@ -7,6 +8,8 @@ namespace PFGame.Party
 {
     public class PFPartyMember : MonoBehaviour, ICharacterComponent, ISelectable
     {
+        PFCharacter _character;
+
         sbyte _partyIndex;
         bool _isControlled;
 
@@ -15,6 +18,8 @@ namespace PFGame.Party
 
         void Awake()
         {
+            _character = GetComponent<PFCharacter>();
+            Unity.Assertions.Assert.IsNotNull(_character);
         }
 
         public void AddToParty(sbyte partyIndex)
@@ -56,13 +61,14 @@ namespace PFGame.Party
 
         public void OnSelected()
         {
-            // Clear other party members being controlled and select this one
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
-            partyManager.ClearSelections();
+            partyManager.ControlCharacter(_character);
+        }
 
-            SetControlled(true);
-
-            partyManager.InvokePartyControlChanged();
+        void OnDestroy()
+        {
+            OnSetControlled = null;
+            OnClearControlled = null;
         }
     }
 }

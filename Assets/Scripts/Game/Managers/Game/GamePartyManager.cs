@@ -55,6 +55,19 @@ namespace PFGame.Party
             }
         }
 
+        public bool HasControlledPartyMember()
+        {
+            foreach (PFHero hero in _partyHeroes)
+            {
+                if (hero.TryGetComponent<PFPartyMember>(out PFPartyMember partyMember) && partyMember.IsControlled())
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public void GetOrderedControlledPartyMembers(ref List<PFHero> orderedPartyMembers)
         {
             orderedPartyMembers.Clear();
@@ -68,7 +81,7 @@ namespace PFGame.Party
             }
         }
 
-        public void SelectAll()
+        public void ControlEntireParty()
         {
             foreach(PFHero hero in _partyHeroes)
             {
@@ -81,20 +94,43 @@ namespace PFGame.Party
             InvokePartyControlChanged();
         }
 
-        public void ClearSelections()
+        public void ControlCharacter(PFCharacter character)
         {
-            foreach (PFHero hero in _partyHeroes)
+            if(character == null)
             {
-                if(hero.TryGetComponent<PFPartyMember>(out PFPartyMember partyMember))
+                ClearPartyControl();
+            }
+            else
+            {
+                ClearPartyControl();
+
+                if (character.TryGetComponent<PFPartyMember>(out PFPartyMember _partyMember))
                 {
-                    partyMember.SetControlled(false);
+                    _partyMember.SetControlled(true);
+                }
+                else
+                {
+                    Debug.LogError(string.Format("GamePartyManager::SelectCharacter - Tried to select character {0} that does not have party member component", character.GetData().Name));
                 }
             }
+
+            InvokePartyControlChanged();
         }
 
         public void InvokePartyControlChanged()
         {
             OnPartyControlChanged.Invoke();
+        }
+
+        void ClearPartyControl()
+        {
+            foreach (PFHero hero in _partyHeroes)
+            {
+                if (hero.TryGetComponent<PFPartyMember>(out PFPartyMember partyMember))
+                {
+                    partyMember.SetControlled(false);
+                }
+            }
         }
     }
 }

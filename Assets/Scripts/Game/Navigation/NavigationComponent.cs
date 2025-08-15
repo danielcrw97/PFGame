@@ -1,21 +1,55 @@
 using NUnit.Framework;
 using Pathfinding;
+using PFGame.Combat;
 using PFGame.Serialization;
+using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Net;
 using UnityEngine;
 
 namespace PFGame.Character
 {
-    [RequireComponent(typeof(FollowerEntity))]
+    [RequireComponent(typeof(FollowerEntity), typeof(Seeker))]
     public class NavigationComponent : MonoBehaviour, IDynamicallyLoadedCharacter
     {
+        PFCharacter _characterComp;
+
+        // Generalised movement components
         FollowerEntity _followerEntity;
+
+        // Grid movement components
+        Seeker _gridSeeker;
+        AIPath _gridPath;
+
+        bool _snappedToGrid = false;
+
         List<SingleNodeBlocker> _nodeBlockers = new List<SingleNodeBlocker>();
         ITraversalProvider _traversalProvider;
 
         void Awake()
         {
             _followerEntity = GetComponent<FollowerEntity>();
+            _gridSeeker = GetComponent<Seeker>();
+            _characterComp = GetComponent<PFCharacter>();
+            _gridPath = GetComponent<AIPath>();
+
+            PFCombatComponent combatComp = GetComponent<PFCombatComponent>();
+            if (combatComp)
+            {
+                combatComp.AddedToEncounterEvent += OnEnterEncounter;
+                combatComp.RemovedFromEncounterEvent += OnExitEncounter;
+            }
+        }
+
+        void OnDestroy()
+        {
+            PFCombatComponent combatComp = GetComponent<PFCombatComponent>();
+            if (combatComp)
+            {
+                combatComp.AddedToEncounterEvent -= OnEnterEncounter;
+                combatComp.RemovedFromEncounterEvent -= OnExitEncounter;
+            }
         }
 
         public void OnFinishedLoad()
@@ -34,29 +68,70 @@ namespace PFGame.Character
 
         public void SetNavDestination(Vector3 destination, bool blockDestination = true)
         {
-            /*
-            // TODO dcrowe - should probably make the blocking async!
-            NodeBlocker blocker = GetMainNodeBlocker();
-            blocker.UnblockAll();
-
-            if(blockDestination)
+            if(_snappedToGrid)
             {
-                blocker.Block(AstarPath.active.GetNearest(destination).node);
+                GraphNode destNode = AstarPath.active.GetNearest(destination).node;
+                _gridSeeker.StartPath(transform.position, destination, (Pathfinding.Path p) => _gridPath.SetPath(p));
+            }
+            else
+            {
+                _followerEntity.SetDestination(destination);
+            }
+        }
 
-                const float radiusSearchModifier = 1250.0f;
-                ConstantPath cpath = ConstantPath.Construct(destination, (int)(_followerEntity.radius * radiusSearchModifier), null);
-                AstarPath.StartPath(cpath);
+        public void SnapToCombatGrid(HashSet<uint> _blockedNodes)
+        {
+            GraphNode currentNode = _followerEntity.currentNode;
+            GraphNode desiredNode = null;
 
-                cpath.BlockUntilCalculated();
+            if(currentNode == null)
+            {
+                currentNode = AstarPath.active.GetNearest(transform.position).node;
+            }
 
-                foreach(GraphNode node in cpath.allNodes)
+            Unity.Assertions.Assert.IsNotNull(currentNode, "NavigationComponent::SnapToCombatGrid - Could not find current node for character!");
+
+            if(!_blockedNodes.Contains(currentNode.NodeIndex))
+            {
+                desiredNode = currentNode;
+            }
+            else
+            {
+                AstarPath graph = AstarPath.active;
+
+                const int initialNodeSearchLength = 3;
+                List<GraphNode> foundNodes = PathUtilities.BFS(currentNode, initialNodeSearchLength, -1, node => !_blockedNodes.Contains(node.NodeIndex));
+                if(foundNodes.Count == 0)
                 {
-                    blocker.Block(node);
+                    const int extendedNodeSearchLength = 10;
+                    foundNodes = PathUtilities.BFS(currentNode, initialNodeSearchLength, 10, node => !_blockedNodes.Contains(node.NodeIndex));
+                }
+
+                if(foundNodes.Count > 0)
+                {
+                    // TODO - We should only really sort the initial ones, sorting the whole list is a not needed performance cost
+                    foundNodes.Sort((GraphNode a, GraphNode b) => (int)Mathf.Sign(Vector3.SqrMagnitude((Vector3)a.position - transform.position) - Vector3.SqrMagnitude((Vector3)b.position - transform.position)));
+                    desiredNode = foundNodes[0];
                 }
             }
-            */
 
-            _followerEntity.SetDestination(destination);
+            if(desiredNode != null)
+            {
+                _blockedNodes.Add(desiredNode.NodeIndex);
+                Vector3 desiredPos = (Vector3)currentNode.position;
+                _followerEntity.Teleport(desiredPos);
+            }
+            else
+            {
+                Debug.LogError("NavigationComponent::SnapToCombatGrid - Could not find node to snap the character to! Need backup for this.");
+            }
+
+            _snappedToGrid = true;
+        }
+
+        public float GetCurrentSpeed()
+        {
+            return Mathf.Sqrt(Mathf.Max(_followerEntity.velocity.sqrMagnitude, _gridPath.velocity.sqrMagnitude));
         }
 
         public ITraversalProvider GetTraversalProvider()
@@ -72,6 +147,22 @@ namespace PFGame.Character
         public FollowerEntity GetFollowerEntity()
         {
             return _followerEntity;
+        }
+
+        void OnEnterEncounter()
+        {
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            SnapToCombatGrid(encounterManager.GetBlockedNodesForPlacement());
+            _followerEntity.enabled = false;
+            _gridPath.enabled = true;
+        }
+
+        void OnExitEncounter()
+        {
+            _gridPath.enabled = false;
+            _followerEntity.enabled = true;
+            _followerEntity.Teleport(transform.position);
+            _snappedToGrid = false;
         }
     }
 }

@@ -54,6 +54,9 @@ namespace PFGame.UI.Controller
 
         public void Cleanup()
         {
+            GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
+            partyManager.OnPartyControlChanged -= OnPartySelectionChanged;
+
             _barController.Cleanup();
 
             _cachedSelectionList.Clear();

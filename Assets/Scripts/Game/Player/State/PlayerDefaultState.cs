@@ -39,7 +39,7 @@ namespace PFGame.Player
             if(_selectAllAction.WasPressedThisFrame())
             {
                 GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
-                partyManager.SelectAll();
+                partyManager.ControlEntireParty();
             }
 
             if (selectionHit.collider && _selectAction.WasPressedThisFrame())

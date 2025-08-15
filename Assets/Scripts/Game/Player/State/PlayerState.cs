@@ -1,4 +1,5 @@
 using Library.FSM;
+using PFGame.Party;
 using UnityEngine;
 
 namespace PFGame.Player
@@ -7,7 +8,8 @@ namespace PFGame.Player
     {
         public virtual bool ShouldHideHUD()
         {
-            return false;
+            GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
+            return partyManager.HasControlledPartyMember();
         }
 
         protected void ReturnToDefaultState()

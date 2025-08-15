@@ -8,6 +8,7 @@ using UnityEngine;
 using PFGame.Player;
 using PFGame.Serialization;
 using PFGame;
+using PFGame.Combat;
 
 public static class GameManagerMap
 {
@@ -69,5 +70,6 @@ public static class GameManagerMap
         _gameManagers[typeof(GameCharacterManager)] = new GameCharacterManager();
         _gameManagers[typeof(GameSelectionManager)] = new GameSelectionManager();
         _gameManagers[typeof(GamePlayerManager)] = new GamePlayerManager();
+        _gameManagers[typeof(GameEncounterManager)] = new GameEncounterManager();
     }
 }

@@ -65,6 +65,11 @@ namespace PFGame.Character
             }
         }
 
+        public PFCharacterData GetData()
+        {
+            return _characterData;
+        }
+
         protected void BuildComponentsFromCharacterData()
         {
             HealthComponent healthComponent = gameObject.AddComponent<HealthComponent>();
