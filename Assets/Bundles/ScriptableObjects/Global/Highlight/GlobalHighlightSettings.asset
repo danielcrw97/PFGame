@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: GlobalHighlightSettings
   m_EditorClassIdentifier: 
   Name: 
-  AllySelectedHighlight: {fileID: 11400000, guid: ee598ac1ad830d94dbdca469943b4c91, type: 2}
-  AllyHoverHighlight: {fileID: 11400000, guid: 8dc73e54ae4852b4eb254529ada8a1a6, type: 2}
-  AllyDestinationHighlight: {fileID: 11400000, guid: 0610d6311a031994a9932df5b52c2836, type: 2}
-  EnemySelectedHighlight: {fileID: 11400000, guid: 0ae996f02ac9eea4f8440b4a9e8e3bb6, type: 2}
+  PartySelectedRing: {fileID: 11400000, guid: ee598ac1ad830d94dbdca469943b4c91, type: 2}
+  PartyHoverHighlight: {fileID: 11400000, guid: 8dc73e54ae4852b4eb254529ada8a1a6, type: 2}
   EnemyHoverHighlight: {fileID: 11400000, guid: bf81e850c9ea4684a9d65ceae5a55e22, type: 2}
+  PartyDestinationDecal: {fileID: 11400000, guid: 0610d6311a031994a9932df5b52c2836, type: 2}
+  PartyGridOutline: {fileID: 11400000, guid: a2bf5bd75fd6acf49bceeabc5a1af0b4, type: 2}
+  AllyGridOutline: {fileID: 11400000, guid: a2bf5bd75fd6acf49bceeabc5a1af0b4, type: 2}
+  EnemyGridOutline: {fileID: 11400000, guid: a2bf5bd75fd6acf49bceeabc5a1af0b4, type: 2}

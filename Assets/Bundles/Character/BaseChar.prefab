@@ -238,10 +238,10 @@ MonoBehaviour:
   height: 2
   canMove: 1
   maxSpeed: 5
-  gravity: {x: 0, y: 0, z: 0}
+  gravity: {x: NaN, y: NaN, z: NaN}
   groundMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 384
   endReachedDistance: 0.01
   whenCloseToDestination: 1
   rvoDensityBehavior:

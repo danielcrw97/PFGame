@@ -9,17 +9,21 @@ namespace PFGame.Combat
         public event Action RemovedFromEncounterEvent;
         public event Action TurnStartEvent;
 
+        bool _inEncounter;
+
         byte _actionsRemaining;
 
         const byte _numInitialActions = 3;
 
         public void OnAddedToEncounter()
         {
+            _inEncounter = true;
             AddedToEncounterEvent.Invoke();
         }
 
         public void OnRemovedFromEncounter()
         {
+            _inEncounter = false;
             RemovedFromEncounterEvent.Invoke();
         }
 

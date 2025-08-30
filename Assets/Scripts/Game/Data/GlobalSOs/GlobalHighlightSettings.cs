@@ -4,9 +4,18 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "GlobalHighlightSettings", menuName = "Scriptable Objects/GlobalSO/GlobalHighlightSettings")]
 public class GlobalHighlightSettings : GlobalScriptableObject
 {
-    public HighlightProfile AllySelectedHighlight;
-    public HighlightProfile AllyHoverHighlight;
-    public HighlightProfile AllyDestinationHighlight;
+    // Selection
+    public HighlightProfile PartySelectedRing;
 
+    // Hover
+    public HighlightProfile PartyHoverHighlight;
     public HighlightProfile EnemyHoverHighlight;
+
+    // Destination
+    public HighlightProfile PartyDestinationDecal;
+
+    // Grid outline
+    public HighlightProfile PartyGridOutline;
+    public HighlightProfile AllyGridOutline;
+    public HighlightProfile EnemyGridOutline;
 }
