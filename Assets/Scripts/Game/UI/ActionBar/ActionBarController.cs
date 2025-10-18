@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PFGame.UI.Cotnroller
+namespace PFGame.UI.Controller
 {
     public class ActionBarController
     {

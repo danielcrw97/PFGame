@@ -2,7 +2,6 @@ using NUnit.Framework;
 using PFGame.Character;
 using PFGame.Party;
 using PFGame.Player;
-using PFGame.UI.Cotnroller;
 using PFGame.UI.View;
 using System.Collections.Generic;
 using UnityEngine;

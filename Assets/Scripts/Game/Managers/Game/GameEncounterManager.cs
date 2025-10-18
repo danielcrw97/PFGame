@@ -4,6 +4,7 @@ using PFGame.Character;
 using System.Collections.Generic;
 using UnityEditorInternal;
 using UnityEngine;
+using UnityEngine.ParticleSystemJobs;
 
 namespace PFGame.Combat
 {
@@ -16,8 +17,11 @@ namespace PFGame.Combat
     public class GameEncounterManager : BaseGameManager
     {
         // TODO dcrowe - Possibly change this to use instance ID's instead
-        HashSet<PFCharacter> _participants = new HashSet<PFCharacter>();
+        HashSet<int> _participants = new HashSet<int>();
         bool _activeEncounter;
+
+        List<EncounterParticipant> _orderedParticipants = new List<EncounterParticipant>();
+        int _activeParticipantIndex;
 
         HashSet<uint> _blockedNodesForPlacement = new HashSet<uint>();
 
@@ -26,11 +30,12 @@ namespace PFGame.Combat
             base.PostLoad();
 
             // TODO dcrowe - hack to test out combat!
+            TriggerEncounter();
             GameCharacterManager characterManager = GameManagerMap.GetManager<GameCharacterManager>();
             PFCharacter[] characters = characterManager.GetCharacters();
             foreach(PFCharacter character in characters)
             {
-                AddParticipant(character);
+                AddParticipant(character, 10);
             }
 
             _activeEncounter = true;
@@ -44,8 +49,11 @@ namespace PFGame.Combat
 
         }
 
-        public void AddParticipant(PFCharacter participant)
+        public void AddParticipant(PFCharacter participant, short initative)
         {
+            if (IsInEncounter(participant))
+                return;
+
             if (participant.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
             {
                 combatComp.OnAddedToEncounter();
@@ -59,18 +67,41 @@ namespace PFGame.Combat
                 navComp.SnapToCombatGrid(_blockedNodesForPlacement);
             }
 
-            _participants.Add(participant);
+            EncounterParticipant encounterParticipant = new EncounterParticipant
+            {
+                Character = participant,
+                Initative = initative
+            };
+
+            _orderedParticipants.Add(encounterParticipant);
+
+            _orderedParticipants.Sort((EncounterParticipant a, EncounterParticipant b) => {
+                return a.Initative - b.Initative;
+            });
+
+            _participants.Add(participant.GetInstanceID());
         }
 
         public void RemoveParticipant(PFCharacter participant)
         {
-            _participants.Remove(participant);
+            for(int i = 0; i < _orderedParticipants.Count; ++i)
+            {
+                EncounterParticipant encounterParticipant = _orderedParticipants[i];
+                if(encounterParticipant.Character == participant)
+                {
+                    _orderedParticipants.RemoveAt(i);
+                    break;
+                }
+            }
+
+            _participants.Remove(participant.GetInstanceID());
         }
 
 
-        public void TriggerEncounter(PFCharacter initialEnemy)
+        public void TriggerEncounter()
         {
             _activeEncounter = true;
+            _activeParticipantIndex = 0;
         }
 
         public HashSet<uint> GetBlockedNodesForPlacement()
@@ -81,13 +112,36 @@ namespace PFGame.Combat
         public void EndEncounter()
         {
             _activeEncounter = false;
+            _activeParticipantIndex = 0;
             _participants.Clear();
+            _orderedParticipants.Clear();
             _blockedNodesForPlacement.Clear();
         }
 
         public bool IsInEncounter(PFCharacter character)
         {
-            return _participants.Contains(character);
+            return _participants.Contains(character.GetInstanceID());
+        }
+
+        public bool IsEncounterActive()
+        {
+            return _activeEncounter;
+        }
+
+        public bool IsPlayersTurn()
+        {
+            PFCharacter character = GetActiveCharacter();
+            return character != null && character is PFHero;
+        }
+
+        public PFCharacter GetActiveCharacter()
+        {
+            if (_activeParticipantIndex >= 0 && _activeParticipantIndex < _orderedParticipants.Count)
+            {
+                return _orderedParticipants[_activeParticipantIndex].Character;
+            }
+
+            return null;
         }
     }
 }

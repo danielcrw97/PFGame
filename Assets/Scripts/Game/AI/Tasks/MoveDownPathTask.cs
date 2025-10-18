@@ -1,0 +1,48 @@
+using PFGame.Character;
+using UnityEngine;
+using UnityEngine.TextCore.Text;
+
+namespace PFGame.AI
+{
+    public class MoveDownPathTask : BaseTask
+    {
+        Pathfinding.Path _path;
+        NavigationComponent _navComponent;
+
+        public MoveDownPathTask(PFCharacter character, Pathfinding.Path pathToFollow)
+            : base(character)
+        {
+            _path = pathToFollow;
+        }
+
+        public override PFTaskType GetTaskType()
+        {
+            return PFTaskType.MoveDownPath;
+        }
+
+        public override void OnEnter()
+        {
+            _navComponent = GetCharacter().GetComponent<NavigationComponent>();
+            if (!_navComponent)
+            {
+                Debug.LogError(string.Format("MoveDownPathTask::OnEnter - No nav component for {0}", GetCharacter().GetData().Name));
+                QuitState();
+                return;
+            }
+
+            _navComponent.SetNavPath(_path);
+        }
+
+        public override void OnExit()
+        {
+        }
+
+        public override void Process()
+        {
+            if (_navComponent.HasReachedDestination())
+            {
+                QuitState();
+            }
+        }
+    }
+}

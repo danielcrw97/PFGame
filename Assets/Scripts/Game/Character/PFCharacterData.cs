@@ -11,7 +11,7 @@ namespace PFGame.Character
     {
         public string Name;
 
-        public byte Speed;
+        public sbyte Speed;
         public short BaseHP;
         public sbyte Perception;
         public sbyte FortSave;

@@ -79,6 +79,43 @@ namespace PFGame.Character
             }
         }
 
+        public void SetNavPath(Pathfinding.Path path)
+        {
+            if(_snappedToGrid)
+            {
+                _gridPath.SetPath(path);
+            }
+            else
+            {
+                _followerEntity.SetPath(path);
+            }
+
+        }
+
+        public bool HasReachedDestination()
+        {
+            if(_snappedToGrid)
+            {
+                return _gridPath.reachedDestination || !_gridPath.hasPath;
+            }
+            else
+            {
+                return _followerEntity.reachedDestination || !_followerEntity.hasPath;
+            }
+        }
+
+        public void CalculatePathToDestination(Vector3 destination, Pathfinding.OnPathDelegate OnFindPath)
+        {
+            if(_snappedToGrid)
+            {
+                _gridSeeker.StartPath(transform.position, destination, OnFindPath);
+            }
+            else
+            {
+                ABPath.Construct(_followerEntity.position, destination, OnFindPath);
+            }
+        }
+
         public void SnapToCombatGrid(HashSet<uint> _blockedNodes)
         {
             GraphNode currentNode = _followerEntity.currentNode;
@@ -104,7 +141,7 @@ namespace PFGame.Character
                 if(foundNodes.Count == 0)
                 {
                     const int extendedNodeSearchLength = 10;
-                    foundNodes = PathUtilities.BFS(currentNode, initialNodeSearchLength, 10, node => !_blockedNodes.Contains(node.NodeIndex));
+                    foundNodes = PathUtilities.BFS(currentNode, initialNodeSearchLength, extendedNodeSearchLength, node => !_blockedNodes.Contains(node.NodeIndex));
                 }
 
                 if(foundNodes.Count > 0)

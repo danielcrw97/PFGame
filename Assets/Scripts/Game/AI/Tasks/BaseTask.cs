@@ -9,7 +9,8 @@ namespace PFGame.AI
         Idle,
         MoveToPosition,
         PerformAction,
-        WeaponAttack
+        WeaponAttack,
+        MoveDownPath
     }
 
     public abstract class BaseTask : FSMState

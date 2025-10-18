@@ -2,6 +2,7 @@ using Data;
 using NUnit.Framework;
 using PFGame.AI;
 using PFGame.Character;
+using PFGame.Combat;
 using PFGame.Party;
 using System.Collections.Generic;
 using UnityEngine;
@@ -32,6 +33,13 @@ namespace PFGame.Player
         public override void Process()
         {
             base.Process();
+
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            if(encounterManager.IsEncounterActive())
+            {
+                SwitchToState(new PlayerEncounterState());
+                return;
+            }
 
             GameSelectionManager selectionManager = GameManagerMap.GetManager<GameSelectionManager>();
             RaycastHit selectionHit = selectionManager.GetSelectionHit();

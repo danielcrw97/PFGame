@@ -28,6 +28,11 @@ public class PFTaskComponent : MonoBehaviour, ICharacterComponent
         _taskFSM.UpdateStates();
     }
 
+    public BaseTask GetCurrentTask()
+    {
+        return _taskFSM.GetTopState();
+    }
+
     public void SetNewTask(BaseTask newTask)
     {
         _taskFSM.Cleanup();

@@ -38,6 +38,11 @@ namespace PFGame.Combat
             actionCost = (byte)(actionCost >= _actionsRemaining ? 0 : _actionsRemaining - actionCost);
         }
 
+        public byte GetRemainingActions()
+        {
+            return _actionsRemaining;
+        }
+
         void OnDestroy()
         {
             AddedToEncounterEvent = null;
