@@ -13,8 +13,6 @@ namespace PFGame.Character
     [RequireComponent(typeof(FollowerEntity), typeof(Seeker))]
     public class NavigationComponent : MonoBehaviour, IDynamicallyLoadedCharacter
     {
-        PFCharacter _characterComp;
-
         // Generalised movement components
         FollowerEntity _followerEntity;
 
@@ -22,10 +20,17 @@ namespace PFGame.Character
         Seeker _gridSeeker;
         AIPath _gridPath;
 
+        ConstantPath _reachableNodesPath;
+
         bool _snappedToGrid = false;
 
         List<SingleNodeBlocker> _nodeBlockers = new List<SingleNodeBlocker>();
         ITraversalProvider _traversalProvider;
+
+        HashSet<uint> _reachableNodes = new HashSet<uint>();
+
+        PFCharacter _characterComp;
+        PFCombatComponent _combatComp;
 
         void Awake()
         {
@@ -34,11 +39,11 @@ namespace PFGame.Character
             _characterComp = GetComponent<PFCharacter>();
             _gridPath = GetComponent<AIPath>();
 
-            PFCombatComponent combatComp = GetComponent<PFCombatComponent>();
-            if (combatComp)
+            _combatComp = GetComponent<PFCombatComponent>();
+            if (_combatComp)
             {
-                combatComp.AddedToEncounterEvent += OnEnterEncounter;
-                combatComp.RemovedFromEncounterEvent += OnExitEncounter;
+                _combatComp.AddedToEncounterEvent += OnEnterEncounter;
+                _combatComp.RemovedFromEncounterEvent += OnExitEncounter;
             }
         }
 
@@ -186,10 +191,32 @@ namespace PFGame.Character
             return _followerEntity;
         }
 
+        public void CalculateReachableNodes()
+        {
+            sbyte currentSpeed = _characterComp.GetCurrentSpeed();
+
+            const int speedPerNode = 5;
+
+            float gridNodeSize = AstarPath.active.data.gridGraph.nodeSize;
+
+            int reachableSpeed = (int)((gridNodeSize * 1000.0f * currentSpeed) / speedPerNode);
+
+            _reachableNodesPath = ConstantPath.Construct(transform.position, reachableSpeed, null);
+            _gridSeeker.StartPath(_reachableNodesPath, OnCalculatedNodes);
+        }
+
+        public bool CanReachNode(GraphNode node)
+        {
+            return _reachableNodes.Contains(node.GraphIndex);
+        }
+
         void OnEnterEncounter()
         {
             GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
             SnapToCombatGrid(encounterManager.GetBlockedNodesForPlacement());
+
+            CalculateReachableNodes();
+
             _followerEntity.enabled = false;
             _gridPath.enabled = true;
         }
@@ -200,6 +227,16 @@ namespace PFGame.Character
             _followerEntity.enabled = true;
             _followerEntity.Teleport(transform.position);
             _snappedToGrid = false;
+        }
+
+        void OnCalculatedNodes(Pathfinding.Path path)
+        {
+            ConstantPath constantPath = (ConstantPath)path;
+            _reachableNodes.Clear();
+            foreach(var node in constantPath.allNodes)
+            {
+                _reachableNodes.Add(node.NodeIndex);
+            }
         }
     }
 }
