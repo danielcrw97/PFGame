@@ -12,18 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22bf71553a512ae459fc677d137617e6, type: 3}
   m_Name: Human_Male
   m_EditorClassIdentifier: 
+  CharacterData:
+    Name: Apollo
+    Speed: 25
+    BaseHP: 10
+    Perception: 0
+    FortSave: 0
+    ReflexSave: 0
+    WillSave: 0
+    ArmorClass: 0
   HeroData:
-    BasePrefab:
-      m_AssetGUID: e18d496cd02c87f4a9bef70039ba9adc
-      m_SubObjectName: 
-      m_SubObjectType: 
-      m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
-    CharacterData:
-      Speed: 25
-      BaseHP: 0
-      Perception: 0
-      FortSave: 0
-      ReflexSave: 0
-      WillSave: 0
-      ArmorClass: 0
+    Class: 0
+    MediumImage: {fileID: 0}

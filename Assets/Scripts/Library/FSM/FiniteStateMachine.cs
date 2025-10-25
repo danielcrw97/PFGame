@@ -35,6 +35,12 @@ namespace Library.FSM
                 latestState.QuitStateEvent -= OnQuitState;
 
                 _stateArray.RemoveAt(_stateArray.Count - 1);
+
+                T newBottom = GetBottomState();
+                if(newBottom != null)
+                {
+                    newBottom.OnChildRemoved();
+                }
             }
         }
 
@@ -146,6 +152,11 @@ namespace Library.FSM
         public virtual void LateProcess()
         {
 
+        }
+        
+        public void OnChildRemoved()
+        {
+            _childState = null;
         }
 
         protected virtual void OnSwitchToState()

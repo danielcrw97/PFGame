@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using PFGame.Character;
+using PFGame.Combat;
 using PFGame.Data;
 using System;
 using System.Collections.Generic;
@@ -17,8 +18,9 @@ namespace PFGame.AI
     public class PerformActionTask : BaseTask
     {
         ActionTaskParams _taskParams;
+        ActionData _actionData;
 
-        UniTask _actionUniTask;
+        PFCombatComponent _combatComponent;
 
         List<BaseTask> _baseTaskQueue = new List<BaseTask>();
 
@@ -36,17 +38,23 @@ namespace PFGame.AI
         {
             base.OnEnter();
 
-            if(!GuidManagerMap.ActionManager.TryGetGuidObject(_taskParams.ActionGuid, out ActionData actionData))
+            if(!GuidManagerMap.ActionManager.TryGetGuidObject(_taskParams.ActionGuid, out _actionData))
             {
                 Debug.LogError(string.Format("PerformActionTask::OnEnter - Action data not found for guid {0}", _taskParams.ActionGuid.ToString()));
                 QuitState();
                 return;
             }
 
-            // Run behaviours
-            if(actionData.Behaviours != null && actionData.Behaviours.Count > 0)
+            if(GetCharacter().TryGetComponent<PFCombatComponent>(out PFCombatComponent _combatComponent))
             {
-                SetupTaskQueue(actionData.Behaviours);
+                byte actionCost = CalculateActionCost();
+                _combatComponent.SpendActions(actionCost);
+            }           
+
+            // Run behaviours
+            if(_actionData.Behaviours != null && _actionData.Behaviours.Count > 0)
+            {
+                SetupTaskQueue(_actionData.Behaviours);
                 if(_baseTaskQueue.Count == 0)
                 {
                     QuitState();
@@ -85,6 +93,11 @@ namespace PFGame.AI
         public override void OnExit()
         {
             base.OnExit();
+
+            if(_combatComponent)
+            {
+                _combatComponent.OnFinishedAction(_actionData);
+            }
         }
 
         void SetupTaskQueue(List<PFBehaviour> behaviours)
@@ -98,6 +111,11 @@ namespace PFGame.AI
                     _baseTaskQueue.Add(taskToQueue);
                 }
             }
+        }
+
+        byte CalculateActionCost()
+        {
+            return _actionData.ActionCost;
         }
     }
 }

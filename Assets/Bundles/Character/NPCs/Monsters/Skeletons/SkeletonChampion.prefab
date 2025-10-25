@@ -1745,6 +1745,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7609180989190699729, guid: ef6730cec0e7bd54da033fdbf5445cd7, type: 3}
+      propertyPath: NPCInitData
+      value: 
+      objectReference: {fileID: 11400000, guid: a1a16b216d9a91747b50dc626c43ba68, type: 2}
     - target: {fileID: 2470266959922966175, guid: ef6730cec0e7bd54da033fdbf5445cd7, type: 3}
       propertyPath: m_Name
       value: SkeletonChampion

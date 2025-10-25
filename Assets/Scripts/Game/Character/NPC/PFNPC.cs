@@ -9,14 +9,10 @@ public class PFNPC : PFCharacter
 
     protected override void Awake()
     {
-        base.Awake();
-
         Unity.Assertions.Assert.IsNotNull(NPCInitData, string.Format("PFNPC::Awake - NPC {0} has null init data!", gameObject.name));
+        _characterData = NPCInitData.CharacterData;
 
-        // Initilaize NPC stats
-        InitializeNPCStats(NPCInitData);
-
-        BuildComponentsFromCharacterData();
+        base.Awake();
     }
 
     void InitializeNPCStats(NPCInitData initData)

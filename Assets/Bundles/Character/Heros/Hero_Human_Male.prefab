@@ -1832,6 +1832,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -810287804147147833, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
+      propertyPath: HeroInitData
+      value: 
+      objectReference: {fileID: 11400000, guid: 9f491c4d8534b694baeda683a264ec8d, type: 2}
     - target: {fileID: 1348656596365823864, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

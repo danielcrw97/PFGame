@@ -4,10 +4,12 @@ using PFGame.AI;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Party;
+using PFGame.VFX;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
+using UnityEngine.TextCore.Text;
 
 namespace PFGame.Player
 {
@@ -59,12 +61,12 @@ namespace PFGame.Player
                 }
                 else if((1 << selectionHit.collider.gameObject.layer & _navigatableLayer) != 0)
                 {
-                    ProcessMoveParty(selectionHit);
+                    MoveParty(selectionHit);
                 }
             }
         }
 
-        void ProcessMoveParty(RaycastHit selectionHit)
+        void MoveParty(RaycastHit selectionHit)
         {
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
             partyManager.GetOrderedControlledPartyMembers(ref _orderedPartyMemebers);
@@ -94,6 +96,11 @@ namespace PFGame.Player
                 {
                     MoveToPositionTask moveTask = new MoveToPositionTask(hero, navmeshAdjustedPoint);
                     taskComponent.SetNewTask(moveTask);
+                }
+
+                if (hero.TryGetComponent<HighlightController>(out HighlightController highlightController))
+                {
+                    highlightController.TriggerDestinationHighlight(navmeshAdjustedPoint);
                 }
             }
 

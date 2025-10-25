@@ -1514,7 +1514,7 @@ namespace Pathfinding {
 			uint straightCost = (uint)Mathf.RoundToInt(nodeWidth*Int3.Precision);
 
 			// Diagonals normally cost sqrt(2) (approx 1.41) times more
-			uint diagonalCost = uniformEdgeCosts ? straightCost : (uint)Mathf.RoundToInt(nodeWidth*Mathf.Sqrt(2F)*Int3.Precision);
+			uint diagonalCost = uniformEdgeCosts ? straightCost : (uint)Mathf.RoundToInt(nodeWidth*1.5f*Int3.Precision);
 
 			neighbourCosts[0] = straightCost;
 			neighbourCosts[1] = straightCost;

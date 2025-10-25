@@ -1,5 +1,6 @@
 using Pathfinding;
 using PFGame.Character;
+using PFGame.Combat;
 using PFGame.VFX;
 using System.Collections.Generic;
 using TMPro;
@@ -47,24 +48,14 @@ namespace PFGame.AI
             {
                 QuitState();
             }
-
-            if (character.TryGetComponent<HighlightController>(out _highlightController))
-            {
-                _highlightController.TriggerDestinationHighlight(_destination);
-            }
         }
 
         public override void Process()
         {
             base.Process();
 
-            if(_highlightController)
-            {
-                _highlightController.UpdateDestination(_destination);
-            }
-
             PFCharacter character = GetCharacter();
-            if (_navComponent.GetFollowerEntity().reachedEndOfPath)
+            if (_navComponent.HasReachedDestination())
             {
                 QuitState();
             }
@@ -74,9 +65,17 @@ namespace PFGame.AI
         {
             base.OnExit();
 
-            if(_navComponent && _navComponent.GetFollowerEntity().entityExists)
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            if (encounterManager.IsEncounterActive() && encounterManager.IsInEncounter(GetCharacter()))
             {
-                _navComponent.GetFollowerEntity().destination = GetCharacter().transform.position;
+                _navComponent.OnFinishGridMovement();
+            }
+            else
+            {
+                if (_navComponent && _navComponent.GetFollowerEntity().entityExists)
+                {
+                    _navComponent.GetFollowerEntity().destination = GetCharacter().transform.position;
+                }
             }
 
             PFCharacter character = GetCharacter();

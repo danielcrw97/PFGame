@@ -68,6 +68,20 @@ namespace PFGame.Party
             return false;
         }
 
+        public int GetNumControlledPartyMembers()
+        {
+            int numControlled = 0;
+            foreach (PFHero hero in _partyHeroes)
+            {
+                if (hero.TryGetComponent<PFPartyMember>(out PFPartyMember partyMember) && partyMember.IsControlled())
+                {
+                    ++numControlled;
+                }
+            }
+
+            return numControlled;
+        }
+
         public void GetOrderedControlledPartyMembers(ref List<PFHero> orderedPartyMembers)
         {
             orderedPartyMembers.Clear();

@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using Pathfinding;
 using PFGame.Combat;
+using PFGame.Navigation;
 using PFGame.Serialization;
 using System;
 using System.Collections.Generic;
@@ -11,8 +12,10 @@ using UnityEngine;
 namespace PFGame.Character
 {
     [RequireComponent(typeof(FollowerEntity), typeof(Seeker))]
-    public class NavigationComponent : MonoBehaviour, IDynamicallyLoadedCharacter
+    public class NavigationComponent : MonoBehaviour, ICharacterComponent, IDynamicallyLoadedCharacter
     {
+        public event Action FinishedGridMovementEvent;
+
         // Generalised movement components
         FollowerEntity _followerEntity;
 
@@ -21,13 +24,12 @@ namespace PFGame.Character
         AIPath _gridPath;
 
         ConstantPath _reachableNodesPath;
+        HashSet<uint> _reachableNodes = new HashSet<uint>();
 
         bool _snappedToGrid = false;
 
         List<SingleNodeBlocker> _nodeBlockers = new List<SingleNodeBlocker>();
         ITraversalProvider _traversalProvider;
-
-        HashSet<uint> _reachableNodes = new HashSet<uint>();
 
         PFCharacter _characterComp;
         PFCombatComponent _combatComp;
@@ -57,6 +59,10 @@ namespace PFGame.Character
             }
         }
 
+        public void Process()
+        {
+        }
+
         public void OnFinishedLoad()
         {
             GameNavigationManager navigationManager = GameManagerMap.GetManager<GameNavigationManager>();
@@ -67,8 +73,25 @@ namespace PFGame.Character
             _nodeBlockers.Add(nodeBlocker);
 
             _traversalProvider = new BlockManager.TraversalProvider(navigationManager.GetBlockManager(), BlockManager.BlockMode.AllExceptSelector, _nodeBlockers);
+            _gridSeeker.traversalProvider = _traversalProvider;
 
-            //_followerEntity.pathfindingSettings.traversalProvider = _traversalProvider;
+            nodeBlocker.BlockAtCurrentPosition();
+        }
+
+        public void OnFinishGridMovement()
+        {
+            if (!_snappedToGrid)
+                return;
+
+            SingleNodeBlocker blocker = GetMainNodeBlocker();
+            if (blocker)
+            {
+                blocker.BlockAtCurrentPosition();
+            }
+
+            CalculateReachableNodes();
+
+            FinishedGridMovementEvent.Invoke();
         }
 
         public void SetNavDestination(Vector3 destination, bool blockDestination = true)
@@ -76,7 +99,8 @@ namespace PFGame.Character
             if(_snappedToGrid)
             {
                 GraphNode destNode = AstarPath.active.GetNearest(destination).node;
-                _gridSeeker.StartPath(transform.position, destination, (Pathfinding.Path p) => _gridPath.SetPath(p));
+                _gridSeeker.StartPath(transform.position, destination, OnFoundGridPath);
+                //_gridPath.destination = (Vector3)destNode.position;
             }
             else
             {
@@ -193,21 +217,26 @@ namespace PFGame.Character
 
         public void CalculateReachableNodes()
         {
+            _reachableNodes.Clear();
+
+            byte remainingActions = _combatComp.GetRemainingActions();
+            if(remainingActions == 0)
+            {
+                _reachableNodesPath = null;
+                return;
+            }
+
             sbyte currentSpeed = _characterComp.GetCurrentSpeed();
+            int reachableSpeed = NavigationHelpers.ConvertCurrentSpeedToNodeMovement(currentSpeed) * remainingActions;
 
-            const int speedPerNode = 5;
-
-            float gridNodeSize = AstarPath.active.data.gridGraph.nodeSize;
-
-            int reachableSpeed = (int)((gridNodeSize * 1000.0f * currentSpeed) / speedPerNode);
-
+            // TODO dcrowe - Stop allocating paths and instead use a pool
             _reachableNodesPath = ConstantPath.Construct(transform.position, reachableSpeed, null);
-            _gridSeeker.StartPath(_reachableNodesPath, OnCalculatedNodes);
+            _gridSeeker.StartPath(_reachableNodesPath, OnCalculatedReachableNodes);
         }
 
         public bool CanReachNode(GraphNode node)
         {
-            return _reachableNodes.Contains(node.GraphIndex);
+            return _reachableNodes.Contains(node.NodeIndex);
         }
 
         void OnEnterEncounter()
@@ -227,15 +256,34 @@ namespace PFGame.Character
             _followerEntity.enabled = true;
             _followerEntity.Teleport(transform.position);
             _snappedToGrid = false;
+
+            _reachableNodes.Clear();
+            _reachableNodesPath = null;
         }
 
-        void OnCalculatedNodes(Pathfinding.Path path)
+        void OnCalculatedReachableNodes(Pathfinding.Path path)
         {
-            ConstantPath constantPath = (ConstantPath)path;
             _reachableNodes.Clear();
-            foreach(var node in constantPath.allNodes)
+            foreach(var node in _reachableNodesPath.allNodes)
             {
                 _reachableNodes.Add(node.NodeIndex);
+            }
+        }
+
+        void OnFoundGridPath(Pathfinding.Path path)
+        {
+            _gridPath.SetPath(path);
+        }
+
+        void OnDrawGizmos()
+        {
+            if(_reachableNodesPath != null)
+            {
+                foreach(var node in _reachableNodesPath.allNodes)
+                {
+                    const float sphereRadius = 0.05f;
+                    Gizmos.DrawSphere((Vector3)node.position, sphereRadius);
+                }
             }
         }
     }

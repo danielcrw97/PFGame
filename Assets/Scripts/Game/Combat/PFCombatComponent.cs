@@ -1,3 +1,4 @@
+using PFGame.Data;
 using System;
 using UnityEngine;
 
@@ -7,17 +8,23 @@ namespace PFGame.Combat
     {
         public event Action AddedToEncounterEvent;
         public event Action RemovedFromEncounterEvent;
+
         public event Action TurnStartEvent;
+        public event Action TurnEndEvent;
+
+        public event Action FinishedActionEvent;
 
         bool _inEncounter;
-
         byte _actionsRemaining;
 
-        const byte _numInitialActions = 3;
+        public static readonly byte DefaultNumActions = 3;
 
         public void OnAddedToEncounter()
         {
             _inEncounter = true;
+
+            CalculateInitialActions();
+
             AddedToEncounterEvent.Invoke();
         }
 
@@ -32,10 +39,17 @@ namespace PFGame.Combat
             CalculateInitialActions();
             TurnStartEvent.Invoke();
         }
+        public void OnFinishedAction(in ActionData actionData)
+        {
+            FinishedActionEvent.Invoke();
+        }
 
         public void SpendActions(byte actionCost)
         {
-            actionCost = (byte)(actionCost >= _actionsRemaining ? 0 : _actionsRemaining - actionCost);
+            if (!_inEncounter)
+                return;
+
+            _actionsRemaining = (byte)(actionCost >= _actionsRemaining ? 0 : _actionsRemaining - actionCost);
         }
 
         public byte GetRemainingActions()
@@ -52,7 +66,7 @@ namespace PFGame.Combat
         // TODO - Handle extra actions through things like haste etc.
         void CalculateInitialActions()
         {
-            _actionsRemaining = 3;
+            _actionsRemaining = DefaultNumActions;
         }
     }
 }

@@ -10,17 +10,18 @@ namespace PFGame.Character
    
     public class PFHero : PFCharacter
     {
-        public PFHeroData initData;
+        public PFHeroInitData HeroInitData;
 
         List<Guid> _actionBarList = new List<Guid>(10);
 
         protected override void Awake()
         {
+            Unity.Assertions.Assert.IsNotNull(HeroInitData, string.Format("PFHero::Awake - Hero {0} has null init data!", gameObject.name));
+            _characterData = HeroInitData.CharacterData;
+
             base.Awake();
 
             GenerateCharacterDataFromHeroData();
-
-            BuildComponentsFromCharacterData();
         }
 
         protected override void Start()

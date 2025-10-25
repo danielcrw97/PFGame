@@ -26,18 +26,11 @@ namespace PFGame.UI.View
             ActionButton.onClick.AddListener(OnSlotClicked);
         }
 
-        public void SetAction(Guid actionGuid)
+        public void SetAction(Guid actionGuid, bool canUseAction)
         {
             _actionGuid = actionGuid;
 
-            if(actionGuid == Guid.Empty)
-            {
-                ActionButton.enabled = false;
-            }
-            else
-            {
-                ActionButton.enabled = true;
-            }
+            ActionButton.interactable = canUseAction;
         }
 
         public Guid GetAction()

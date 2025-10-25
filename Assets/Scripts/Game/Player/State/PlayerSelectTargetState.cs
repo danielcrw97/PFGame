@@ -33,6 +33,7 @@ namespace PFGame.Player
             {
                 Debug.LogError(string.Format("PlayerSelectTargetParams::OnEnter - No action data for action with guid {0}", _params.ActionGuid.ToString()));
                 ReturnToDefaultState();
+                return;
             }
 
             _selectAction = InputSystem.actions.FindAction("Select");

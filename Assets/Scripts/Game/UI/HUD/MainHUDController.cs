@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using PFGame.Character;
+using PFGame.Combat;
 using PFGame.Party;
 using PFGame.Player;
 using PFGame.UI.View;
@@ -14,6 +15,7 @@ namespace PFGame.UI.Controller
         ActionBarController _barController;
 
         List<PFHero> _cachedSelectionList = new List<PFHero>();
+
         PFHero _hudCharacter;
 
         bool _hidingHUD = false;
@@ -73,15 +75,59 @@ namespace PFGame.UI.Controller
                 if(selectedCharacter)
                 {
                     UpdateHUDForCharacter(selectedCharacter);
+                    RegisterCharacterEvents(selectedCharacter);
+                }
+
+                if(_hudCharacter)
+                {
+                    UnregisterCharacterEvents(_hudCharacter);
                 }
 
                 _hudCharacter = selectedCharacter;
             }
         }
 
+        void UpdateSelectedCharacterHUD()
+        {
+            PFHero selectedCharacter = _cachedSelectionList.Count == 1 ? _cachedSelectionList[0] : null;
+            if (selectedCharacter)
+            {
+                if (selectedCharacter)
+                {
+                    UpdateHUDForCharacter(selectedCharacter);
+                }
+            }
+        }
+
         void UpdateHUDForCharacter(PFHero selectedCharacter)
         {
             _barController.UpdateForCharacter(selectedCharacter);
+        }
+
+        void RegisterCharacterEvents(PFHero selectedCharacter)
+        {
+            if(selectedCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
+            {
+                combatComp.FinishedActionEvent += UpdateSelectedCharacterHUD;
+            }
+
+            if(selectedCharacter.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))
+            {
+                navComp.FinishedGridMovementEvent += UpdateSelectedCharacterHUD;
+            }
+        }
+
+        void UnregisterCharacterEvents(PFHero selectedCharacter)
+        {
+            if (selectedCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
+            {
+                combatComp.FinishedActionEvent -= UpdateSelectedCharacterHUD;
+            }
+
+            if (selectedCharacter.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))
+            {
+                navComp.FinishedGridMovementEvent -= UpdateSelectedCharacterHUD;
+            }
         }
 
         void ClearCharacterHUD()

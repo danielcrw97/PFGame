@@ -1,4 +1,5 @@
 using Library.FSM;
+using PFGame.Combat;
 using PFGame.Party;
 using UnityEngine;
 
@@ -8,14 +9,22 @@ namespace PFGame.Player
     {
         public virtual bool ShouldHideHUD()
         {
-            GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
-            return partyManager.HasControlledPartyMember();
+            return false;
         }
 
         protected void ReturnToDefaultState()
         {
             GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
-            playerManager.SetPlayerState(new PlayerDefaultState());
+
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            if(encounterManager.IsEncounterActive())
+            {
+                playerManager.SetPlayerState(new PlayerEncounterState());
+            }
+            else
+            {
+                playerManager.SetPlayerState(new PlayerDefaultState());
+            }
         }
     }
 }

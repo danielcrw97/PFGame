@@ -1,4 +1,5 @@
 using PFGame.Character;
+using PFGame.Combat;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 
@@ -35,6 +36,11 @@ namespace PFGame.AI
 
         public override void OnExit()
         {
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            if(encounterManager.IsEncounterActive() && encounterManager.IsInEncounter(GetCharacter()))
+            {
+                _navComponent.OnFinishGridMovement();
+            }
         }
 
         public override void Process()

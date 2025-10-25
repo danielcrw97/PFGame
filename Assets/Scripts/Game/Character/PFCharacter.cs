@@ -35,6 +35,7 @@ namespace PFGame.Character
             BlockManager blockManager = GameObject.FindFirstObjectByType<BlockManager>();
             _navComp.pathfindingSettings.traversalProvider = new BlockManager.TraversalProvider(blockManager, BlockManager.BlockMode.AllExceptSelector, new List<SingleNodeBlocker>());
 
+            BuildComponentsFromCharacterData();
         }
 
         protected virtual void Start()

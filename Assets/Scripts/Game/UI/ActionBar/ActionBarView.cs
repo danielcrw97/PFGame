@@ -42,7 +42,7 @@ namespace PFGame.UI.View
             return _slotList;
         }
 
-        public void UpdateActionBarWithActions(List<Guid> actionGuidList)
+        public void UpdateActionBarWithActions(List<Guid> actionGuidList, byte numActionsRemaining)
         {
             // Release sprites
             foreach(var spriteHandle in _loadedSprites)
@@ -54,6 +54,8 @@ namespace PFGame.UI.View
             for (int i = 0; i < _slotList.Count; ++i)
             {
                 ActionBarSlot barSlot = _slotList[i];
+
+                bool canUseAction = false;
 
                 Guid actionGuid = actionGuidList.Count > i ? actionGuidList[i] : Guid.Empty;
                 GuidObjectManager<ActionData> actionManager = GuidManagerMap.ActionManager;
@@ -75,6 +77,8 @@ namespace PFGame.UI.View
 
                         _loadedSprites.Add(spriteLoadOp);
                     }
+
+                    canUseAction = actionData.ActionCost <= numActionsRemaining;
                 }
                 else
                 {
@@ -82,7 +86,7 @@ namespace PFGame.UI.View
                     barSlot.ActionImage.enabled = false;
                 }
 
-                barSlot.SetAction(actionGuid);
+                barSlot.SetAction(actionGuid, canUseAction);
             }
         }
     }

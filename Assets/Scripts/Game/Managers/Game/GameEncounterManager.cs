@@ -62,6 +62,7 @@ namespace PFGame.Combat
             {
                 Debug.LogError("GameEncounterManager::AddParticipant - Tried to add character without combat component to encounter.");
             }
+
             if(participant.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))
             {
                 navComp.SnapToCombatGrid(_blockedNodesForPlacement);
@@ -76,7 +77,20 @@ namespace PFGame.Combat
             _orderedParticipants.Add(encounterParticipant);
 
             _orderedParticipants.Sort((EncounterParticipant a, EncounterParticipant b) => {
-                return a.Initative - b.Initative;
+                if(a.Initative == b.Initative)
+                {
+                    bool isAPlayer = a.Character is PFHero;
+                    bool isBPlayer = b.Character is PFHero;
+
+                    if(isBPlayer && !isAPlayer)
+                    {
+                        return 1;
+                    }
+
+                    return -1;
+                }
+
+                return b.Initative - a.Initative;
             });
 
             _participants.Add(participant.GetInstanceID());

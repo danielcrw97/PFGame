@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using PFGame.Character;
+using PFGame.Combat;
 using PFGame.Party;
 using PFGame.Player;
 using PFGame.UI.View;
@@ -48,7 +49,11 @@ namespace PFGame.UI.Controller
         {
             _currentHero = hero;
             _barView.EnableView();
-            _barView.UpdateActionBarWithActions(hero.GetActionBarList());
+
+            PFCombatComponent combatComp = hero.GetComponent<PFCombatComponent>();
+            byte actionsRemaining = combatComp ? combatComp.GetRemainingActions() : (byte)0;
+
+            _barView.UpdateActionBarWithActions(hero.GetActionBarList(), actionsRemaining);
         }
 
         public void HideBar()

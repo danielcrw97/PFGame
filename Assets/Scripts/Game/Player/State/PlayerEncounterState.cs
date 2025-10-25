@@ -1,6 +1,8 @@
 using PFGame.AI;
 using PFGame.Character;
 using PFGame.Combat;
+using PFGame.Navigation;
+using PFGame.Party;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +15,8 @@ namespace PFGame.Player
         LayerMask _navigatableLayer;
 
         Pathfinding.Path _currentPath;
+
+        PFCharacter _activeCharacter = null;
 
         public override void OnEnter()
         {
@@ -41,10 +45,18 @@ namespace PFGame.Player
 
             if(!encounterManager.IsPlayersTurn())
             {
+                // Switch to wait for enemy state
                 return;
             }
 
             PFCharacter activeCharacter = encounterManager.GetActiveCharacter();
+            if(activeCharacter != _activeCharacter)
+            {
+                _activeCharacter = activeCharacter;
+
+                GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
+                partyManager.ControlCharacter(activeCharacter);
+            }
 
             PFTaskComponent taskComponent = activeCharacter.GetComponent<PFTaskComponent>();
             Unity.Assertions.Assert.IsNotNull(taskComponent, string.Format("PlayerEncounterState::Process - " +
@@ -79,29 +91,47 @@ namespace PFGame.Player
             Unity.Assertions.Assert.IsNotNull(navComponent, string.Format("PlayerEncounterState::Process - " +
                 "{0} is missing navigation component.", activeCharacter.GetData().Name));
 
-            // Calculate the path we want to use
-            if ((1 << selectionHit.collider.gameObject.layer & _navigatableLayer) != 0)
-            {
-                if(TryGetDestinationForNavigationHit(selectionHit, out Vector3 hoveredPos))
-                {
-                    navComponent.CalculatePathToDestination(hoveredPos, OnFoundPath);
-                }
-            }
-            else
+            if((1 << selectionHit.collider.gameObject.layer & _navigatableLayer) == 0)
             {
                 _currentPath = null;
+                return;
             }
 
-            // TODO dcrowe - draw the path, show if it's possible with current actions etc
-            if (_currentPath != null)
+            Pathfinding.NNInfo nearestNode = AstarPath.active.GetNearest(selectionHit.point);
+            if(nearestNode.node == null)
             {
-
+                _currentPath = null;
+                return;
             }
+
+            if(!navComponent.CanReachNode(nearestNode.node))
+            {
+                _currentPath = null;
+                return;
+            }
+
+            Vector3 hoveredPos = Vector3.zero;
+            if(!TryGetDestinationForNavigationHit(nearestNode, out hoveredPos))
+            {
+                _currentPath = null;
+                return;
+            }
+
+            // TODO dcrowe might need to do this syncrounously for visuals/to aovid input lag
+            navComponent.CalculatePathToDestination(hoveredPos, OnFoundPath);
 
             if (_selectAction.WasPressedThisFrame())
             {
                 if (_currentPath != null)
                 {
+                    PFCombatComponent combatComponent = activeCharacter.GetComponent<PFCombatComponent>();
+                    if(combatComponent)
+                    {
+                        float pathLength = _currentPath.GetTotalLength();
+                        byte actionCost = NavigationHelpers.ConvertPathLengthToActionCost(pathLength, activeCharacter.GetCurrentSpeed());
+                        combatComponent.SpendActions(actionCost);
+                    }
+
                     taskComponent.SetNewTask(new MoveDownPathTask(activeCharacter, _currentPath));
                 }
             }
@@ -112,11 +142,10 @@ namespace PFGame.Player
             _currentPath = foundPath;
         }
 
-        bool TryGetDestinationForNavigationHit(RaycastHit hit, out Vector3 position)
+        bool TryGetDestinationForNavigationHit(Pathfinding.NNInfo nearestNode, out Vector3 position)
         {
             position = Vector3.zero;
 
-            Pathfinding.NNInfo nearestNode = AstarPath.active.GetNearest(hit.point);
             if(nearestNode.node != null)
             {
                 position = (Vector3)nearestNode.node.position;
