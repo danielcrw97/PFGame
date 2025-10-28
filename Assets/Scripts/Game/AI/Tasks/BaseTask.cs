@@ -10,10 +10,11 @@ namespace PFGame.AI
         MoveToPosition,
         PerformAction,
         WeaponAttack,
-        MoveDownPath
+        MoveDownPath,
+        NPCTaskTurn
     }
 
-    public abstract class BaseTask : FSMState
+    public abstract class BaseTask : FSMTimedState
     {
         PFCharacter _character;
 

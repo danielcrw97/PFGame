@@ -29,6 +29,9 @@ namespace PFGame.Player
 
         public void SetPlayerState(PlayerState newState)
         {
+            if (_playerController == null)
+                return;
+
             _playerController.SetPlayerState(newState);
         }
 

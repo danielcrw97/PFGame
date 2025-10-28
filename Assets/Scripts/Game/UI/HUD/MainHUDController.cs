@@ -32,6 +32,8 @@ namespace PFGame.UI.Controller
 
             _barController.Init();
 
+            _hudView.EndTurnButton.onClick.AddListener(OnPressEndTurn);
+
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
             partyManager.OnPartyControlChanged += OnPartySelectionChanged;
         }
@@ -128,6 +130,15 @@ namespace PFGame.UI.Controller
             {
                 navComp.FinishedGridMovementEvent -= UpdateSelectedCharacterHUD;
             }
+        }
+
+        void OnPressEndTurn()
+        {
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            if (!encounterManager.IsPlayersTurn())
+                return;
+
+            encounterManager.EndCurrentTurn();
         }
 
         void ClearCharacterHUD()

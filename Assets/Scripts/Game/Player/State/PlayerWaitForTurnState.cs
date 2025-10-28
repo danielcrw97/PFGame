@@ -1,0 +1,30 @@
+using PFGame.Combat;
+using UnityEngine;
+
+namespace PFGame.Player
+{
+    public class PlayerWaitForTurnState : PlayerState
+    {
+        public override void Process()
+        {
+            base.Process();
+
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            if (encounterManager.IsPlayersTurn())
+            {
+                QuitState();
+                return;
+            }
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+        }
+
+        public override bool ShouldHideHUD()
+        {
+            return true;
+        }
+    }
+}

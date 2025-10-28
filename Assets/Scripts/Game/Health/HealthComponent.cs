@@ -21,9 +21,8 @@ namespace PFGame.Health
             _tempHP = 0;
         }
 
-        public void DealDamage(float damage, DamageType damageType)
+        public void ChangeHealth(float damage, DamageType damageType)
         {
-
         }
     }
 }

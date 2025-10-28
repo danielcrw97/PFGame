@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using Pathfinding;
+using PFGame.AI;
 using PFGame.Character;
+using PFGame.Player;
 using System.Collections.Generic;
 using UnityEditorInternal;
 using UnityEngine;
@@ -37,6 +39,7 @@ namespace PFGame.Combat
             {
                 AddParticipant(character, 10);
             }
+            BeginNewTurn();
 
             _activeEncounter = true;
             
@@ -114,6 +117,10 @@ namespace PFGame.Combat
 
         public void TriggerEncounter()
         {
+            // If no participants don't start
+            if (_participants.Count == 0)
+                return;
+
             _activeEncounter = true;
             _activeParticipantIndex = 0;
         }
@@ -121,6 +128,42 @@ namespace PFGame.Combat
         public HashSet<uint> GetBlockedNodesForPlacement()
         {
             return _blockedNodesForPlacement;
+        }
+
+        public void EndCurrentTurn()
+        {
+            if (!_activeEncounter)
+                return;
+
+            PFCharacter activeCharacter = GetActiveCharacter();
+            if(activeCharacter && activeCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
+            {
+                // Start turn
+            }
+
+            _activeParticipantIndex = (_activeParticipantIndex + 1) % _orderedParticipants.Count;
+            BeginNewTurn();
+        }
+
+        void BeginNewTurn()
+        {
+            PFCharacter activeCharacter = GetActiveCharacter();
+            if(!activeCharacter)
+            {
+                Unity.Assertions.Assert.IsTrue(false, "GameEncounterManager::BeginNewTurn - No active character for new turn.");
+                EndEncounter();
+                return;
+            }
+
+            if((activeCharacter is PFNPC) && activeCharacter.TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComp))
+            {
+                taskComp.SetNewTask(new NPCTurnTask(activeCharacter));
+            }
+
+            if(activeCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
+            {
+                combatComp.OnTurnStart();
+            }
         }
 
         public void EndEncounter()

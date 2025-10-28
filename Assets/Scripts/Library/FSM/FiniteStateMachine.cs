@@ -195,4 +195,16 @@ namespace Library.FSM
             return _paused;
         } 
     }
+
+    public class FSMTimedState : FSMState
+    {
+        protected float _timeInState;
+
+        public override void Process()
+        {
+            base.Process();
+
+            _timeInState += Time.deltaTime;
+        }
+    }
 }

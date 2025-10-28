@@ -1,3 +1,4 @@
+using Drawing;
 using NUnit.Framework;
 using Pathfinding;
 using PFGame.Combat;
@@ -7,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace PFGame.Character
@@ -61,6 +63,14 @@ namespace PFGame.Character
 
         public void Process()
         {
+            if(_reachableNodesPath != null)
+            {
+                foreach(GraphNode node in _reachableNodesPath.allNodes)
+                {
+                    float nodeSize = AstarPath.active.data.gridGraph.nodeSize;
+                    Draw.SolidPlane((float3)node.position, Vector3.up, new float2(nodeSize, nodeSize));
+                }
+            }
         }
 
         public void OnFinishedLoad()

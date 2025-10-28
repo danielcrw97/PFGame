@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace PFGame.UI.View
 {
     public class MainHUDView : CanvasView
     {
         public ActionBarView ActionBarView;
+        public Button EndTurnButton;
 
         protected override void Awake()
         {

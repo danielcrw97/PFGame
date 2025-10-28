@@ -22,26 +22,34 @@ namespace PFGame.Combat
         public void OnAddedToEncounter()
         {
             _inEncounter = true;
+            _actionsRemaining = 0;
 
-            CalculateInitialActions();
-
-            AddedToEncounterEvent.Invoke();
+            AddedToEncounterEvent?.Invoke();
         }
 
         public void OnRemovedFromEncounter()
         {
             _inEncounter = false;
-            RemovedFromEncounterEvent.Invoke();
+            RemovedFromEncounterEvent?.Invoke();
         }
 
         public void OnTurnStart()
         {
             CalculateInitialActions();
-            TurnStartEvent.Invoke();
+
+            if(TurnStartEvent != null)
+            {
+                TurnStartEvent.Invoke();
+            }
         }
+
         public void OnFinishedAction(in ActionData actionData)
         {
-            FinishedActionEvent.Invoke();
+
+            if(FinishedActionEvent != null)
+            {
+                FinishedActionEvent.Invoke();
+            }
         }
 
         public void SpendActions(byte actionCost)
@@ -57,10 +65,18 @@ namespace PFGame.Combat
             return _actionsRemaining;
         }
 
+        public void StartTurn()
+        {
+            CalculateInitialActions();
+        }
+
         void OnDestroy()
         {
             AddedToEncounterEvent = null;
             RemovedFromEncounterEvent = null;
+            TurnStartEvent = null;
+            TurnEndEvent = null;
+            FinishedActionEvent = null;
         }
 
         // TODO - Handle extra actions through things like haste etc.

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4922635341521058911}
   - component: {fileID: 8766186854922245151}
   m_Layer: 5
-  m_Name: Button
+  m_Name: EndTurnButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -297,6 +297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ActionBarView: {fileID: 8005012929939586630}
+  EndTurnButton: {fileID: 8766186854922245151}
 --- !u!1001 &3203192127843914662
 PrefabInstance:
   m_ObjectHideFlags: 0

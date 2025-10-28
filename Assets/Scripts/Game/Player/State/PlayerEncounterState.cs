@@ -45,7 +45,7 @@ namespace PFGame.Player
 
             if(!encounterManager.IsPlayersTurn())
             {
-                // Switch to wait for enemy state
+                SwitchToState(new PlayerWaitForTurnState());
                 return;
             }
 
