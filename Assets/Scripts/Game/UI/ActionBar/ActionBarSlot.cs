@@ -20,7 +20,6 @@ namespace PFGame.UI.View
             Unity.Assertions.Assert.IsNotNull(ActionImage);
             Unity.Assertions.Assert.IsNotNull(ActionButton);
 
-            ActionButton.enabled = false;
             ActionImage.enabled = false;
 
             ActionButton.onClick.AddListener(OnSlotClicked);

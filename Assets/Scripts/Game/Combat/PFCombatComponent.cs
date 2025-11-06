@@ -43,6 +43,14 @@ namespace PFGame.Combat
             }
         }
 
+        public void OnTurnEnd()
+        {
+            if(TurnEndEvent != null)
+            {
+                TurnEndEvent.Invoke();
+            }
+        }
+
         public void OnFinishedAction(in ActionData actionData)
         {
 

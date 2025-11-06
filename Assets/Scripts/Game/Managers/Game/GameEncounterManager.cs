@@ -32,13 +32,13 @@ namespace PFGame.Combat
             base.PostLoad();
 
             // TODO dcrowe - hack to test out combat!
-            TriggerEncounter();
             GameCharacterManager characterManager = GameManagerMap.GetManager<GameCharacterManager>();
             PFCharacter[] characters = characterManager.GetCharacters();
             foreach(PFCharacter character in characters)
             {
                 AddParticipant(character, 10);
             }
+            TriggerEncounter();
             BeginNewTurn();
 
             _activeEncounter = true;
@@ -66,10 +66,12 @@ namespace PFGame.Combat
                 Debug.LogError("GameEncounterManager::AddParticipant - Tried to add character without combat component to encounter.");
             }
 
+            /*
             if(participant.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))
             {
                 navComp.SnapToCombatGrid(_blockedNodesForPlacement);
             }
+            */
 
             EncounterParticipant encounterParticipant = new EncounterParticipant
             {
@@ -138,10 +140,11 @@ namespace PFGame.Combat
             PFCharacter activeCharacter = GetActiveCharacter();
             if(activeCharacter && activeCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
             {
-                // Start turn
+                combatComp.OnTurnEnd();
             }
 
             _activeParticipantIndex = (_activeParticipantIndex + 1) % _orderedParticipants.Count;
+
             BeginNewTurn();
         }
 

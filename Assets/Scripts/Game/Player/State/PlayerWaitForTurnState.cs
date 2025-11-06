@@ -12,7 +12,7 @@ namespace PFGame.Player
             GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
             if (encounterManager.IsPlayersTurn())
             {
-                QuitState();
+                ReturnToDefaultState();
                 return;
             }
         }

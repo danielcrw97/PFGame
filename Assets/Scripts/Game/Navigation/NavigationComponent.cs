@@ -48,6 +48,7 @@ namespace PFGame.Character
             {
                 _combatComp.AddedToEncounterEvent += OnEnterEncounter;
                 _combatComp.RemovedFromEncounterEvent += OnExitEncounter;
+                _combatComp.TurnStartEvent += OnStartTurn;
             }
         }
 
@@ -58,17 +59,18 @@ namespace PFGame.Character
             {
                 combatComp.AddedToEncounterEvent -= OnEnterEncounter;
                 combatComp.RemovedFromEncounterEvent -= OnExitEncounter;
+                combatComp.TurnStartEvent -= OnStartTurn;
             }
         }
 
         public void Process()
         {
-            if(_reachableNodesPath != null)
+            if(_reachableNodesPath != null && _characterComp is PFHero)
             {
                 foreach(GraphNode node in _reachableNodesPath.allNodes)
                 {
                     float nodeSize = AstarPath.active.data.gridGraph.nodeSize;
-                    Draw.SolidPlane((float3)node.position, Vector3.up, new float2(nodeSize, nodeSize));
+                    Draw.WirePlane((float3)node.position, Vector3.up, new float2(nodeSize, nodeSize));
                 }
             }
         }
@@ -254,8 +256,6 @@ namespace PFGame.Character
             GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
             SnapToCombatGrid(encounterManager.GetBlockedNodesForPlacement());
 
-            CalculateReachableNodes();
-
             _followerEntity.enabled = false;
             _gridPath.enabled = true;
         }
@@ -264,11 +264,17 @@ namespace PFGame.Character
         {
             _gridPath.enabled = false;
             _followerEntity.enabled = true;
+
             _followerEntity.Teleport(transform.position);
             _snappedToGrid = false;
 
             _reachableNodes.Clear();
             _reachableNodesPath = null;
+        }
+
+        void OnStartTurn()
+        {
+            CalculateReachableNodes();
         }
 
         void OnCalculatedReachableNodes(Pathfinding.Path path)
