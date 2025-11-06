@@ -15,4 +15,10 @@ namespace PFGame.Rolls
         D12 = 12,
         D20 = 20
     }
+
+    public struct DiceRoll
+    {
+        public DiceType DiceType;
+        public int NumDice;
+    }
 }

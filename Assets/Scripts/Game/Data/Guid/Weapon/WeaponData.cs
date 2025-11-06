@@ -1,0 +1,35 @@
+using PFGame.Health;
+using UnityEngine;
+
+namespace PFGame.Weapon
+{
+    public enum WeaponType
+    {
+        Melee,
+        Ranged
+    }
+
+    public enum WeaponCategory
+    {
+        Simple,
+        Martial,
+        Advanced
+    }
+
+    public enum WeaponGroup
+    {
+        Brawling,
+        Knife
+    }
+
+    public struct WeaponData
+    {
+        public string Name;
+
+        public WeaponType WeaponType;
+        public WeaponGroup WeaponGroup;
+        public WeaponCategory WeaponCatgory;
+
+        public DamageRoll Damage;
+    }
+}
