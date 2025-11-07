@@ -19,6 +19,6 @@ namespace PFGame.Rolls
     public struct DiceRoll
     {
         public DiceType DiceType;
-        public int NumDice;
+        public byte NumDice;
     }
 }

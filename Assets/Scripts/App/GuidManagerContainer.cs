@@ -7,10 +7,12 @@ namespace App
     public class GuidManagerContainer : ScriptableObject
     {
         public ActionGuidManagerSO ActionGuidObjectList;
+        public WeaponGuidManagerSO WeaponGuidObjectList;
 
         public void LoadGuidData()
         {
             ActionGuidObjectList.LoadGuidObjects();
+            WeaponGuidObjectList.LoadGuidObjects();
         }
     }
 }

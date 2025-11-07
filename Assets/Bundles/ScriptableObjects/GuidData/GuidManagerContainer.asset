@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: GuidManagerContainer
   m_EditorClassIdentifier: 
   ActionGuidObjectList: {fileID: 11400000, guid: 31e45cd9fa4dfcf438f5eaa098bbb90b, type: 2}
+  WeaponGuidObjectList: {fileID: 11400000, guid: d2a101f36aa3e524ea34ac7e06de4a9e, type: 2}

@@ -1,5 +1,6 @@
 using PFGame.Health;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace PFGame.Weapon
 {
@@ -30,6 +31,6 @@ namespace PFGame.Weapon
         public WeaponGroup WeaponGroup;
         public WeaponCategory WeaponCatgory;
 
-        public DamageRoll Damage;
+        public DamageRoll BaseDamage;
     }
 }
