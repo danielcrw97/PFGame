@@ -1,0 +1,49 @@
+﻿using PFGame.AI;
+using PFGame.Character;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PFGame.Player
+{ 
+    public class PlayerWaitForActionState : PlayerState
+    {
+        PFTaskComponent _taskComponent;
+
+        public PlayerWaitForActionState(PFCharacter targetChar)
+        {
+            _taskComponent = targetChar.GetComponent<PFTaskComponent>();
+            Unity.Assertions.Assert.IsNotNull(_taskComponent);
+        }
+
+        public override void Process()
+        {
+            base.Process();
+
+            bool performingAction = false;
+
+            List<BaseTask> currentTasks = _taskComponent.GetTasks();
+            foreach(BaseTask task in currentTasks)
+            {
+                if(task.GetTaskType() == PFTaskType.PerformAction)
+                {
+                    performingAction = true;
+                    break;
+                }
+            }
+
+            if (!performingAction)
+            {
+                ReturnToDefaultState();
+                return;
+            }
+        }
+
+        public override bool ShouldHideHUD()
+        {
+            return true;
+        }
+    }
+}

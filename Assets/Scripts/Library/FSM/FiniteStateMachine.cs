@@ -62,6 +62,11 @@ namespace Library.FSM
             return _stateArray.Count > 0 ? _stateArray[_stateArray.Count - 1] : null;
         }
 
+        public List<T> GetAllStates()
+        {
+            return _stateArray;
+        }
+
         public bool HasStates()
         {
             return _stateArray.Count > 0;

@@ -37,8 +37,13 @@ namespace PFGame.Data
         {
             if(context.MainTarget)
             {
-                Vector3 desiredPos = context.MainTarget.transform.position;
-                return new MoveToPositionTask(context.Source, desiredPos);
+                WeaponAttackParams attackParams = new WeaponAttackParams
+                {
+                    Target = context.MainTarget,
+                    IsRHAttack = true
+                };
+
+                return new WeaponAttackTask(context.Source, attackParams);
             }
 
             return null;

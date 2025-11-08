@@ -1,16 +1,12 @@
-using NUnit.Framework;
-using Pathfinding;
 using PFGame.AI;
 using PFGame.Character;
-using PFGame.Player;
+using System;
 using System.Collections.Generic;
-using UnityEditorInternal;
 using UnityEngine;
-using UnityEngine.ParticleSystemJobs;
 
 namespace PFGame.Combat
 {
-    struct EncounterParticipant
+    public struct EncounterParticipant
     {
         public PFCharacter Character;
         public short Initative; 
@@ -24,6 +20,9 @@ namespace PFGame.Combat
 
         List<EncounterParticipant> _orderedParticipants = new List<EncounterParticipant>();
         int _activeParticipantIndex;
+
+        public event Action EncounterStartedEvent;
+        public event Action EncounterStoppedEvent;
 
         HashSet<uint> _blockedNodesForPlacement = new HashSet<uint>();
 
@@ -127,6 +126,11 @@ namespace PFGame.Combat
             _activeParticipantIndex = 0;
         }
 
+        public List<EncounterParticipant> GetParticipants()
+        {
+            return _orderedParticipants;
+        }
+
         public HashSet<uint> GetBlockedNodesForPlacement()
         {
             return _blockedNodesForPlacement;
@@ -146,27 +150,6 @@ namespace PFGame.Combat
             _activeParticipantIndex = (_activeParticipantIndex + 1) % _orderedParticipants.Count;
 
             BeginNewTurn();
-        }
-
-        void BeginNewTurn()
-        {
-            PFCharacter activeCharacter = GetActiveCharacter();
-            if(!activeCharacter)
-            {
-                Unity.Assertions.Assert.IsTrue(false, "GameEncounterManager::BeginNewTurn - No active character for new turn.");
-                EndEncounter();
-                return;
-            }
-
-            if((activeCharacter is PFNPC) && activeCharacter.TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComp))
-            {
-                taskComp.SetNewTask(new NPCTurnTask(activeCharacter));
-            }
-
-            if(activeCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
-            {
-                combatComp.OnTurnStart();
-            }
         }
 
         public void EndEncounter()
@@ -202,6 +185,27 @@ namespace PFGame.Combat
             }
 
             return null;
+        }
+
+        void BeginNewTurn()
+        {
+            PFCharacter activeCharacter = GetActiveCharacter();
+            if (!activeCharacter)
+            {
+                Unity.Assertions.Assert.IsTrue(false, "GameEncounterManager::BeginNewTurn - No active character for new turn.");
+                EndEncounter();
+                return;
+            }
+
+            if ((activeCharacter is PFNPC) && activeCharacter.TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComp))
+            {
+                taskComp.SetNewTask(new NPCTurnTask(activeCharacter));
+            }
+
+            if (activeCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
+            {
+                combatComp.OnTurnStart();
+            }
         }
     }
 }

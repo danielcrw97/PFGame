@@ -1,5 +1,6 @@
 using Pathfinding;
 using PFGame.Character;
+using PFGame.Combat;
 using UnityEngine;
 using UnityEngine.InputSystem.Utilities;
 
@@ -7,13 +8,17 @@ using UnityEngine.InputSystem.Utilities;
 public class CharacterAnimator : MonoBehaviour, ICharacterComponent
 {
     Animator _animator;
+    PFCharacter _character;
     NavigationComponent _navComponent;
 
     static readonly int _speedHash = Animator.StringToHash("Speed");
+    static readonly int _inCombatHash = Animator.StringToHash("InCombat");
+    static readonly int _rhAttackHash = Animator.StringToHash("RHAttack");
 
     void Awake()
     {
         _animator = GetComponent<Animator>();
+        _character = GetComponent<PFCharacter>();
         _navComponent = GetComponent<NavigationComponent>();
     }
 
@@ -21,5 +26,15 @@ public class CharacterAnimator : MonoBehaviour, ICharacterComponent
     {
         float currentSpeed = _navComponent.GetCurrentSpeed();
         _animator.SetFloat(_speedHash, currentSpeed);
+    }
+
+    public void SetInCombat(bool inCombat)
+    {
+        _animator.SetBool(_inCombatHash, inCombat);
+    }
+
+    public void TriggerWeaponAttack(bool isRightHand)
+    {
+        _animator.SetTrigger(_rhAttackHash);
     }
 }

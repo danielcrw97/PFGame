@@ -45,7 +45,7 @@ namespace PFGame.AI
                 return;
             }
 
-            if(GetCharacter().TryGetComponent<PFCombatComponent>(out PFCombatComponent _combatComponent))
+            if(GetCharacter().TryGetComponent<PFCombatComponent>(out _combatComponent))
             {
                 byte actionCost = CalculateActionCost();
                 _combatComponent.SpendActions(actionCost);

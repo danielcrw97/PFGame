@@ -1,7 +1,9 @@
 using Library.FSM;
+using NUnit.Framework;
 using PFGame.AI;
 using PFGame.Character;
 using PFGame.Party;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -31,6 +33,11 @@ public class PFTaskComponent : MonoBehaviour, ICharacterComponent
     public BaseTask GetCurrentTask()
     {
         return _taskFSM.GetTopState();
+    }
+
+    public List<BaseTask> GetTasks()
+    {
+        return _taskFSM.GetAllStates();
     }
 
     public void SetNewTask(BaseTask newTask)

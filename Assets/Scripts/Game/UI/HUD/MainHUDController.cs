@@ -13,6 +13,7 @@ namespace PFGame.UI.Controller
     {
         MainHUDView _hudView;
         ActionBarController _barController;
+        HealthBarController _healthBarController;
 
         List<PFHero> _cachedSelectionList = new List<PFHero>();
 
@@ -24,6 +25,7 @@ namespace PFGame.UI.Controller
         {
             _hudView = hudView;
             _barController = new ActionBarController(_hudView.ActionBarView);
+            _healthBarController = new HealthBarController(_hudView.HealthBarGroupView);
         }
 
         public void Init()
@@ -36,6 +38,9 @@ namespace PFGame.UI.Controller
 
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
             partyManager.OnPartyControlChanged += OnPartySelectionChanged;
+
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            encounterManager.EncounterStoppedEvent += OnEncounterStopped;
         }
 
         public void Process()
@@ -53,6 +58,12 @@ namespace PFGame.UI.Controller
             }
 
             _barController.Process();
+
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            if(encounterManager.IsEncounterActive())
+            {
+                _healthBarController.UpdateHealthBars();
+            }
         }
 
         public void Cleanup()
@@ -60,10 +71,19 @@ namespace PFGame.UI.Controller
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
             partyManager.OnPartyControlChanged -= OnPartySelectionChanged;
 
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            encounterManager.EncounterStoppedEvent -= OnEncounterStopped;
+
             _barController.Cleanup();
+            _healthBarController.ClearHealthBars();
 
             _cachedSelectionList.Clear();
             _hudCharacter = null;
+        }
+
+        void OnEncounterStopped()
+        {
+            _healthBarController.ClearHealthBars();
         }
 
         void OnPartySelectionChanged()
@@ -94,10 +114,7 @@ namespace PFGame.UI.Controller
             PFHero selectedCharacter = _cachedSelectionList.Count == 1 ? _cachedSelectionList[0] : null;
             if (selectedCharacter)
             {
-                if (selectedCharacter)
-                {
-                    UpdateHUDForCharacter(selectedCharacter);
-                }
+                UpdateHUDForCharacter(selectedCharacter);
             }
         }
 
@@ -111,12 +128,14 @@ namespace PFGame.UI.Controller
             if(selectedCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
             {
                 combatComp.FinishedActionEvent += UpdateSelectedCharacterHUD;
+                combatComp.TurnStartEvent += UpdateSelectedCharacterHUD;
             }
 
             if(selectedCharacter.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))
             {
                 navComp.FinishedGridMovementEvent += UpdateSelectedCharacterHUD;
             }
+
         }
 
         void UnregisterCharacterEvents(PFHero selectedCharacter)
@@ -124,6 +143,7 @@ namespace PFGame.UI.Controller
             if (selectedCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
             {
                 combatComp.FinishedActionEvent -= UpdateSelectedCharacterHUD;
+                combatComp.TurnStartEvent -= UpdateSelectedCharacterHUD;
             }
 
             if (selectedCharacter.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))

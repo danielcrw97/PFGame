@@ -6,6 +6,7 @@ namespace PFGame.UI.View
     public class MainHUDView : CanvasView
     {
         public ActionBarView ActionBarView;
+        public HealthBarGroupView HealthBarGroupView;
         public Button EndTurnButton;
 
         protected override void Awake()

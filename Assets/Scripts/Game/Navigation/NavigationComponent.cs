@@ -29,6 +29,7 @@ namespace PFGame.Character
         HashSet<uint> _reachableNodes = new HashSet<uint>();
 
         bool _snappedToGrid = false;
+        bool _calculatingReachableNodes = false;
 
         List<SingleNodeBlocker> _nodeBlockers = new List<SingleNodeBlocker>();
         ITraversalProvider _traversalProvider;
@@ -49,6 +50,7 @@ namespace PFGame.Character
                 _combatComp.AddedToEncounterEvent += OnEnterEncounter;
                 _combatComp.RemovedFromEncounterEvent += OnExitEncounter;
                 _combatComp.TurnStartEvent += OnStartTurn;
+                _combatComp.FinishedActionEvent += OnFinishedAction;
             }
         }
 
@@ -60,18 +62,32 @@ namespace PFGame.Character
                 combatComp.AddedToEncounterEvent -= OnEnterEncounter;
                 combatComp.RemovedFromEncounterEvent -= OnExitEncounter;
                 combatComp.TurnStartEvent -= OnStartTurn;
+                combatComp.FinishedActionEvent -= OnFinishedAction;
             }
         }
 
         public void Process()
         {
-            if(_reachableNodesPath != null && _characterComp is PFHero)
+            if(_reachableNodesPath != null && !_calculatingReachableNodes && _characterComp is PFHero)
             {
                 foreach(GraphNode node in _reachableNodesPath.allNodes)
                 {
                     float nodeSize = AstarPath.active.data.gridGraph.nodeSize;
                     Draw.WirePlane((float3)node.position, Vector3.up, new float2(nodeSize, nodeSize));
                 }
+            }
+        }
+
+        public void UpdateRotationTowards(Vector3 direction)
+        {
+            if(_snappedToGrid)
+            {
+                float rotationSpeed  = _gridPath.rotationSpeed * UnityEngine.Time.deltaTime;
+                _gridPath.rotation = _gridPath.SimulateRotationTowards(direction, rotationSpeed);
+            }
+            else
+            {
+                _followerEntity.rotation = Quaternion.LookRotation(direction, Vector3.up);
             }
         }
 
@@ -159,13 +175,11 @@ namespace PFGame.Character
 
         public void SnapToCombatGrid(HashSet<uint> _blockedNodes)
         {
-            GraphNode currentNode = _followerEntity.currentNode;
-            GraphNode desiredNode = null;
+            AstarPath graph = AstarPath.active;
+            Unity.Assertions.Assert.IsNotNull(graph);
 
-            if(currentNode == null)
-            {
-                currentNode = AstarPath.active.GetNearest(transform.position).node;
-            }
+            GraphNode currentNode = graph.GetNearest(transform.position).node;
+            GraphNode desiredNode = null;
 
             Unity.Assertions.Assert.IsNotNull(currentNode, "NavigationComponent::SnapToCombatGrid - Could not find current node for character!");
 
@@ -175,21 +189,36 @@ namespace PFGame.Character
             }
             else
             {
-                AstarPath graph = AstarPath.active;
-
                 const int initialNodeSearchLength = 3;
-                List<GraphNode> foundNodes = PathUtilities.BFS(currentNode, initialNodeSearchLength, -1, node => !_blockedNodes.Contains(node.NodeIndex));
-                if(foundNodes.Count == 0)
+                List<GraphNode> foundNodes = PathUtilities.BFS(currentNode, initialNodeSearchLength, -1);
+                foundNodes.Sort((GraphNode a, GraphNode b) => (int)Mathf.Sign(Vector3.SqrMagnitude((Vector3)a.position - transform.position) - Vector3.SqrMagnitude((Vector3)b.position - transform.position)));
+
+                foreach(GraphNode foundNode in foundNodes)
                 {
-                    const int extendedNodeSearchLength = 10;
-                    foundNodes = PathUtilities.BFS(currentNode, initialNodeSearchLength, extendedNodeSearchLength, node => !_blockedNodes.Contains(node.NodeIndex));
+                    if (_blockedNodes.Contains(foundNode.NodeIndex))
+                        continue;
+
+                    desiredNode = foundNode;
+                    break;
                 }
 
-                if(foundNodes.Count > 0)
+                if (desiredNode == null)
                 {
+                    const int extendedNodeSearchLength = 10;
+                    foundNodes = PathUtilities.BFS(currentNode, extendedNodeSearchLength, -1, node => !_blockedNodes.Contains(node.NodeIndex));
+
                     // TODO - We should only really sort the initial ones, sorting the whole list is a not needed performance cost
                     foundNodes.Sort((GraphNode a, GraphNode b) => (int)Mathf.Sign(Vector3.SqrMagnitude((Vector3)a.position - transform.position) - Vector3.SqrMagnitude((Vector3)b.position - transform.position)));
-                    desiredNode = foundNodes[0];
+
+
+                    foreach (GraphNode foundNode in foundNodes)
+                    {
+                        if (_blockedNodes.Contains(foundNode.NodeIndex))
+                            continue;
+
+                        desiredNode = foundNode;
+                        break;
+                    }
                 }
             }
 
@@ -238,6 +267,8 @@ namespace PFGame.Character
                 return;
             }
 
+            _calculatingReachableNodes = true;
+
             sbyte currentSpeed = _characterComp.GetCurrentSpeed();
             int reachableSpeed = NavigationHelpers.ConvertCurrentSpeedToNodeMovement(currentSpeed) * remainingActions;
 
@@ -277,6 +308,11 @@ namespace PFGame.Character
             CalculateReachableNodes();
         }
 
+        void OnFinishedAction()
+        {
+            CalculateReachableNodes();
+        }
+
         void OnCalculatedReachableNodes(Pathfinding.Path path)
         {
             _reachableNodes.Clear();
@@ -284,6 +320,8 @@ namespace PFGame.Character
             {
                 _reachableNodes.Add(node.NodeIndex);
             }
+
+            _calculatingReachableNodes = false;
         }
 
         void OnFoundGridPath(Pathfinding.Path path)

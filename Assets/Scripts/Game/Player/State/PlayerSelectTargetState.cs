@@ -75,8 +75,11 @@ namespace PFGame.Player
                         ActionContext = actionContext,
                         ActionGuid = _params.ActionGuid,
                     };
+
                     taskComponent.SetNewTask(new PerformActionTask(_params.SourceCharacter, taskParams));
-                    ReturnToDefaultState();
+
+                    SwitchToState(new PlayerWaitForActionState(_params.SourceCharacter));
+                    return;
                 }
             }
         }

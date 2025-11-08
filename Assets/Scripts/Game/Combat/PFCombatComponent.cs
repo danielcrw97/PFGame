@@ -24,12 +24,23 @@ namespace PFGame.Combat
             _inEncounter = true;
             _actionsRemaining = 0;
 
+            if(TryGetComponent<CharacterAnimator>(out CharacterAnimator characterAnimator))
+            {
+                characterAnimator.SetInCombat(true);
+            }
+
             AddedToEncounterEvent?.Invoke();
         }
 
         public void OnRemovedFromEncounter()
         {
             _inEncounter = false;
+
+            if (TryGetComponent<CharacterAnimator>(out CharacterAnimator characterAnimator))
+            {
+                characterAnimator.SetInCombat(false);
+            }
+
             RemovedFromEncounterEvent?.Invoke();
         }
 
@@ -53,7 +64,6 @@ namespace PFGame.Combat
 
         public void OnFinishedAction(in ActionData actionData)
         {
-
             if(FinishedActionEvent != null)
             {
                 FinishedActionEvent.Invoke();
