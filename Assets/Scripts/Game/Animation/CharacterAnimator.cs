@@ -1,6 +1,7 @@
 using Pathfinding;
 using PFGame.Character;
 using PFGame.Combat;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem.Utilities;
 
@@ -10,6 +11,8 @@ public class CharacterAnimator : MonoBehaviour, ICharacterComponent
     Animator _animator;
     PFCharacter _character;
     NavigationComponent _navComponent;
+
+    public event Action HitTargetEvent;
 
     static readonly int _speedHash = Animator.StringToHash("Speed");
     static readonly int _inCombatHash = Animator.StringToHash("InCombat");
@@ -36,5 +39,13 @@ public class CharacterAnimator : MonoBehaviour, ICharacterComponent
     public void TriggerWeaponAttack(bool isRightHand)
     {
         _animator.SetTrigger(_rhAttackHash);
+    }
+
+    public void Hit()
+    {
+        if(HitTargetEvent != null)
+        {
+            HitTargetEvent.Invoke();
+        }
     }
 }

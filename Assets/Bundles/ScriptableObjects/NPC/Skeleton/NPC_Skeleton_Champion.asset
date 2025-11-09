@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: NPC_Skeleton_Champion
   m_EditorClassIdentifier: 
   CharacterData:
-    Speed: 0
-    BaseHP: 0
-    Perception: 0
-    FortSave: 0
-    ReflexSave: 0
-    WillSave: 0
-    ArmorClass: 0
+    Name: 
+    Speed: 25
+    BaseHP: 15
+    Perception: 3
+    FortSave: 3
+    ReflexSave: 3
+    WillSave: 3
+    ArmorClass: 10
   InitialPartyAttitude: 0

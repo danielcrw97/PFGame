@@ -136,7 +136,7 @@ namespace PFGame.Party
             OnPartyControlChanged.Invoke();
         }
 
-        void ClearPartyControl()
+        public void ClearPartyControl()
         {
             foreach (PFHero hero in _partyHeroes)
             {

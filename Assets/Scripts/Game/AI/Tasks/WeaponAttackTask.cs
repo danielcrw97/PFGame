@@ -1,4 +1,8 @@
 ﻿using PFGame.Character;
+using PFGame.Dice;
+using PFGame.Equipment;
+using PFGame.Health;
+using PFGame.Weapon;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,6 +26,8 @@ namespace PFGame.AI
         CharacterAnimator _animator;
         NavigationComponent _navComponent;
 
+        bool _dealtDamage = false;
+
         public WeaponAttackTask(PFCharacter character, WeaponAttackParams attackParams) : base(character)
         {
             _params = attackParams;
@@ -39,6 +45,8 @@ namespace PFGame.AI
 
             PFCharacter sourceChar = GetCharacter();
             _animator = sourceChar.GetComponent<CharacterAnimator>();
+
+            _animator.HitTargetEvent += DealDamage;
 
             sourceChar.TryGetComponent<NavigationComponent>(out _navComponent);
 
@@ -58,8 +66,51 @@ namespace PFGame.AI
 
             if (_timeInState > _taskTimeout)
             {
+                if(!_dealtDamage)
+                {
+                    DealDamage();
+                }
+
                 QuitState();
                 return;
+            }
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+
+            _animator.HitTargetEvent -= DealDamage;
+        }
+
+        void DealDamage()
+        {
+            _dealtDamage = true;
+
+            // If the character has an equipped weapon they are most likely a player and we deal weapon damage dice
+            if(GetCharacter().TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
+            {
+                Guid mainWeapon = equipmentComp.GetEquippedMainWeapon();
+                DealDamageForWeapon(mainWeapon);
+                return;
+            }
+
+            // TODO - Otherwise use action damage (for NPCs and the like)
+        }
+
+        void DealDamageForWeapon(Guid weapon)
+        {
+            if(GuidManagerMap.WeaponManager.TryGetGuidObject(weapon, out WeaponData weaponData))
+            {
+                GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
+                int diceResult = diceManager.RollDice(weaponData.BaseDamage.DiceRoll);
+
+                HealthComponent healthComp = _params.Target.GetComponent<HealthComponent>();
+                healthComp.DealDamage((short)diceResult, weaponData.BaseDamage.DamageType);
+            }
+            else
+            {
+                Unity.Assertions.Assert.IsTrue(false, string.Format("WeaponAttackTask::DealDamageForWeapon - No weapon found for guid {0}", weapon.ToString()));
             }
         }
     }

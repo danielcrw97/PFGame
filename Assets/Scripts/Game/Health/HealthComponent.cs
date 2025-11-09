@@ -21,14 +21,19 @@ namespace PFGame.Health
             _tempHP = 0;
         }
 
-        public void ChangeHealth(short damage, DamageType damageType)
+        public void DealDamage(short damage, DamageType damageType)
         {
-            _currentHealth += damage;
+            _currentHealth -= damage;
+        }
+
+        public void Heal(short health)
+        {
+            _currentHealth += health;
         }
 
         public float GetNormalizedHealth()
         {
-            return _maxHealth > 0 ? (_currentHealth / _maxHealth) : 1.0f;
+            return _maxHealth > 0 ? (((float)_currentHealth) / ((float)_maxHealth)) : 1.0f;
         }
     }
 }

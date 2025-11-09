@@ -9,6 +9,7 @@ using PFGame.Player;
 using PFGame.Serialization;
 using PFGame;
 using PFGame.Combat;
+using PFGame.Dice;
 
 public static class GameManagerMap
 {
@@ -71,5 +72,6 @@ public static class GameManagerMap
         _gameManagers[typeof(GameSelectionManager)] = new GameSelectionManager();
         _gameManagers[typeof(GamePlayerManager)] = new GamePlayerManager();
         _gameManagers[typeof(GameEncounterManager)] = new GameEncounterManager();
+        _gameManagers[typeof(GameDiceManager)] = new GameDiceManager();
     }
 }

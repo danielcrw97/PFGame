@@ -48,7 +48,6 @@ namespace PFGame.UI.Controller
         public void UpdateForCharacter(PFHero hero)
         {
             _currentHero = hero;
-            _barView.EnableView();
 
             PFCombatComponent combatComp = hero.GetComponent<PFCombatComponent>();
             byte actionsRemaining = combatComp ? combatComp.GetRemainingActions() : (byte)0;

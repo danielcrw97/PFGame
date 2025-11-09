@@ -7,7 +7,7 @@ namespace PFGame.UI.View
     {
         public ActionBarView ActionBarView;
         public HealthBarGroupView HealthBarGroupView;
-        public Button EndTurnButton;
+        public EndTurnButtonView EndTurnButton;
 
         protected override void Awake()
         {
@@ -17,5 +17,16 @@ namespace PFGame.UI.View
             DontDestroyOnLoad(gameObject);
         }
 
+        public void DisableInteractableElements()
+        {
+            ActionBarView.DisableView();
+            EndTurnButton.DisableView();
+        }
+
+        public void EnableInteractableElements()
+        {
+            ActionBarView.EnableView();
+            EndTurnButton.EnableView();
+        }
     }
 }

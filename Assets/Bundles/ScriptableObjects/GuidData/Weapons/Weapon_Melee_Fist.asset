@@ -44,7 +44,7 @@ MonoBehaviour:
       Data: 3
     - Name: DiceRoll
       Entry: 7
-      Data: PFGame.Rolls.DiceRoll, Assembly-CSharp
+      Data: PFGame.Dice.DiceRoll, Assembly-CSharp
     - Name: DiceType
       Entry: 3
       Data: 4

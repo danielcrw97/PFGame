@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PFGame.Rolls
+namespace PFGame.Dice
 {
     public enum DiceType : byte
     {

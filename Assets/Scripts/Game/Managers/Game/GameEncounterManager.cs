@@ -1,5 +1,6 @@
 using PFGame.AI;
 using PFGame.Character;
+using PFGame.Party;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -146,6 +147,9 @@ namespace PFGame.Combat
             {
                 combatComp.OnTurnEnd();
             }
+
+            GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
+            partyManager.ClearPartyControl();
 
             _activeParticipantIndex = (_activeParticipantIndex + 1) % _orderedParticipants.Count;
 

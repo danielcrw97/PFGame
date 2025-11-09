@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 8930993012464137626}
   - component: {fileID: 4922635341521058911}
   - component: {fileID: 8766186854922245151}
+  - component: {fileID: 7326260363773923433}
+  - component: {fileID: 3388644878220381003}
   m_Layer: 5
   m_Name: EndTurnButton
   m_TagString: Untagged
@@ -33,9 +35,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4121947592682050571}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -850, y: -400}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -100, y: 100}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8930993012464137626
@@ -120,6 +122,42 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!223 &7326260363773923433
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485053308098441378}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!114 &3388644878220381003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485053308098441378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 699993a414d628544976e0cd75325fd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Button: {fileID: 8766186854922245151}
 --- !u!1 &1549272836428018994
 GameObject:
   m_ObjectHideFlags: 0
@@ -372,7 +410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ActionBarView: {fileID: 8005012929939586630}
   HealthBarGroupView: {fileID: 1361120104282531608}
-  EndTurnButton: {fileID: 8766186854922245151}
+  EndTurnButton: {fileID: 3388644878220381003}
 --- !u!1001 &3203192127843914662
 PrefabInstance:
   m_ObjectHideFlags: 0

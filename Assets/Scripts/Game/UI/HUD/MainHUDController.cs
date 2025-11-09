@@ -34,7 +34,7 @@ namespace PFGame.UI.Controller
 
             _barController.Init();
 
-            _hudView.EndTurnButton.onClick.AddListener(OnPressEndTurn);
+            _hudView.EndTurnButton.Button.onClick.AddListener(OnPressEndTurn);
 
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
             partyManager.OnPartyControlChanged += OnPartySelectionChanged;
@@ -48,12 +48,12 @@ namespace PFGame.UI.Controller
             bool shouldHideHUD = ShouldHideHUD();
             if(shouldHideHUD && !_hidingHUD)
             {
-                _hudView.DisableView();
+                _hudView.DisableInteractableElements();
                 _hidingHUD = true;
             }
             else if(!shouldHideHUD && _hidingHUD)
             {
-                _hudView.EnableView();
+                _hudView.EnableInteractableElements();
                 _hidingHUD = false;
             }
 

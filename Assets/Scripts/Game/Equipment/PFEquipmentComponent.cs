@@ -14,7 +14,7 @@ namespace PFGame.Equipment
 
     public class PFEquipmentComponent : MonoBehaviour
     {
-        Dictionary<EquipmentSlot, Guid> _equipment;
+        Dictionary<EquipmentSlot, Guid> _equipment = new Dictionary<EquipmentSlot, Guid>();
 
         // We set fist as the default weapon GUID - can maybe be overriden later
         Guid _defaultWeaponGuid = s_fistWeaponGuid;

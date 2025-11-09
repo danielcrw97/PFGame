@@ -1,5 +1,5 @@
 ﻿using PFGame.Character;
-using PFGame.Rolls;
+using PFGame.Dice;
 using System;
 using System.Collections.Generic;
 using System.Linq;
