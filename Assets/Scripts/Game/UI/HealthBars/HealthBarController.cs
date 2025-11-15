@@ -10,7 +10,7 @@ public class HealthBarController : MonoBehaviour
 {
     HealthBarGroupView _groupView;
 
-    static readonly float s_healthBarYOffset = 10.0f;
+    static readonly float s_healthBarYOffset = 0.15f;
 
     public HealthBarController(HealthBarGroupView healthBarGroup)
     {
@@ -36,13 +36,13 @@ public class HealthBarController : MonoBehaviour
 
                 FollowerEntity followerEntity = encounterCharacter.GetComponent<FollowerEntity>();
                 float characterHeight = followerEntity ? followerEntity.height : 2.0f;
-                Vector3 testPos = encounterCharacter.transform.position + (Vector3.up * characterHeight);
+                Vector3 testPos = encounterCharacter.transform.position + (Vector3.up * (characterHeight + s_healthBarYOffset));
 
                 GameCameraManager cameraManager = GameManagerMap.GetManager<GameCameraManager>();
                 Camera mainCamera = cameraManager.GetMainCameraBrain().GetComponent<Camera>();
                 Vector3 viewportPos = mainCamera.WorldToViewportPoint(testPos);
 
-                healthBar.SetRectPosition(new Vector2(viewportPos.x * 1920.0f, (viewportPos.y * 1080.0f) + s_healthBarYOffset));
+                healthBar.SetRectPosition(new Vector2(viewportPos.x * 1920.0f, (viewportPos.y * 1080.0f)));
             }
         }
 

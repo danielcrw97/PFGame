@@ -30,6 +30,9 @@ MonoBehaviour:
     - Name: ActionCost
       Entry: 3
       Data: 1
+    - Name: Traits
+      Entry: 6
+      Data: 
     - Name: SelectionType
       Entry: 3
       Data: 0
@@ -40,18 +43,24 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: Range
-      Entry: 4
-      Data: 5
+      Entry: 7
+      Data: 1|PFGame.Data.PFExpressionWeaponRange, Assembly-CSharp
+    - Name: UseOffhand
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: Behaviours
       Entry: 7
-      Data: 1|System.Collections.Generic.List`1[[PFGame.Data.PFBehaviour, Assembly-CSharp]],
+      Data: 2|System.Collections.Generic.List`1[[PFGame.Data.PFBehaviour, Assembly-CSharp]],
         mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 2|PFGame.Data.PFBehaviourPerformWeaponAttack, Assembly-CSharp
+      Data: 3|PFGame.Data.PFBehaviourPerformWeaponAttack, Assembly-CSharp
     - Name: 
       Entry: 8
       Data: 
@@ -63,7 +72,7 @@ MonoBehaviour:
       Data: 
     - Name: AnimationReference
       Entry: 7
-      Data: 3|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
+      Data: 4|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
         UnityEngine.AnimationModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 6
@@ -88,7 +97,7 @@ MonoBehaviour:
       Data: false
     - Name: ActionImage
       Entry: 7
-      Data: 4|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+      Data: 5|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 1

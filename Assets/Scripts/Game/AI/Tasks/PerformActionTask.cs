@@ -13,6 +13,7 @@ namespace PFGame.AI
     {
         public PFActionContext ActionContext;
         public Guid ActionGuid;
+        public byte ActionCostOverride;
     }
 
     public class PerformActionTask : BaseTask
@@ -115,6 +116,9 @@ namespace PFGame.AI
 
         byte CalculateActionCost()
         {
+            if (_taskParams.ActionCostOverride != 0)
+                return _taskParams.ActionCostOverride;
+
             return _actionData.ActionCost;
         }
     }

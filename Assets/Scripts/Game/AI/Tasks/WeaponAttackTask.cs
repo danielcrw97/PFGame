@@ -1,8 +1,10 @@
-﻿using PFGame.Character;
+﻿using PFGame.Animation;
+using PFGame.Character;
 using PFGame.Dice;
 using PFGame.Equipment;
 using PFGame.Health;
 using PFGame.Weapon;
+using RPGCharacterAnims.Lookups;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,11 +24,14 @@ namespace PFGame.AI
         static readonly float _taskTimeout = 5.0f;
 
         WeaponAttackParams _params;
+        WeaponData _weaponData;
 
         CharacterAnimator _animator;
         NavigationComponent _navComponent;
 
-        bool _dealtDamage = false;
+        PFHero _sourceHero;
+        CheckResult _hitResult = CheckResult.Failure;
+        bool _appliedOutcome = false;
 
         public WeaponAttackTask(PFCharacter character, WeaponAttackParams attackParams) : base(character)
         {
@@ -44,13 +49,36 @@ namespace PFGame.AI
             base.OnEnter();
 
             PFCharacter sourceChar = GetCharacter();
+
             _animator = sourceChar.GetComponent<CharacterAnimator>();
 
-            _animator.HitTargetEvent += DealDamage;
+            _animator.HitTargetEvent += ApplyOutcome;
+            _animator.AttackFinishedEvent += OnAttackFinished;
 
             sourceChar.TryGetComponent<NavigationComponent>(out _navComponent);
 
             _animator.TriggerWeaponAttack(true);
+
+            if(sourceChar is PFHero)
+            {
+                _sourceHero = (PFHero)sourceChar;
+
+                if (sourceChar.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
+                {
+                    Guid mainWeapon = equipmentComp.GetEquippedWeapon();
+                    GuidManagerMap.WeaponManager.TryGetGuidObject(mainWeapon, out _weaponData);
+                }
+                else
+                {
+                    Debug.LogWarning(string.Format("WeaponAttackTask::ONEnter - No equipment found for character {0}", GetCharacter().name));
+                }
+
+                _hitResult = Combat.CombatHelpers.PerformWeaponAttackRoll(_sourceHero, _params.Target, _weaponData);
+            }
+            else
+            {
+                // TODO NPC attacks
+            }
         }
 
         public override void Process()
@@ -66,9 +94,9 @@ namespace PFGame.AI
 
             if (_timeInState > _taskTimeout)
             {
-                if(!_dealtDamage)
+                if(!_appliedOutcome)
                 {
-                    DealDamage();
+                    ApplyOutcome();
                 }
 
                 QuitState();
@@ -80,38 +108,37 @@ namespace PFGame.AI
         {
             base.OnExit();
 
-            _animator.HitTargetEvent -= DealDamage;
+            _animator.HitTargetEvent -= ApplyOutcome;
+            _animator.AttackFinishedEvent -= OnAttackFinished;
         }
 
-        void DealDamage()
+        void OnAttackFinished()
         {
-            _dealtDamage = true;
-
-            // If the character has an equipped weapon they are most likely a player and we deal weapon damage dice
-            if(GetCharacter().TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
+            if(!_appliedOutcome)
             {
-                Guid mainWeapon = equipmentComp.GetEquippedMainWeapon();
-                DealDamageForWeapon(mainWeapon);
-                return;
+                ApplyOutcome();
             }
 
-            // TODO - Otherwise use action damage (for NPCs and the like)
+            QuitState();
         }
 
-        void DealDamageForWeapon(Guid weapon)
+        void ApplyOutcome()
         {
-            if(GuidManagerMap.WeaponManager.TryGetGuidObject(weapon, out WeaponData weaponData))
-            {
-                GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
-                int diceResult = diceManager.RollDice(weaponData.BaseDamage.DiceRoll);
+            _appliedOutcome = true;
 
-                HealthComponent healthComp = _params.Target.GetComponent<HealthComponent>();
-                healthComp.DealDamage((short)diceResult, weaponData.BaseDamage.DamageType);
-            }
-            else
+            if(_sourceHero && _hitResult >= CheckResult.Success)
             {
-                Unity.Assertions.Assert.IsTrue(false, string.Format("WeaponAttackTask::DealDamageForWeapon - No weapon found for guid {0}", weapon.ToString()));
+                DealDamageForWeapon();
             }
+        }
+
+        void DealDamageForWeapon()
+        {
+            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
+            int diceResult = diceManager.RollDice(_weaponData.BaseDamage.DiceRoll);
+
+            HealthComponent healthComp = _params.Target.GetComponent<HealthComponent>();
+            healthComp.DealDamage((short)diceResult, _weaponData.BaseDamage.DamageType);
         }
     }
 }

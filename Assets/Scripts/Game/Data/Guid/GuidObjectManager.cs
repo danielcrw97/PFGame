@@ -20,6 +20,7 @@ public class GuidObjectManager<T>
     {
         if(guid == Guid.Empty)
         {
+            Debug.LogWarning("GuidObjectManager::TryGetGuidObject - Passed in null guid");
             guidObj = default(T);
             return false;
         }

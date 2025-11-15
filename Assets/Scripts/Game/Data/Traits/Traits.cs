@@ -1,0 +1,47 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Unity.Mathematics;
+
+namespace PFGame.Data
+{
+    [System.Flags]
+    public enum GeneralTraits : ulong
+    {
+        None = 0,
+        Undead = 1 << 1,
+    }
+
+    [System.Flags]
+    public enum MonsterTraits
+    {
+        None = 0,
+    }
+
+    [System.Flags]
+    public enum ActionTraits
+    {
+        None = 0,
+        Attack = 1 << 1,
+        Strike = 1 << 2
+    }
+
+    [System.Flags]
+    public enum SpellTraits
+    {
+        None = 0,
+    }
+
+    [System.Flags]
+    public enum WeaponTraits : ulong
+    { 
+        None = 0,
+        Agile = 1 << 1,
+        Finesse = 1 << 2,
+        NonLethal = 1 << 3,
+        Unarmed = 1 << 4,
+        Reach = 1 << 5,
+    }
+}

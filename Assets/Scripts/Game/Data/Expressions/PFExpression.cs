@@ -1,4 +1,7 @@
-﻿using System;
+﻿using PFGame.Character;
+using PFGame.Equipment;
+using PFGame.Weapon;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,26 +9,50 @@ using System.Threading.Tasks;
 
 namespace PFGame.Data
 {
-    public struct PFExpressionVariable
+    public struct PFExpressionContext
     {
-
+        public PFCharacter Character;
     }
 
-    public enum ExpressionOperator
+    public abstract class PFExpression
     {
-        Addition,
-        Multiplication,
+        public abstract int Evaluate(PFExpressionContext expressionContext);
     }
 
-    public struct PFExpression
+    public class PFExpressionConstant : PFExpression
     {
-        public PFExpressionVariable LHSVariable;
-        public PFExpressionVariable RHSVariable;
-        public ExpressionOperator ExpressionOperator;
+        public int ConstantValue;
 
-        public int Evaluate()
+        public override int Evaluate(PFExpressionContext expressionContext)
         {
-            return 0;
+            return ConstantValue;
+        }
+
+    }
+
+    public class PFExpressionWeaponRange : PFExpression
+    {
+        public bool UseOffhand;
+
+        public override int Evaluate(PFExpressionContext expressionContext)
+        {
+            if (!expressionContext.Character)
+                return 0;
+
+            if(expressionContext.Character is PFHero)
+            {
+                PFHero hero = (PFHero)expressionContext.Character;
+                if (hero.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
+                {
+                    Guid equippedWeapon = equipmentComp.GetEquippedWeapon(UseOffhand);
+                    if(GuidManagerMap.WeaponManager.TryGetGuidObject(equippedWeapon, out WeaponData weaponData))
+                    {
+                        return weaponData.WeaponTraits.HasFlag(WeaponTraits.Reach) ? 10 : 5;
+                    }
+                }
+            }
+
+            return 5;
         }
     }
 }

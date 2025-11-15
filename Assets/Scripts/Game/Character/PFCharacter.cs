@@ -76,6 +76,11 @@ namespace PFGame.Character
             return _characterData.Speed;
         }
 
+        public sbyte GetCurrentAC()
+        {
+            return _characterData.ArmorClass;
+        }
+
         protected void BuildComponentsFromCharacterData()
         {
             HealthComponent healthComponent = gameObject.AddComponent<HealthComponent>();

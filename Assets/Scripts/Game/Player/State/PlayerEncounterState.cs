@@ -3,6 +3,7 @@ using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Navigation;
 using PFGame.Party;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,6 +18,8 @@ namespace PFGame.Player
         Pathfinding.Path _currentPath;
 
         PFCharacter _activeCharacter = null;
+
+        static readonly Guid s_StrideGuid = new Guid("506476b8-fe74-436a-a5f8-6a7e1ae2eb34");
 
         public override void OnEnter()
         {
@@ -125,14 +128,21 @@ namespace PFGame.Player
                 if (_currentPath != null)
                 {
                     PFCombatComponent combatComponent = activeCharacter.GetComponent<PFCombatComponent>();
-                    if(combatComponent)
-                    {
-                        float pathLength = _currentPath.GetTotalLength();
-                        byte actionCost = NavigationHelpers.ConvertPathLengthToActionCost(pathLength, activeCharacter.GetCurrentSpeed());
-                        combatComponent.SpendActions(actionCost);
-                    }
 
-                    taskComponent.SetNewTask(new MoveDownPathTask(activeCharacter, _currentPath));
+                    float pathLength = _currentPath.GetTotalLength();
+                    byte actionCost = NavigationHelpers.ConvertPathLengthToActionCost(pathLength, activeCharacter.GetCurrentSpeed());
+
+                    ActionTaskParams strideTaskParams = new ActionTaskParams();
+                    strideTaskParams.ActionGuid = s_StrideGuid;
+                    strideTaskParams.ActionContext.Source = activeCharacter;
+                    strideTaskParams.ActionContext.MainTarget = new Data.PFTarget(hoveredPos);
+                    strideTaskParams.ActionContext.CalculatedPath = _currentPath;
+                    strideTaskParams.ActionCostOverride = actionCost;
+
+                    taskComponent.SetNewTask(new PerformActionTask(activeCharacter, strideTaskParams));
+
+                    SwitchToState(new PlayerWaitForActionState(activeCharacter));
+                    return;
                 }
             }
         }

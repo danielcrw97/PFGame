@@ -20,5 +20,13 @@ namespace PFGame.Dice
     {
         public DiceType DiceType;
         public byte NumDice;
+        public sbyte Bonus;
+
+        public DiceRoll(DiceType diceType, byte numDice, sbyte bonus)
+        {
+            DiceType = diceType;
+            NumDice = numDice;
+            Bonus = bonus;
+        }
     }
 }

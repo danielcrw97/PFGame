@@ -12,15 +12,128 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22bf71553a512ae459fc677d137617e6, type: 3}
   m_Name: Human_Male
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: HeroData
+      Entry: 7
+      Data: PFGame.Character.PFHeroData, Assembly-CSharp
+    - Name: Class
+      Entry: 3
+      Data: 0
+    - Name: Proficiencies
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[PFGame.Character.PFProficiency,
+        Assembly-CSharp],[PFGame.Character.PFProficiencyRank, Assembly-CSharp]],
+        mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.SByteEnumEqualityComparer`1[[PFGame.Character.PFProficiency,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 1
+    - Name: $v
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 0
+    - Name: $v
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AttributeBonuses
+      Entry: 7
+      Data: PFGame.Character.AttributeBonuses, Assembly-CSharp
+    - Name: Strength
+      Entry: 3
+      Data: 4
+    - Name: Dexterity
+      Entry: 3
+      Data: 2
+    - Name: Constitution
+      Entry: 3
+      Data: 2
+    - Name: Intelligence
+      Entry: 3
+      Data: 0
+    - Name: Wisdom
+      Entry: 3
+      Data: 0
+    - Name: Charisma
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: MediumImage
+      Entry: 7
+      Data: 2|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+        UnityEngine.CoreModule]], Unity.Addressables
+    - Name: m_AssetGUID
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectName
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectType
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectGUID
+      Entry: 6
+      Data: 
+    - Name: m_EditorAssetChanged
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   CharacterData:
     Name: Apollo
+    Level: 1
     Speed: 25
-    BaseHP: 10
     Perception: 0
     FortSave: 0
     ReflexSave: 0
     WillSave: 0
     ArmorClass: 0
-  HeroData:
-    Class: 0
-    MediumImage: {fileID: 0}
+    BaseHP: 10

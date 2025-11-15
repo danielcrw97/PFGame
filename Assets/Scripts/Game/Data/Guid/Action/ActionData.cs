@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using Sirenix.Serialization;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -17,11 +18,12 @@ namespace PFGame.Data
         [Header("General")]
         public string Name;
         public byte ActionCost;
+        public BitArray Traits;
 
         [Header("Targeting")]
         public SelectionType SelectionType;
         public PFCondition TargetCondition;
-        public float Range;
+        public PFExpression Range;
 
         [Header("Behaviours")]
         public List<PFBehaviour> Behaviours;

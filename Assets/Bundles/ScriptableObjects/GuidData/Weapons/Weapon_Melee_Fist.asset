@@ -57,6 +57,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: WeaponTraits
+      Entry: 3
+      Data: 30
     - Name: 
       Entry: 8
       Data: 

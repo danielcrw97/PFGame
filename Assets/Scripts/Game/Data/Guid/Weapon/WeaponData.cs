@@ -1,3 +1,4 @@
+using PFGame.Data;
 using PFGame.Health;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -29,8 +30,10 @@ namespace PFGame.Weapon
 
         public WeaponType WeaponType;
         public WeaponGroup WeaponGroup;
-        public WeaponCategory WeaponCatgory;
+        public WeaponCategory WeaponCategory;
 
         public DamageRoll BaseDamage;
+
+        public WeaponTraits WeaponTraits;
     }
 }

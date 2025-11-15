@@ -10,7 +10,9 @@ namespace PFGame.Data
     public struct PFActionContext
     {
         public PFCharacter Source;
-        public PFCharacter MainTarget;
-        public List<PFCharacter> ExtraTargets;
+        public PFTarget MainTarget;
+        public List<PFTarget> ExtraTargets;
+
+        public Pathfinding.Path CalculatedPath;
     }
 }

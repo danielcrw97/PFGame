@@ -12,18 +12,80 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22bf71553a512ae459fc677d137617e6, type: 3}
   m_Name: DwarfHero
   m_EditorClassIdentifier: 
-  HeroData:
-    BasePrefab:
-      m_AssetGUID: 28dcd045247776d43bbc101dfaf10a14
-      m_SubObjectName: 
-      m_SubObjectType: 
-      m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
-    CharacterData:
-      Speed: 25
-      BaseHP: 0
-      Perception: 0
-      FortSave: 0
-      ReflexSave: 0
-      WillSave: 0
-      ArmorClass: 0
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: HeroData
+      Entry: 7
+      Data: PFGame.Character.PFHeroData, Assembly-CSharp
+    - Name: Class
+      Entry: 3
+      Data: 0
+    - Name: Proficiencies
+      Entry: 6
+      Data: 
+    - Name: AttributeBonuses
+      Entry: 7
+      Data: PFGame.Character.AttributeBonuses, Assembly-CSharp
+    - Name: Strength
+      Entry: 3
+      Data: 0
+    - Name: Dexterity
+      Entry: 3
+      Data: 0
+    - Name: Constitution
+      Entry: 3
+      Data: 0
+    - Name: Intelligence
+      Entry: 3
+      Data: 0
+    - Name: Wisdom
+      Entry: 3
+      Data: 0
+    - Name: Charisma
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: MediumImage
+      Entry: 7
+      Data: 0|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+        UnityEngine.CoreModule]], Unity.Addressables
+    - Name: m_AssetGUID
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectName
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectType
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectGUID
+      Entry: 6
+      Data: 
+    - Name: m_EditorAssetChanged
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+  CharacterData:
+    Name: 
+    Level: 0
+    Speed: 0
+    Perception: 0
+    FortSave: 0
+    ReflexSave: 0
+    WillSave: 0
+    ArmorClass: 0
+    BaseHP: 0

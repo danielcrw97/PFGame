@@ -1,6 +1,9 @@
+using Library.Math;
 using PFGame.AI;
 using PFGame.Character;
+using PFGame.Combat;
 using PFGame.Data;
+using PFGame.Navigation;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,6 +19,7 @@ namespace PFGame.Player
     public class PlayerSelectTargetState : PlayerState
     {
         InputAction _selectAction;
+        InputAction _backAction;
 
         SelectTargetParams _params;
         ActionData _actionData;
@@ -37,11 +41,18 @@ namespace PFGame.Player
             }
 
             _selectAction = InputSystem.actions.FindAction("Select");
+            _backAction = InputSystem.actions.FindAction("Back");
         }
 
         public override void Process()
         {
             base.Process();
+
+            if(_backAction.WasPressedThisFrame())
+            {
+                ReturnToDefaultState();
+                return;
+            }
 
             GameSelectionManager selectionManager = GameManagerMap.GetManager<GameSelectionManager>();
             RaycastHit selectionHit = selectionManager.GetSelectionHit();
@@ -52,12 +63,7 @@ namespace PFGame.Player
             bool validTargetForSelection = false;
             if(selectionHit.collider.TryGetComponent<PFCharacter>(out PFCharacter targetCharacter))
             {
-                PFConditionContext conditionContext = new PFConditionContext
-                {
-                    Source = _params.SourceCharacter,
-                    Target = targetCharacter
-                };
-                validTargetForSelection = _actionData.TargetCondition != null ? _actionData.TargetCondition.Evaluate(conditionContext) : true;
+                validTargetForSelection = IsTargetValid(targetCharacter);
             }
 
             if (validTargetForSelection && _selectAction.WasPressedThisFrame())
@@ -67,7 +73,7 @@ namespace PFGame.Player
                     PFActionContext actionContext = new PFActionContext
                     {
                         Source = _params.SourceCharacter,
-                        MainTarget = targetCharacter
+                        MainTarget = new PFTarget(targetCharacter)
                     };
 
                     ActionTaskParams taskParams = new ActionTaskParams
@@ -82,6 +88,34 @@ namespace PFGame.Player
                     return;
                 }
             }
+        }
+
+        bool IsTargetValid(PFCharacter targetCharacter)
+        {
+            PFConditionContext conditionContext = new PFConditionContext
+            {
+                Source = _params.SourceCharacter,
+                Target = targetCharacter
+            };
+
+            if(_actionData.TargetCondition != null && !_actionData.TargetCondition.Evaluate(conditionContext))
+            {
+                return false;
+            }
+
+            int actionRange = ActionHelpers.GetRangeForAction(_params.SourceCharacter, _actionData);
+
+            float gridNodeSize = AstarPath.active.data.gridGraph.nodeSize;
+            int numNodes = Mathf.RoundToInt(actionRange / NavigationHelpers.SpeedPerNode);
+
+            const float realDistOffset = 0.05f;
+            float maxRealDist = (gridNodeSize * numNodes) + realDistOffset;
+            if (targetCharacter.transform.position.GetXZDist(_params.SourceCharacter.transform.position) >= maxRealDist)
+            {
+                return false;
+            }
+
+            return true;
         }
 
         public override bool ShouldHideHUD()

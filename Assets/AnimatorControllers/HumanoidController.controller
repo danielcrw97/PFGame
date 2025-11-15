@@ -177,6 +177,18 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!114 &862310679850759521
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e117f7913deceb04b9733298d77779c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!206 &3310989789470506686
 BlendTree:
   m_ObjectHideFlags: 1
@@ -336,7 +348,8 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: -992166216996644496}
-  m_StateMachineBehaviours: []
+  m_StateMachineBehaviours:
+  - {fileID: 862310679850759521}
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1

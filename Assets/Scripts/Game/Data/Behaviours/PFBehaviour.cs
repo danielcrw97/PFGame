@@ -31,15 +31,28 @@ namespace PFGame.Data
     }
     */
 
+    public class PFBehaviourMoveToLocation : PFBehaviour
+    {
+        public override BaseTask CreateTaskFromBehaviour(PFActionContext context)
+        {
+            if(context.CalculatedPath != null)
+            {
+                return new MoveDownPathTask(context.Source, context.CalculatedPath);
+            }
+
+            return new MoveToPositionTask(context.Source, context.MainTarget.Position);
+        }
+    }
+
     public class PFBehaviourPerformWeaponAttack : PFBehaviour
     {
         public override BaseTask CreateTaskFromBehaviour(PFActionContext context)
         {
-            if(context.MainTarget)
+            if(context.MainTarget.CharacterTarget)
             {
                 WeaponAttackParams attackParams = new WeaponAttackParams
                 {
-                    Target = context.MainTarget,
+                    Target = context.MainTarget.CharacterTarget,
                     IsRHAttack = true
                 };
 

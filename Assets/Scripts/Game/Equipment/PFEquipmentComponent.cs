@@ -21,14 +21,14 @@ namespace PFGame.Equipment
 
         static readonly Guid s_fistWeaponGuid = Guid.Parse("031656d9-3468-4e93-899e-9099ff079082");
 
-        public Guid GetEquippedMainWeapon()
+        public Guid GetEquippedWeapon(bool offhand = false)
         {
-            if(_equipment.TryGetValue(EquipmentSlot.RHWeapon, out Guid rhWeaponGuid))
+            if (!offhand && _equipment.TryGetValue(EquipmentSlot.RHWeapon, out Guid rhWeaponGuid))
             {
                 return rhWeaponGuid;
             }
 
-            if(_equipment.TryGetValue(EquipmentSlot.LHWeapon, out Guid lhWeaponGuid))
+            if (offhand && _equipment.TryGetValue(EquipmentSlot.LHWeapon, out Guid lhWeaponGuid))
             {
                 return lhWeaponGuid;
             }

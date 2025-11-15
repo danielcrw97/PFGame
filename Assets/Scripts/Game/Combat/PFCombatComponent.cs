@@ -1,3 +1,4 @@
+using PFGame.Animation;
 using PFGame.Data;
 using System;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace PFGame.Combat
 
         bool _inEncounter;
         byte _actionsRemaining;
+        byte _attacksPerformed;
 
         public static readonly byte DefaultNumActions = 3;
 
@@ -78,6 +80,11 @@ namespace PFGame.Combat
             _actionsRemaining = (byte)(actionCost >= _actionsRemaining ? 0 : _actionsRemaining - actionCost);
         }
 
+        public void PerformedAttack()
+        {
+            _attacksPerformed++;
+        }
+
         public byte GetRemainingActions()
         {
             return _actionsRemaining;
@@ -101,6 +108,8 @@ namespace PFGame.Combat
         void CalculateInitialActions()
         {
             _actionsRemaining = DefaultNumActions;
+
+            _attacksPerformed = 0;
         }
     }
 }

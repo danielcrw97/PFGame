@@ -23,11 +23,17 @@ namespace PFGame.Health
 
         public void DealDamage(short damage, DamageType damageType)
         {
+            if (damage < 0)
+                return;
+
             _currentHealth -= damage;
         }
 
         public void Heal(short health)
         {
+            if (health <= 0)
+                return;
+
             _currentHealth += health;
         }
 

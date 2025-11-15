@@ -1,4 +1,5 @@
 using Drawing;
+using HighlightPlus;
 using NUnit.Framework;
 using Pathfinding;
 using PFGame.Combat;
@@ -27,6 +28,7 @@ namespace PFGame.Character
 
         ConstantPath _reachableNodesPath;
         HashSet<uint> _reachableNodes = new HashSet<uint>();
+        GameObject _visualReachableArea;
 
         bool _snappedToGrid = false;
         bool _calculatingReachableNodes = false;
@@ -43,6 +45,14 @@ namespace PFGame.Character
             _gridSeeker = GetComponent<Seeker>();
             _characterComp = GetComponent<PFCharacter>();
             _gridPath = GetComponent<AIPath>();
+
+            if (!_visualReachableArea)
+            {
+                _visualReachableArea = new GameObject("VisualReachableArea");
+                _visualReachableArea.AddComponent<MeshFilter>();
+                _visualReachableArea.AddComponent<MeshRenderer>();
+                _visualReachableArea.AddComponent<HighlightEffect>();
+            }
 
             _combatComp = GetComponent<PFCombatComponent>();
             if (_combatComp)
@@ -128,7 +138,6 @@ namespace PFGame.Character
             {
                 GraphNode destNode = AstarPath.active.GetNearest(destination).node;
                 _gridSeeker.StartPath(transform.position, destination, OnFoundGridPath);
-                //_gridPath.destination = (Vector3)destNode.position;
             }
             else
             {
@@ -273,13 +282,63 @@ namespace PFGame.Character
             int reachableSpeed = NavigationHelpers.ConvertCurrentSpeedToNodeMovement(currentSpeed) * remainingActions;
 
             // TODO dcrowe - Stop allocating paths and instead use a pool
+            if(_reachableNodesPath != null)
+            {
+                _reachableNodesPath.Release(this);
+            }
+
             _reachableNodesPath = ConstantPath.Construct(transform.position, reachableSpeed, null);
             _gridSeeker.StartPath(_reachableNodesPath, OnCalculatedReachableNodes);
+
+            _reachableNodesPath.Claim(this);
         }
 
         public bool CanReachNode(GraphNode node)
         {
             return _reachableNodes.Contains(node.NodeIndex);
+        }
+
+        void RebuildReachableVisuals()
+        {
+            float nodeSize = AstarPath.active.data.gridGraph.nodeSize;
+
+            MeshFilter filter = _visualReachableArea.GetComponent<MeshFilter>();
+            MeshRenderer renderer = _visualReachableArea.GetComponent<MeshRenderer>();
+
+            Mesh visualMesh = new Mesh();
+
+            List<Vector3> meshVerts = new List<Vector3>();
+            List<Vector3> meshNormals = new List<Vector3>();
+            List<int> meshTriangles = new List<int>();
+
+            foreach(GridNode node in _reachableNodesPath.allNodes)
+            {
+                Vector3 pos = (Vector3)node.position;
+                float halfNodeSize = nodeSize / 2.0f;
+
+                int startIndex = meshVerts.Count;
+
+                meshVerts.Add(new Vector3(pos.x - halfNodeSize, pos.y, pos.z - halfNodeSize));
+                meshVerts.Add(new Vector3(pos.x - halfNodeSize, pos.y, pos.z + halfNodeSize));
+                meshVerts.Add(new Vector3(pos.x + halfNodeSize, pos.y, pos.z - halfNodeSize));
+                meshVerts.Add(new Vector3(pos.x + halfNodeSize, pos.y, pos.z + halfNodeSize));
+
+                meshTriangles.Add(startIndex);
+                meshTriangles.Add(startIndex + 1);
+                meshTriangles.Add(startIndex + 2);
+
+                meshTriangles.Add(startIndex + 1);
+                meshTriangles.Add(startIndex + 3);
+                meshTriangles.Add(startIndex + 2);
+            }
+
+            visualMesh.SetVertices(meshVerts);
+            visualMesh.SetTriangles(meshTriangles, 0);
+
+            visualMesh.RecalculateNormals();
+            visualMesh.RecalculateBounds();
+
+            filter.mesh = visualMesh;
         }
 
         void OnEnterEncounter()
@@ -320,6 +379,8 @@ namespace PFGame.Character
             {
                 _reachableNodes.Add(node.NodeIndex);
             }
+
+            RebuildReachableVisuals();
 
             _calculatingReachableNodes = false;
         }

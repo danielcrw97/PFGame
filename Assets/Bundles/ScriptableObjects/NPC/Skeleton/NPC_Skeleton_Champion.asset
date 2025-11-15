@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CharacterData:
     Name: 
+    Level: 0
     Speed: 25
-    BaseHP: 15
     Perception: 3
     FortSave: 3
     ReflexSave: 3
     WillSave: 3
-    ArmorClass: 10
+    ArmorClass: 13
+    BaseHP: 15
   InitialPartyAttitude: 0
