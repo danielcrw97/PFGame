@@ -50,7 +50,9 @@ namespace PFGame.AI
             {
                 byte actionCost = CalculateActionCost();
                 _combatComponent.SpendActions(actionCost);
-            }           
+
+                _combatComponent.OnStartAction(_actionData);
+            }         
 
             // Run behaviours
             if(_actionData.Behaviours != null && _actionData.Behaviours.Count > 0)

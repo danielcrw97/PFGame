@@ -65,6 +65,7 @@ public static class GameManagerMap
     static void InstantiateManagers()
     {
         // TODO Automate this!
+        _gameManagers[typeof(GameDiceManager)] = new GameDiceManager();
         _gameManagers[typeof(GameCameraManager)] = new GameCameraManager();
         _gameManagers[typeof(GameNavigationManager)] = new GameNavigationManager();
         _gameManagers[typeof(GamePartyManager)] = new GamePartyManager();
@@ -72,6 +73,6 @@ public static class GameManagerMap
         _gameManagers[typeof(GameSelectionManager)] = new GameSelectionManager();
         _gameManagers[typeof(GamePlayerManager)] = new GamePlayerManager();
         _gameManagers[typeof(GameEncounterManager)] = new GameEncounterManager();
-        _gameManagers[typeof(GameDiceManager)] = new GameDiceManager();
+        _gameManagers[typeof(GameGridVisualsManager)] = new GameGridVisualsManager();
     }
 }

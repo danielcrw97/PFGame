@@ -13,6 +13,7 @@ namespace PFGame.Combat
         public event Action TurnStartEvent;
         public event Action TurnEndEvent;
 
+        public event Action StartActionEvent;
         public event Action FinishedActionEvent;
 
         bool _inEncounter;
@@ -61,6 +62,14 @@ namespace PFGame.Combat
             if(TurnEndEvent != null)
             {
                 TurnEndEvent.Invoke();
+            }
+        }
+
+        public void OnStartAction(in ActionData actionData)
+        {
+            if(StartActionEvent != null)
+            {
+                StartActionEvent.Invoke();
             }
         }
 

@@ -1,3 +1,5 @@
+using HighlightPlus;
+using Pathfinding;
 using PFGame.AI;
 using PFGame.Character;
 using PFGame.Party;
@@ -15,6 +17,8 @@ namespace PFGame.Combat
 
     public class GameEncounterManager : BaseGameManager
     {
+        HighlightEffect _moveableAreaVisualisation;
+
         // TODO dcrowe - Possibly change this to use instance ID's instead
         HashSet<int> _participants = new HashSet<int>();
         bool _activeEncounter;

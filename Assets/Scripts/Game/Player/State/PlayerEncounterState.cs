@@ -33,6 +33,8 @@ namespace PFGame.Player
         public override void OnExit()
         {
             base.OnExit();
+
+            ClearCurrentPath();
         }
 
         public override void Process()
@@ -71,14 +73,6 @@ namespace PFGame.Player
 
             byte remainingActions = combatComponent.GetRemainingActions();
 
-            // If our active character is not idling we disable movement etc
-            // TODO dcrowe - Instead of polling here maybe have a seperate waiting state for this to disable UI etc
-            BaseTask currentTask = taskComponent.GetCurrentTask();
-            if (currentTask == null || currentTask.GetTaskType() != PFTaskType.Idle)
-            {
-                return;
-            }
-
             GameSelectionManager selectionManager = GameManagerMap.GetManager<GameSelectionManager>();
             RaycastHit selectionHit = selectionManager.GetSelectionHit();
 
@@ -96,31 +90,35 @@ namespace PFGame.Player
 
             if((1 << selectionHit.collider.gameObject.layer & _navigatableLayer) == 0)
             {
-                _currentPath = null;
+                ClearCurrentPath();
                 return;
             }
 
             Pathfinding.NNInfo nearestNode = AstarPath.active.GetNearest(selectionHit.point);
             if(nearestNode.node == null)
             {
-                _currentPath = null;
+                ClearCurrentPath();
                 return;
             }
 
             if(!navComponent.CanReachNode(nearestNode.node))
             {
-                _currentPath = null;
+                ClearCurrentPath();
                 return;
             }
 
             Vector3 hoveredPos = Vector3.zero;
             if(!TryGetDestinationForNavigationHit(nearestNode, out hoveredPos))
             {
-                _currentPath = null;
+                ClearCurrentPath();
                 return;
             }
 
+            GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
+            gridVisualsManager.SetMoveTargetNode(nearestNode.node);
+
             // TODO dcrowe might need to do this syncrounously for visuals/to aovid input lag
+            // Also only do this when we change selected node!
             navComponent.CalculatePathToDestination(hoveredPos, OnFoundPath);
 
             if (_selectAction.WasPressedThisFrame())
@@ -145,6 +143,14 @@ namespace PFGame.Player
                     return;
                 }
             }
+        }
+
+        void ClearCurrentPath()
+        {
+            _currentPath = null;
+
+            GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
+            gridVisualsManager.ClearMoveTarget();
         }
 
         void OnFoundPath(Pathfinding.Path foundPath)

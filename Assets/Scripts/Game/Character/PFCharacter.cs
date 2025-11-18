@@ -17,6 +17,7 @@ namespace PFGame.Character
     public class PFCharacter : MonoBehaviour
     {
         FollowerEntity _navComp;
+        bool _isHero;
 
         protected PFCharacterData _characterData;
         protected HashSet<Guid> _actionSet = new HashSet<Guid>();
@@ -34,6 +35,8 @@ namespace PFGame.Character
 
             BlockManager blockManager = GameObject.FindFirstObjectByType<BlockManager>();
             _navComp.pathfindingSettings.traversalProvider = new BlockManager.TraversalProvider(blockManager, BlockManager.BlockMode.AllExceptSelector, new List<SingleNodeBlocker>());
+
+            _isHero = this is PFHero;
 
             BuildComponentsFromCharacterData();
         }
@@ -55,6 +58,11 @@ namespace PFGame.Character
             {
                 characterComponent.Process();
             }
+        }
+
+        public bool IsHero()
+        {
+            return _isHero;
         }
 
         public virtual void PopulateActions()

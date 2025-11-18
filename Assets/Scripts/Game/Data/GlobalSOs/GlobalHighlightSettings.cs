@@ -1,5 +1,6 @@
 using HighlightPlus;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 [CreateAssetMenu(fileName = "GlobalHighlightSettings", menuName = "Scriptable Objects/GlobalSO/GlobalHighlightSettings")]
 public class GlobalHighlightSettings : GlobalScriptableObject
@@ -18,4 +19,11 @@ public class GlobalHighlightSettings : GlobalScriptableObject
     public HighlightProfile PartyGridOutline;
     public HighlightProfile AllyGridOutline;
     public HighlightProfile EnemyGridOutline;
+
+    // Grid Movable Area
+    public HighlightProfile MovableAreaVisuals;
+    public AssetReferenceT<Material> MovableAreaMaterial;
+
+    // Grid Move Target
+    public AssetReferenceGameObject GridMoveTargetPrefab;
 }

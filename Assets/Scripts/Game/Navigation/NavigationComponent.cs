@@ -28,7 +28,6 @@ namespace PFGame.Character
 
         ConstantPath _reachableNodesPath;
         HashSet<uint> _reachableNodes = new HashSet<uint>();
-        GameObject _visualReachableArea;
 
         bool _snappedToGrid = false;
         bool _calculatingReachableNodes = false;
@@ -46,20 +45,13 @@ namespace PFGame.Character
             _characterComp = GetComponent<PFCharacter>();
             _gridPath = GetComponent<AIPath>();
 
-            if (!_visualReachableArea)
-            {
-                _visualReachableArea = new GameObject("VisualReachableArea");
-                _visualReachableArea.AddComponent<MeshFilter>();
-                _visualReachableArea.AddComponent<MeshRenderer>();
-                _visualReachableArea.AddComponent<HighlightEffect>();
-            }
-
             _combatComp = GetComponent<PFCombatComponent>();
             if (_combatComp)
             {
                 _combatComp.AddedToEncounterEvent += OnEnterEncounter;
                 _combatComp.RemovedFromEncounterEvent += OnExitEncounter;
                 _combatComp.TurnStartEvent += OnStartTurn;
+                _combatComp.StartActionEvent += OnStartAction;
                 _combatComp.FinishedActionEvent += OnFinishedAction;
             }
         }
@@ -267,12 +259,11 @@ namespace PFGame.Character
 
         public void CalculateReachableNodes()
         {
-            _reachableNodes.Clear();
+            CleanupReachableNodes();
 
             byte remainingActions = _combatComp.GetRemainingActions();
             if(remainingActions == 0)
             {
-                _reachableNodesPath = null;
                 return;
             }
 
@@ -280,12 +271,6 @@ namespace PFGame.Character
 
             sbyte currentSpeed = _characterComp.GetCurrentSpeed();
             int reachableSpeed = NavigationHelpers.ConvertCurrentSpeedToNodeMovement(currentSpeed) * remainingActions;
-
-            // TODO dcrowe - Stop allocating paths and instead use a pool
-            if(_reachableNodesPath != null)
-            {
-                _reachableNodesPath.Release(this);
-            }
 
             _reachableNodesPath = ConstantPath.Construct(transform.position, reachableSpeed, null);
             _gridSeeker.StartPath(_reachableNodesPath, OnCalculatedReachableNodes);
@@ -298,47 +283,18 @@ namespace PFGame.Character
             return _reachableNodes.Contains(node.NodeIndex);
         }
 
-        void RebuildReachableVisuals()
+        public void CleanupReachableNodes()
         {
-            float nodeSize = AstarPath.active.data.gridGraph.nodeSize;
-
-            MeshFilter filter = _visualReachableArea.GetComponent<MeshFilter>();
-            MeshRenderer renderer = _visualReachableArea.GetComponent<MeshRenderer>();
-
-            Mesh visualMesh = new Mesh();
-
-            List<Vector3> meshVerts = new List<Vector3>();
-            List<Vector3> meshNormals = new List<Vector3>();
-            List<int> meshTriangles = new List<int>();
-
-            foreach(GridNode node in _reachableNodesPath.allNodes)
+            _reachableNodes.Clear();
+            if (_reachableNodesPath != null)
             {
-                Vector3 pos = (Vector3)node.position;
-                float halfNodeSize = nodeSize / 2.0f;
-
-                int startIndex = meshVerts.Count;
-
-                meshVerts.Add(new Vector3(pos.x - halfNodeSize, pos.y, pos.z - halfNodeSize));
-                meshVerts.Add(new Vector3(pos.x - halfNodeSize, pos.y, pos.z + halfNodeSize));
-                meshVerts.Add(new Vector3(pos.x + halfNodeSize, pos.y, pos.z - halfNodeSize));
-                meshVerts.Add(new Vector3(pos.x + halfNodeSize, pos.y, pos.z + halfNodeSize));
-
-                meshTriangles.Add(startIndex);
-                meshTriangles.Add(startIndex + 1);
-                meshTriangles.Add(startIndex + 2);
-
-                meshTriangles.Add(startIndex + 1);
-                meshTriangles.Add(startIndex + 3);
-                meshTriangles.Add(startIndex + 2);
+                _reachableNodesPath.Release(this);
             }
 
-            visualMesh.SetVertices(meshVerts);
-            visualMesh.SetTriangles(meshTriangles, 0);
+            GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
+            gridVisualsManager.ClearMovableAreaVisuals();
 
-            visualMesh.RecalculateNormals();
-            visualMesh.RecalculateBounds();
-
-            filter.mesh = visualMesh;
+            _reachableNodesPath = null;
         }
 
         void OnEnterEncounter()
@@ -358,13 +314,17 @@ namespace PFGame.Character
             _followerEntity.Teleport(transform.position);
             _snappedToGrid = false;
 
-            _reachableNodes.Clear();
-            _reachableNodesPath = null;
+            CleanupReachableNodes();
         }
 
         void OnStartTurn()
         {
             CalculateReachableNodes();
+        }
+
+        void OnStartAction()
+        {
+            CleanupReachableNodes();
         }
 
         void OnFinishedAction()
@@ -380,7 +340,11 @@ namespace PFGame.Character
                 _reachableNodes.Add(node.NodeIndex);
             }
 
-            RebuildReachableVisuals();
+            if(_characterComp.IsHero())
+            {
+                GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
+                gridVisualsManager.SetupMovableAreaVisuals(_reachableNodesPath);
+            }
 
             _calculatingReachableNodes = false;
         }

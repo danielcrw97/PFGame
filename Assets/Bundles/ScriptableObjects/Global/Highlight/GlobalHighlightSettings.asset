@@ -20,3 +20,16 @@ MonoBehaviour:
   PartyGridOutline: {fileID: 11400000, guid: a2bf5bd75fd6acf49bceeabc5a1af0b4, type: 2}
   AllyGridOutline: {fileID: 11400000, guid: a2bf5bd75fd6acf49bceeabc5a1af0b4, type: 2}
   EnemyGridOutline: {fileID: 11400000, guid: a2bf5bd75fd6acf49bceeabc5a1af0b4, type: 2}
+  MovableAreaVisuals: {fileID: 11400000, guid: bc9228826dc20f648907d28c73969681, type: 2}
+  MovableAreaMaterial:
+    m_AssetGUID: a3569b2c7c652ab42b524bfaae57cfc8
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 1
+  GridMoveTargetPrefab:
+    m_AssetGUID: 7380801fe6502f646a175533a9f8ac99
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 1

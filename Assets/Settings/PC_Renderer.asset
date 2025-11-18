@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: HighlightPlusRenderPassFeature
   m_EditorClassIdentifier: 
   m_Active: 1
-  renderPassEvent: 500
-  clearStencil: 0
+  renderPassEvent: 450
+  clearStencil: 1
   previewInEditMode: 1
   showInSceneView: 1
   showInPreviewCamera: 0
