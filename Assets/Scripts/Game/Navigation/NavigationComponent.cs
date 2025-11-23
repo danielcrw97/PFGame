@@ -174,6 +174,22 @@ namespace PFGame.Character
             }
         }
 
+        public int GetActionCostToGetWithinRange(Vector3 target, int range)
+        {
+            ABPath quickestPath = CalculatePathWithinRange(target, range);
+            return NavigationHelpers.ConvertPathLengthToActionCost(quickestPath.GetTotalLength(), _characterComp.GetCurrentSpeed());
+        }
+
+        public ABPath CalculatePathWithinRange(Vector3 target, int range)
+        {
+            ABPath abPath = ABPath.Construct(_followerEntity.position, target);
+            abPath.endingCondition = new EndingConditionProximity(abPath, NavigationHelpers.ConvertPFDistanceToWorldDistance(range));
+            _gridSeeker.StartPath(abPath);
+            abPath.BlockUntilCalculated();
+
+            return abPath;
+        }
+
         public void SnapToCombatGrid(HashSet<uint> _blockedNodes)
         {
             AstarPath graph = AstarPath.active;
@@ -270,7 +286,7 @@ namespace PFGame.Character
             _calculatingReachableNodes = true;
 
             sbyte currentSpeed = _characterComp.GetCurrentSpeed();
-            int reachableSpeed = NavigationHelpers.ConvertCurrentSpeedToNodeMovement(currentSpeed) * remainingActions;
+            int reachableSpeed = NavigationHelpers.ConvertPFSpeedToNodeDistance(currentSpeed) * remainingActions;
 
             _reachableNodesPath = ConstantPath.Construct(transform.position, reachableSpeed, null);
             _gridSeeker.StartPath(_reachableNodesPath, OnCalculatedReachableNodes);

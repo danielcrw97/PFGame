@@ -1,4 +1,5 @@
-﻿using PFGame.Character;
+﻿using Pathfinding;
+using PFGame.Character;
 using PFGame.Dice;
 using PFGame.Equipment;
 using PFGame.Weapon;
