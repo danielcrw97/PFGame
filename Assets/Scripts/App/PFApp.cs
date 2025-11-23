@@ -37,14 +37,17 @@ namespace App
             GlobalCursorData globalCursorData = GlobalSOManager.GetGlobalSO<GlobalCursorData>();
             Cursor.SetCursor(globalCursorData.DefaultCursor.CursorSprite, globalCursorData.DefaultCursor.CursorHotspot, CursorMode.Auto);
 
-            // Init game managers
-            GameManagerMap.InitManagers();
-
             _appFSM.PushState(new AppLoadLevelState(InitData.PrototypeSceneData));
 
             // Make sure we do this after load!
             // Makes sure we aren't holding onto references to all the guid objects etc that we needed to init the app!
             InitData = null;
+        }
+
+        void Start()
+        {
+            // Init game managers
+            GameManagerMap.InitManagers();
         }
 
         void Update()

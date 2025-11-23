@@ -128,4 +128,34 @@ namespace Pathfinding {
 			return ((Vector3)node.position - abPath.originalEndPoint).sqrMagnitude <= maxDistance*maxDistance;
 		}
 	}
+
+	public class EndingConditionVisibility : ABPathEndingCondition
+	{
+
+		public EndingConditionVisibility(ABPath p) : base(p)
+		{ }
+
+        public override bool TargetFound(GraphNode node, uint H, uint G)
+        {
+			GridGraph gridGraph = AstarPath.active.data.gridGraph;
+			bool obstacleFound = gridGraph.Linecast((GridNode)node, (GridNode)abPath.endNode);
+			return !obstacleFound;
+        }
+    }
+
+    public class EndingConditionAnd : ABPathEndingCondition
+	{
+		ABPathEndingCondition _conditionA;
+		ABPathEndingCondition _conditionB;
+		public EndingConditionAnd(ABPath p, ABPathEndingCondition conditionA, ABPathEndingCondition conditionB) : base(p)
+		{
+			_conditionA = conditionA;
+			_conditionB = conditionB;
+		}
+
+        public override bool TargetFound(GraphNode node, uint H, uint G)
+        {
+            return _conditionA.TargetFound(node, H, G) && _conditionB.TargetFound(node, H, G);
+        }
+	}
 }

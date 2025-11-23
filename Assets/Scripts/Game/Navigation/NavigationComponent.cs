@@ -26,6 +26,7 @@ namespace PFGame.Character
         Seeker _gridSeeker;
         AIPath _gridPath;
 
+        // Movement reachable nodes tracking
         ConstantPath _reachableNodesPath;
         HashSet<uint> _reachableNodes = new HashSet<uint>();
 
@@ -66,6 +67,8 @@ namespace PFGame.Character
                 combatComp.TurnStartEvent -= OnStartTurn;
                 combatComp.FinishedActionEvent -= OnFinishedAction;
             }
+
+            CleanupReachableNodes();
         }
 
         public void Process()
@@ -78,6 +81,11 @@ namespace PFGame.Character
                     Draw.WirePlane((float3)node.position, Vector3.up, new float2(nodeSize, nodeSize));
                 }
             }
+        }
+
+        public void OnPostLoad()
+        {
+
         }
 
         public void UpdateRotationTowards(Vector3 direction)
@@ -176,14 +184,22 @@ namespace PFGame.Character
 
         public int GetActionCostToGetWithinRange(Vector3 target, int range)
         {
-            ABPath quickestPath = CalculatePathWithinRange(target, range);
+            ABPath quickestPath = CalculatePathWithinRangeAndLoS(target, range);
             return NavigationHelpers.ConvertPathLengthToActionCost(quickestPath.GetTotalLength(), _characterComp.GetCurrentSpeed());
         }
 
-        public ABPath CalculatePathWithinRange(Vector3 target, int range)
+        // Calculates a path within range of a position, that also is not obstructed by an obstacle
+        public ABPath CalculatePathWithinRangeAndLoS(Vector3 target, int range)
         {
+            const float rangeHysteresisModifier = 0.01f;
+
+            float rangeToUse = NavigationHelpers.ConvertPFDistanceToWorldDistance(range) + rangeHysteresisModifier;
             ABPath abPath = ABPath.Construct(_followerEntity.position, target);
-            abPath.endingCondition = new EndingConditionProximity(abPath, NavigationHelpers.ConvertPFDistanceToWorldDistance(range));
+
+            EndingConditionProximity proximityCondition = new EndingConditionProximity(abPath, NavigationHelpers.ConvertPFDistanceToWorldDistance(range));
+            EndingConditionVisibility visibilityCondition = new EndingConditionVisibility(abPath);
+
+            abPath.endingCondition = new EndingConditionAnd(abPath, proximityCondition, visibilityCondition);
             _gridSeeker.StartPath(abPath);
             abPath.BlockUntilCalculated();
 
@@ -289,9 +305,8 @@ namespace PFGame.Character
             int reachableSpeed = NavigationHelpers.ConvertPFSpeedToNodeDistance(currentSpeed) * remainingActions;
 
             _reachableNodesPath = ConstantPath.Construct(transform.position, reachableSpeed, null);
-            _gridSeeker.StartPath(_reachableNodesPath, OnCalculatedReachableNodes);
-
             _reachableNodesPath.Claim(this);
+            _gridSeeker.StartPath(_reachableNodesPath, OnCalculatedReachableNodes);
         }
 
         public bool CanReachNode(GraphNode node)
@@ -368,18 +383,6 @@ namespace PFGame.Character
         void OnFoundGridPath(Pathfinding.Path path)
         {
             _gridPath.SetPath(path);
-        }
-
-        void OnDrawGizmos()
-        {
-            if(_reachableNodesPath != null)
-            {
-                foreach(var node in _reachableNodesPath.allNodes)
-                {
-                    const float sphereRadius = 0.05f;
-                    Gizmos.DrawSphere((Vector3)node.position, sphereRadius);
-                }
-            }
         }
     }
 }

@@ -59,7 +59,7 @@ namespace PFGame.UI.View
 
                 Guid actionGuid = actionGuidList.Count > i ? actionGuidList[i] : Guid.Empty;
                 GuidObjectManager<ActionData> actionManager = GuidManagerMap.ActionManager;
-                if(actionManager.TryGetGuidObject(actionGuid, out ActionData actionData))
+                if(actionGuid != Guid.Empty && actionManager.TryGetGuidObject(actionGuid, out ActionData actionData))
                 {
                     // TODO make async?
                     if(actionData.ActionImage.IsValid())
