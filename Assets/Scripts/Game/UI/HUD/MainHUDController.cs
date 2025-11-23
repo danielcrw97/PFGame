@@ -11,8 +11,14 @@ namespace PFGame.UI.Controller
 {
     public class MainHUDController
     {
+        public static float scalingViewportXSize = 1920.0f;
+        public static float scalingViewportYSize = 1080.0f;
+
         MainHUDView _hudView;
+
+        // Controllers
         ActionBarController _barController;
+        CursorViewsController _cursorViewsController;
         HealthBarController _healthBarController;
 
         List<PFHero> _cachedSelectionList = new List<PFHero>();
@@ -26,6 +32,7 @@ namespace PFGame.UI.Controller
             _hudView = hudView;
             _barController = new ActionBarController(_hudView.ActionBarView);
             _healthBarController = new HealthBarController(_hudView.HealthBarGroupView);
+            _cursorViewsController = new CursorViewsController(_hudView.ActionCostCursorView);
         }
 
         public void Init()
@@ -48,15 +55,17 @@ namespace PFGame.UI.Controller
             bool shouldHideHUD = ShouldHideHUD();
             if(shouldHideHUD && !_hidingHUD)
             {
-                _hudView.DisableInteractableElements();
+                _hudView.DisableEncounterElements();
                 _hidingHUD = true;
             }
             else if(!shouldHideHUD && _hidingHUD)
             {
-                _hudView.EnableInteractableElements();
+                _hudView.EnableEncounterElements();
                 _hidingHUD = false;
             }
 
+            // Process controllers
+            _cursorViewsController.Process();
             _barController.Process();
 
             GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
@@ -64,6 +73,13 @@ namespace PFGame.UI.Controller
             {
                 _healthBarController.UpdateHealthBars();
             }
+
+            ProcessActionsRemaining();
+        }
+
+        public void LateProcess()
+        {
+            _cursorViewsController.LateProcess();
         }
 
         public void Cleanup()
@@ -165,6 +181,14 @@ namespace PFGame.UI.Controller
         {
             // Cleanup HUD referencing a single character
             _barController.HideBar();
+        }
+
+        void ProcessActionsRemaining()
+        {
+            if(_hudCharacter && _hudCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComponent))
+            {
+                _hudView.ActionPointsView.UpdateFromActionsRemaining(combatComponent.GetRemainingActions());
+            }
         }
 
         // TODO Later need to split this up into hiding action bar vs hiding everything (like when selecting targets etc)

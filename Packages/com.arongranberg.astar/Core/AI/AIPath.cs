@@ -448,8 +448,8 @@ namespace Pathfinding {
 				// Filter out noise in the movement direction
 				// This is especially important when the agent is almost standing still and when using local avoidance
 				float noiseThreshold = radius * tr.localScale.x * 0.2f;
-				float rotationSpeedFactor = MovementUtilities.FilterRotationDirection(ref rotationFilterState, ref rotationFilterState2, lastDeltaPosition, noiseThreshold, lastDeltaTime, avoidingOtherAgents);
-				nextRotation = SimulateRotationTowards(rotationFilterState, rotationSpeed * lastDeltaTime * rotationSpeedFactor, rotationSpeed * lastDeltaTime);
+				float rotationSpeedFactor = MovementUtilities.FilterRotationDirection(ref rotationFilterState, ref rotationFilterState2, lastDeltaPosition, noiseThreshold, lastDeltaTime, false);
+                nextRotation = SimulateRotationTowards(rotationFilterState, rotationSpeed * lastDeltaTime * rotationSpeedFactor, rotationSpeed * lastDeltaTime);
 			} else {
 				// TODO: simulatedRotation
 				nextRotation = rotation;

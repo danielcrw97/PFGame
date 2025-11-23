@@ -122,5 +122,10 @@ namespace PFGame.Player
         {
             return true;
         }
+
+        public override int GetDisplayedActionCost()
+        {
+            return _actionData.ActionCost;
+        }
     }
 }

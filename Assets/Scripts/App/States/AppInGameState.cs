@@ -40,6 +40,13 @@ namespace App
             _hudController.Process();
         }
 
+        public override void LateProcess()
+        {
+            base.LateProcess();
+
+            _hudController.LateProcess();
+        }
+
         // TODO - Unload level code
         public override void OnExit()
         {
