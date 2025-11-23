@@ -27,6 +27,10 @@ namespace PFGame.VFX
         HighlightEffect _destinationHighlightEffect;
         HighlightEffect _gridOutlineEffect;
 
+        const int _destinationPriority = -9;
+        const int _hoverPriority = -11;
+        const int _selectedPriority = -10;
+
         static List<MeshRenderer> _meshesToUse = new List<MeshRenderer>();
 
         void Awake()
@@ -36,6 +40,7 @@ namespace PFGame.VFX
 
             _hoverHighlightEffect = gameObject.AddComponent<HighlightEffect>();
             _hoverHighlightEffect.highlighted = false;
+            _hoverHighlightEffect.sortingPriority = _hoverPriority;
 
             GameObject gridOutlineObject = new GameObject("GridOutline");
             gridOutlineObject.transform.SetParent(transform);
@@ -145,9 +150,11 @@ namespace PFGame.VFX
         {
             _selectedHighlightEffect = gameObject.AddComponent<HighlightEffect>();
             _selectedHighlightEffect.highlighted = false;
+            _selectedHighlightEffect.sortingPriority = _selectedPriority;
 
             _destinationHighlightEffect = gameObject.AddComponent<HighlightEffect>();
             _destinationHighlightEffect.highlighted = false;
+            _destinationHighlightEffect.sortingPriority = _destinationPriority;
         }
 
         void OnSetControl()

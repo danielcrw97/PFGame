@@ -5,7 +5,12 @@ namespace PFGame.UI.View
 {
     public class MainHUDView : CanvasView
     {
+        [Header("Actions")]
         public ActionBarView ActionBarView;
+        public ActionPointsView ActionPointsView;
+        public ActionCostCursorView ActionCostCursorView;
+
+        [Space()]
         public HealthBarGroupView HealthBarGroupView;
         public EndTurnButtonView EndTurnButton;
 
@@ -17,16 +22,18 @@ namespace PFGame.UI.View
             DontDestroyOnLoad(gameObject);
         }
 
-        public void DisableInteractableElements()
+        public void DisableEncounterElements()
         {
             ActionBarView.DisableView();
             EndTurnButton.DisableView();
+            ActionPointsView.DisableView();
         }
 
-        public void EnableInteractableElements()
+        public void EnableEncounterElements()
         {
             ActionBarView.EnableView();
             EndTurnButton.EnableView();
+            ActionPointsView.EnableView();
         }
     }
 }

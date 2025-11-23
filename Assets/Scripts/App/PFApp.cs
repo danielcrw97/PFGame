@@ -35,7 +35,7 @@ namespace App
             GlobalSOManager.Init(InitData.GlobalSOInitObject.GlobalSOList);
 
             GlobalCursorData globalCursorData = GlobalSOManager.GetGlobalSO<GlobalCursorData>();
-            Cursor.SetCursor(globalCursorData.DefaultCursor.CursorSprite, globalCursorData.DefaultCursor.CursorHotspot, CursorMode.Auto);
+            Cursor.SetCursor(globalCursorData.DefaultCursor.CursorSprite, globalCursorData.DefaultCursor.CursorHotspot, CursorMode.ForceSoftware);
 
             _appFSM.PushState(new AppLoadLevelState(InitData.PrototypeSceneData));
 

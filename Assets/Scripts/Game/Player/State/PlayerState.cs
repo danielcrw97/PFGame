@@ -12,6 +12,11 @@ namespace PFGame.Player
             return false;
         }
 
+        public virtual int GetDisplayedActionCost()
+        {
+            return 0;
+        }
+
         protected void ReturnToDefaultState()
         {
             GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();

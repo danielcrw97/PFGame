@@ -33,4 +33,4 @@ MonoBehaviour:
     m_EditorAssetChanged: 0
   RotationDamping: {x: 0, y: 0, z: 0}
   PositionDamping: {x: 1, y: 1, z: 1}
-  DistanceOffset: 18
+  DistanceOffset: 25

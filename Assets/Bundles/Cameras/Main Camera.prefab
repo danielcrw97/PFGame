@@ -28,8 +28,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1503802649362702776}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.35139683, y: 0.3539221, z: -0.14555332, w: 0.8544435}
-  m_LocalPosition: {x: -5.597, y: 7.5, z: -5.271}
+  m_LocalRotation: {x: -0.15475018, y: 0.8356689, z: -0.4352256, w: -0.29713392}
+  m_LocalPosition: {x: 14.626343, y: 20.484303, z: 3.599969}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
   m_RenderPostProcessing: 1
-  m_Antialiasing: 0
+  m_Antialiasing: 3
   m_AntialiasingQuality: 2
   m_StopNaN: 0
   m_Dithering: 0

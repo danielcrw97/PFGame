@@ -2,12 +2,12 @@ using UnityEngine;
 
 namespace Pathfinding.Util {
 	public static class MovementUtilities {
-		public static float FilterRotationDirection (ref Vector2 state, ref Vector2 state2, Vector2 deltaPosition, float threshold, float deltaTime, bool avoidingOtherAgents) {
+		public static float FilterRotationDirection (ref Vector2 state, ref Vector2 state2, Vector2 deltaPosition, float threshold, float deltaTime, bool aggressiveTurning) {
 			const float Decay = 0.5f;
 
 			var lastState = state;
 
-			if (!avoidingOtherAgents) {
+			if (aggressiveTurning) {
 				// When not avoiding other agents, we can be a bit more aggressive with rotating towards the target.
 				// This is because in that case, the velocity is much less noisy.
 				state += deltaPosition * 10;

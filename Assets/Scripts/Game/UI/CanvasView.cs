@@ -5,8 +5,8 @@ namespace PFGame.UI.View
     [RequireComponent(typeof(Canvas), typeof(RectTransform))]
     public class CanvasView : MonoBehaviour
     {
-        RectTransform _rectTransform;
-        Canvas _canvas;
+        protected RectTransform _rectTransform;
+        protected Canvas _canvas;
 
         protected virtual void Awake()
         {

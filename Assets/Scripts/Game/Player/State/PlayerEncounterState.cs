@@ -6,6 +6,7 @@ using PFGame.Party;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 namespace PFGame.Player
 {
@@ -80,6 +81,10 @@ namespace PFGame.Player
             {
                 ProcessActiveCharacterMovement(activeCharacter, taskComponent, selectionHit);
             }
+            else
+            {
+                ClearCurrentPath();
+            }
         }
 
         void ProcessActiveCharacterMovement(PFCharacter activeCharacter, PFTaskComponent taskComponent, RaycastHit selectionHit)
@@ -102,6 +107,13 @@ namespace PFGame.Player
             }
 
             if(!navComponent.CanReachNode(nearestNode.node))
+            {
+                ClearCurrentPath();
+                return;
+            }
+
+            Pathfinding.NNInfo characterNode = AstarPath.active.GetNearest(activeCharacter.transform.position);
+            if (characterNode.node == nearestNode.node)
             {
                 ClearCurrentPath();
                 return;

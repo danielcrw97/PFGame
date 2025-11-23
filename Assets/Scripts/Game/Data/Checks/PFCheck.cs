@@ -14,8 +14,7 @@ namespace PFGame.Data
 
     public enum CheckType
     {
-        WeaponAttackRoll,
-        SecondaryWeaponAttackRoll,
+        AttackRoll,
         FortitudeSave,
         ReflexSave,
         WillSave,
@@ -35,6 +34,26 @@ namespace PFGame.Data
         public ContextualCharacterEnum ContextualCharacter;
         public byte StaticDC;
         public EffectBlock Effects;
+    }
+
+    public struct PFCheckMaker
+    {
+        PFCheck _check;
+
+        public PFCheckMaker(PFCheck checkToMake)
+        {
+            _check = checkToMake;
+        }
+
+        public void MakeCheck(in PFActionContext context)
+        {
+
+        }
+
+        public void ApplyEffects()
+        {
+
+        }
     }
 
     public struct EffectBlock

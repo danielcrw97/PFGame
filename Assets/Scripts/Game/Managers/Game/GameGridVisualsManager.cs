@@ -8,12 +8,20 @@ using UnityEngine;
 
 namespace PFGame.Combat
 {
+    public struct GridRowInfo
+    {
+        public int MinNodeIndex;
+        public int MaxNodeIndex;
+    }
+
     public class GameGridVisualsManager : BaseGameManager
     {
         HighlightEffect _moveableAreaVisualisation;
 
         HighlightEffect _moveTargetVisuals;
         GraphNode _moveTargetNode;
+
+        Dictionary<int, GridRowInfo> _movableNodesRowInfo = new Dictionary<int, GridRowInfo>();
 
         public override UniTask OnLoadLevel(LevelData levelData)
         {
@@ -49,7 +57,8 @@ namespace PFGame.Combat
 
         public void SetupMovableAreaVisuals(ConstantPath movableAreaNodes)
         {
-            float nodeSize = AstarPath.active.data.gridGraph.nodeSize;
+            GridGraph gridGraph = AstarPath.active.data.gridGraph;
+            float nodeSize = gridGraph.nodeSize;
 
             MeshFilter filter = _moveableAreaVisualisation.GetComponent<MeshFilter>();
             MeshRenderer renderer = _moveableAreaVisualisation.GetComponent<MeshRenderer>();
@@ -67,25 +76,33 @@ namespace PFGame.Combat
             List<Vector3> meshNormals = new List<Vector3>();
             List<int> meshTriangles = new List<int>();
 
-            foreach (GridNode node in movableAreaNodes.allNodes)
+            CreateMovableNodesRowInfo(movableAreaNodes);
+
+            foreach(var rowInfo in _movableNodesRowInfo)
             {
-                Vector3 pos = (Vector3)node.position;
-                float halfNodeSize = (nodeSize / 2.0f);
+                int zCoord = rowInfo.Key;
+                for(int xCoord = rowInfo.Value.MinNodeIndex; xCoord <= rowInfo.Value.MaxNodeIndex; ++xCoord)
+                {
+                    GridNodeBase node = gridGraph.GetNode(xCoord, zCoord);
 
-                int startIndex = meshVerts.Count;
+                    Vector3 pos = (Vector3)node.position;
+                    float halfNodeSize = (nodeSize / 2.0f);
 
-                meshVerts.Add(new Vector3(pos.x - halfNodeSize, pos.y, pos.z - halfNodeSize));
-                meshVerts.Add(new Vector3(pos.x - halfNodeSize, pos.y, pos.z + halfNodeSize));
-                meshVerts.Add(new Vector3(pos.x + halfNodeSize, pos.y, pos.z - halfNodeSize));
-                meshVerts.Add(new Vector3(pos.x + halfNodeSize, pos.y, pos.z + halfNodeSize));
+                    int startIndex = meshVerts.Count;
 
-                meshTriangles.Add(startIndex);
-                meshTriangles.Add(startIndex + 1);
-                meshTriangles.Add(startIndex + 2);
+                    meshVerts.Add(new Vector3(pos.x - halfNodeSize, pos.y, pos.z - halfNodeSize));
+                    meshVerts.Add(new Vector3(pos.x - halfNodeSize, pos.y, pos.z + halfNodeSize));
+                    meshVerts.Add(new Vector3(pos.x + halfNodeSize, pos.y, pos.z - halfNodeSize));
+                    meshVerts.Add(new Vector3(pos.x + halfNodeSize, pos.y, pos.z + halfNodeSize));
 
-                meshTriangles.Add(startIndex + 1);
-                meshTriangles.Add(startIndex + 3);
-                meshTriangles.Add(startIndex + 2);
+                    meshTriangles.Add(startIndex);
+                    meshTriangles.Add(startIndex + 1);
+                    meshTriangles.Add(startIndex + 2);
+
+                    meshTriangles.Add(startIndex + 1);
+                    meshTriangles.Add(startIndex + 3);
+                    meshTriangles.Add(startIndex + 2);
+                }
             }
 
             for (int i = 0; i < meshVerts.Count; ++i)
@@ -109,6 +126,7 @@ namespace PFGame.Combat
             filter.mesh = visualMesh;
 
             _moveableAreaVisualisation.gameObject.SetActive(true);
+            _movableNodesRowInfo.Clear();
         }
 
         public void ClearMovableAreaVisuals()
@@ -171,6 +189,41 @@ namespace PFGame.Combat
             _moveableAreaVisualisation.ProfileLoad(highlightSettings.MovableAreaVisuals);
             _moveableAreaVisualisation.highlighted = true;
             _moveableAreaVisualisation.gameObject.SetActive(false);
+        }
+
+        // Generates the minimum and maximum node for each row we want to visualise
+        // This means that we still keep non movable areas inside the visualisation bounds when we create the mesh
+        void CreateMovableNodesRowInfo(ConstantPath moveableAreaNodes)
+        {
+            foreach(GridNode node in moveableAreaNodes.allNodes)
+            {
+                int zCoord = node.ZCoordinateInGrid;
+                int xCoord = node.XCoordinateInGrid;
+
+                if (!_movableNodesRowInfo.ContainsKey(zCoord))
+                {
+                    GridRowInfo rowInfo = new GridRowInfo()
+                    {
+                        MinNodeIndex = xCoord,
+                        MaxNodeIndex = xCoord
+                    };
+
+                    _movableNodesRowInfo.Add(zCoord, rowInfo);
+                }
+                else
+                {
+                    GridRowInfo rowInfo = _movableNodesRowInfo[zCoord];
+
+                    int minValue = Mathf.Min(xCoord, rowInfo.MinNodeIndex);
+                    int maxValue = Mathf.Max(xCoord, rowInfo.MaxNodeIndex);
+
+                    _movableNodesRowInfo[zCoord] = new GridRowInfo()
+                    {
+                        MinNodeIndex = minValue,
+                        MaxNodeIndex = maxValue
+                    };
+                }
+            }
         }
     }
 }
