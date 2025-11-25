@@ -20,7 +20,7 @@ namespace PFGame.Player
 
         PFCharacter _activeCharacter = null;
 
-        static readonly Guid s_StrideGuid = new Guid("506476b8-fe74-436a-a5f8-6a7e1ae2eb34");
+        static readonly Guid s_StrideGuid = new Guid("a3047d1e-45b9-4e41-9b0a-cc7789ae18a9");
 
         public override void OnEnter()
         {
