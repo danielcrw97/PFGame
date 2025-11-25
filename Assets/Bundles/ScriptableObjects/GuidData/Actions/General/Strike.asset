@@ -21,18 +21,30 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: Guid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: 7e20f55905ea4a43b4c26b99e42a1bad
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: ActionData
       Entry: 7
       Data: PFGame.Data.ActionData, Assembly-CSharp
     - Name: Name
-      Entry: 1
-      Data: Strike
+      Entry: 6
+      Data: 
     - Name: ActionCost
       Entry: 3
       Data: 1
     - Name: Traits
-      Entry: 6
-      Data: 
+      Entry: 3
+      Data: 0
+    - Name: WeaponTraits
+      Entry: 3
+      Data: 0
     - Name: SelectionType
       Entry: 3
       Data: 0
@@ -61,6 +73,15 @@ MonoBehaviour:
     - Name: 
       Entry: 7
       Data: 3|PFGame.Data.PFBehaviourPerformWeaponAttack, Assembly-CSharp
+    - Name: IsNPCAttack
+      Entry: 5
+      Data: false
+    - Name: BaseAttackBonus
+      Entry: 3
+      Data: 0
+    - Name: BaseAttackDamages
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -92,9 +113,6 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: ApplyEffectsOnHit
-      Entry: 5
-      Data: false
     - Name: ActionImage
       Entry: 7
       Data: 5|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
@@ -121,5 +139,3 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  Guid:
-    GuidString: 080f798c-e9f2-40eb-b713-f4f6b22fc6c7

@@ -22,6 +22,7 @@ namespace PFGame.AI
 
         public UniTask CalculateBestAction()
         {
+            return UniTask.CompletedTask;
         }
     }
 }

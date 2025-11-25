@@ -1,0 +1,48 @@
+﻿using Library;
+using Sirenix.OdinInspector;
+using UnityEditor;
+using UnityEngine;
+
+namespace PFGame.Data
+{
+    public struct GuidObjectRef<T> where T : GuidObjectSO
+    {
+        [SerializeField, HideInInspector]
+        private SGuid SysGuid;
+
+        // Not serialized, just for display
+        [ShowInInspector]
+        [InlineEditor(InlineEditorObjectFieldModes.Foldout)]
+        [OnValueChanged("SetIDFromObject")]
+        [HideLabel]
+        private T Reference
+        {
+            get => GetObjectByID();
+            set => SetIDFromObject(value);
+        }
+
+        void SetIDFromObject(T obj)
+        {
+            GuidObjectSO guidObject = (GuidObjectSO)obj;
+            SysGuid = guidObject ? guidObject.Guid : SGuid.NullGuid;
+        }
+
+        T GetObjectByID()
+        {
+#if UNITY_EDITOR
+            if (SysGuid == SGuid.NullGuid)
+                return null;
+
+            string[] guids = AssetDatabase.FindAssets($"t:{typeof(T).Name}");
+            foreach (string guid in guids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                GuidObjectSO asset = (GuidObjectSO)AssetDatabase.LoadAssetAtPath<T>(path);
+                if (asset != null && asset.Guid == SysGuid)
+                    return (T)asset;
+            }
+#endif
+            return null;
+        }
+    }
+}

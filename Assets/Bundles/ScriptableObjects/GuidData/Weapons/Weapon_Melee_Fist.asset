@@ -21,6 +21,15 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: Guid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: 2003bbcb2fe240e0b9274ce8906a16b7
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: WeaponData
       Entry: 7
       Data: PFGame.Weapon.WeaponData, Assembly-CSharp
@@ -33,7 +42,7 @@ MonoBehaviour:
     - Name: WeaponGroup
       Entry: 3
       Data: 0
-    - Name: WeaponCatgory
+    - Name: WeaponCategory
       Entry: 3
       Data: 0
     - Name: BaseDamage
@@ -51,6 +60,9 @@ MonoBehaviour:
     - Name: NumDice
       Entry: 3
       Data: 1
+    - Name: Bonus
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -63,5 +75,3 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  Guid:
-    GuidString: 031656d9-3468-4e93-899e-9099ff079082

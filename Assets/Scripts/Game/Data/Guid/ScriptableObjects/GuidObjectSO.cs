@@ -14,9 +14,11 @@ public abstract class GuidObjectSO : SerializedScriptableObject, ISerializationC
         GenerateGuidIfNull();
     }
 
+#if UNITY_EDITOR
     void OnValidate()
     {
         GenerateGuidIfNull();
+        UnityEditor.EditorUtility.SetDirty(this);
     }
 
     void GenerateGuidIfNull()
@@ -26,4 +28,5 @@ public abstract class GuidObjectSO : SerializedScriptableObject, ISerializationC
             Guid = SGuid.Generate();
         }
     }
+#endif
 }
