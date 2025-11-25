@@ -17,6 +17,8 @@ namespace PFGame.AI
     public struct WeaponAttackParams
     {
         public PFCharacter Target;
+        public sbyte AttackBonus;
+        public List<DamageRoll> AttackDamageRolls;
         public bool IsRHAttack;
     }
     public class WeaponAttackTask : BaseTask

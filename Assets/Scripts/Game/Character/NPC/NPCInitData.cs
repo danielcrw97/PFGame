@@ -1,5 +1,9 @@
+using NUnit.Framework;
+using PFGame.Health;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Localization;
 
 namespace PFGame.Character
 {
@@ -10,5 +14,6 @@ namespace PFGame.Character
         public PartyRelationship InitialPartyAttitude;
 
         // TODO NPC specific fields
+        public List<Library.SGuid> Actions;
     }
 }

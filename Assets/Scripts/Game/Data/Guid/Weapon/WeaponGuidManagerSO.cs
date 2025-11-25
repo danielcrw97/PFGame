@@ -9,5 +9,10 @@ namespace PFGame.Data
         {
             GuidManagerMap.WeaponManager.AddGuidObject(GuidObjectSO.Guid.SysGuid, GuidObjectSO.WeaponData);
         }
+
+        protected override string GetTypeSearchString()
+        {
+            return "WeaponSO";
+        }
     }
 }

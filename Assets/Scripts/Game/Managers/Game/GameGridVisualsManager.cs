@@ -86,7 +86,9 @@ namespace PFGame.Combat
                     GridNodeBase node = gridGraph.GetNode(xCoord, zCoord);
 
                     Vector3 pos = (Vector3)node.position;
-                    float halfNodeSize = (nodeSize / 2.0f);
+
+                    const float nodeSizeScalar = 0.95f;
+                    float halfNodeSize = (nodeSize / 2.0f) * nodeSizeScalar;
 
                     int startIndex = meshVerts.Count;
 

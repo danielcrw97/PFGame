@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Localization;
 
 namespace PFGame.Data
 {
@@ -16,9 +17,12 @@ namespace PFGame.Data
     public struct ActionData
     {
         [Header("General")]
-        public string Name;
+        public LocalizedString Name;
         public byte ActionCost;
-        public BitArray Traits;
+
+        [Header("Traits")]
+        public ActionTraits Traits;
+        public WeaponTraits WeaponTraits;
 
         [Header("Targeting")]
         public SelectionType SelectionType;
@@ -30,7 +34,6 @@ namespace PFGame.Data
 
         [Header("Animation")]
         public AssetReferenceT<AnimationClip> AnimationReference;
-        public bool ApplyEffectsOnHit;
 
         [Header("UI")]
         public AssetReferenceT<Sprite> ActionImage;

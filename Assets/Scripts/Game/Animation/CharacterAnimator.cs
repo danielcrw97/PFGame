@@ -28,6 +28,11 @@ namespace PFGame.Animation
             _navComponent = GetComponent<NavigationComponent>();
         }
 
+        public void SetAnimatorOverrides(AnimatorOverrideController overrides)
+        {
+            _animator.runtimeAnimatorController = overrides;
+        }
+
         public void Process()
         {
             float currentSpeed = _navComponent.GetCurrentSpeed();

@@ -9,5 +9,10 @@ namespace PFGame.Data
         {
             GuidManagerMap.ActionManager.AddGuidObject(GuidObjectSO.Guid.SysGuid, GuidObjectSO.ActionData);
         }
+
+        protected override string GetTypeSearchString()
+        {
+            return "ActionSO";
+        }
     }
 }

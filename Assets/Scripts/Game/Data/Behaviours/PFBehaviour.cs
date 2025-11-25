@@ -1,5 +1,7 @@
 ﻿using Library;
 using PFGame.AI;
+using PFGame.Health;
+using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -46,6 +48,13 @@ namespace PFGame.Data
 
     public class PFBehaviourPerformWeaponAttack : PFBehaviour
     {
+        public bool IsNPCAttack;
+
+        [ShowIf("IsNPCAttack")]
+        public sbyte BaseAttackBonus;
+        [ShowIf("IsNPCAttack")]
+        public List<DamageRoll> BaseAttackDamages;
+
         public override BaseTask CreateTaskFromBehaviour(PFActionContext context)
         {
             if(context.MainTarget.CharacterTarget)
@@ -53,6 +62,8 @@ namespace PFGame.Data
                 WeaponAttackParams attackParams = new WeaponAttackParams
                 {
                     Target = context.MainTarget.CharacterTarget,
+                    AttackBonus = BaseAttackBonus,
+                    AttackDamageRolls = BaseAttackDamages,
                     IsRHAttack = true
                 };
 

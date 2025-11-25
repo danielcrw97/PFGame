@@ -23,3 +23,5 @@ MonoBehaviour:
     ArmorClass: 13
     BaseHP: 15
   InitialPartyAttitude: 0
+  Actions:
+  - GuidString: 9397e97a-435c-45b7-8695-3b263e2e7368

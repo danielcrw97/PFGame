@@ -1,3 +1,4 @@
+using PFGame.Animation;
 using PFGame.Character;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -13,16 +14,12 @@ public class PFNPC : PFCharacter
         _characterData = NPCInitData.CharacterData;
 
         base.Awake();
+
+        InitializeNPC();
     }
 
-    void InitializeNPCStats(NPCInitData initData)
+    void InitializeNPC()
     {
-        _characterData = initData.CharacterData;
-
-        RelationshipComponent relationshipComponent = GetComponent<RelationshipComponent>();
-        if(relationshipComponent)
-        {
-            relationshipComponent.SetRelationship(initData.InitialPartyAttitude);
-        }
+        
     }
 }
