@@ -22,6 +22,8 @@ namespace PFGame.Character
         protected PFCharacterData _characterData;
         protected HashSet<Guid> _actionSet = new HashSet<Guid>();
 
+        protected List<Guid> _availableActions = new List<Guid>();
+
         List<ICharacterComponent> _characterComponents = new List<ICharacterComponent>(8);
 
         protected virtual void Awake()
@@ -72,6 +74,11 @@ namespace PFGame.Character
             {
                 _actionSet.Add(actionSO.Guid.SysGuid);
             }
+        }
+
+        public List<Guid> GetAvailableActions()
+        {
+            return _availableActions;
         }
 
         public PFCharacterData GetData()

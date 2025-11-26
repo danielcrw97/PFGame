@@ -10,6 +10,11 @@ namespace PFGame.Data
         [SerializeField, HideInInspector]
         private SGuid SysGuid;
 
+        public SGuid GetSGuid()
+        {
+            return SysGuid;
+        }
+
         // Not serialized, just for display
         [ShowInInspector]
         [InlineEditor(InlineEditorObjectFieldModes.Foldout)]

@@ -20,6 +20,12 @@ public class PFNPC : PFCharacter
 
     void InitializeNPC()
     {
-        
+        if(NPCInitData.Actions != null)
+        {
+            foreach (var guidRef in NPCInitData.Actions)
+            {
+                _availableActions.Add(guidRef.GetSGuid().SysGuid);
+            }
+        }
     }
 }
