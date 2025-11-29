@@ -205,14 +205,14 @@ namespace PFGame.Combat
                 return;
             }
 
-            if ((activeCharacter is PFNPC) && activeCharacter.TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComp))
-            {
-                taskComp.SetNewTask(new NPCTurnTask(activeCharacter));
-            }
-
             if (activeCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
             {
                 combatComp.OnTurnStart();
+            }
+
+            if ((activeCharacter is PFNPC) && activeCharacter.TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComp))
+            {
+                taskComp.SetNewTask(new NPCTurnTask(activeCharacter));
             }
         }
     }

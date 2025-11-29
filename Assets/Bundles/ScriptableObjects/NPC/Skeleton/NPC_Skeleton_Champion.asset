@@ -51,7 +51,15 @@ MonoBehaviour:
       Entry: 8
       Data: 
   CharacterData:
-    Name: 
+    Name:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     Level: 2
     Speed: 25
     Perception: 3
@@ -61,3 +69,6 @@ MonoBehaviour:
     ArmorClass: 13
     BaseHP: 15
   InitialPartyAttitude: 0
+  references:
+    version: 2
+    RefIds: []

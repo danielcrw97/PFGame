@@ -10,7 +10,7 @@ namespace PFGame.Combat
             PFExpressionContext expressionContext = new PFExpressionContext();
             expressionContext.Character = character;
 
-            return actionData.Range != null ? actionData.Range.Evaluate(expressionContext) : 5;
+            return actionData.RangeExpression != null ? actionData.RangeExpression.Evaluate(expressionContext) : actionData.RangeConstant;
         }
     }
 }

@@ -7,20 +7,28 @@ namespace PFGame.Data
     {
         public PFCharacter CharacterTarget;
         public Vector3 Position;
-        public bool HasEntity;
 
         public PFTarget(PFCharacter target)
         {
             CharacterTarget = target;
             Position = Vector3.zero;
-            HasEntity = false;
         }
 
         public PFTarget(Vector3 position)
         {
             CharacterTarget = null;
             Position = position;
-            HasEntity = false;
+        }
+
+        public Vector3 GetPosition()
+        {
+            return CharacterTarget ? CharacterTarget.transform.position : Position;
+        }
+
+        public void Reset()
+        {
+            CharacterTarget = null;
+            Position = Vector3.zero;
         }
     }
 }

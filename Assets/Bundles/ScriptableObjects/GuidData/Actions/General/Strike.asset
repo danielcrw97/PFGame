@@ -54,7 +54,10 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: Range
+    - Name: RangeConstant
+      Entry: 3
+      Data: 0
+    - Name: RangeExpression
       Entry: 7
       Data: 1|PFGame.Data.PFExpressionWeaponRange, Assembly-CSharp
     - Name: UseOffhand

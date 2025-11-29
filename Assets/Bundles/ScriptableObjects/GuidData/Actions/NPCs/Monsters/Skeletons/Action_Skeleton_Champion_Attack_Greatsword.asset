@@ -81,7 +81,7 @@ MonoBehaviour:
       Data: 
     - Name: ActionCost
       Entry: 3
-      Data: 2
+      Data: 1
     - Name: Traits
       Entry: 3
       Data: 6
@@ -94,7 +94,10 @@ MonoBehaviour:
     - Name: TargetCondition
       Entry: 6
       Data: 
-    - Name: Range
+    - Name: RangeConstant
+      Entry: 3
+      Data: 5
+    - Name: RangeExpression
       Entry: 6
       Data: 
     - Name: Behaviours

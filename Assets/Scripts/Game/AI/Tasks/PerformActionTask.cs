@@ -12,7 +12,6 @@ namespace PFGame.AI
     public struct ActionTaskParams
     {
         public PFActionContext ActionContext;
-        public Guid ActionGuid;
         public byte ActionCostOverride;
     }
 
@@ -39,9 +38,9 @@ namespace PFGame.AI
         {
             base.OnEnter();
 
-            if(!GuidManagerMap.ActionManager.TryGetGuidObject(_taskParams.ActionGuid, out _actionData))
+            if(!GuidManagerMap.ActionManager.TryGetGuidObject(_taskParams.ActionContext.ActionGuid, out _actionData))
             {
-                Debug.LogError(string.Format("PerformActionTask::OnEnter - Action data not found for guid {0}", _taskParams.ActionGuid.ToString()));
+                Debug.LogError(string.Format("PerformActionTask::OnEnter - Action data not found for guid {0}", _taskParams.ActionContext.ActionGuid.ToString()));
                 QuitState();
                 return;
             }

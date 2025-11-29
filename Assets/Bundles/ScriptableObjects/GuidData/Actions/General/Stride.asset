@@ -51,7 +51,10 @@ MonoBehaviour:
     - Name: TargetCondition
       Entry: 6
       Data: 
-    - Name: Range
+    - Name: RangeConstant
+      Entry: 3
+      Data: 0
+    - Name: RangeExpression
       Entry: 6
       Data: 
     - Name: Behaviours

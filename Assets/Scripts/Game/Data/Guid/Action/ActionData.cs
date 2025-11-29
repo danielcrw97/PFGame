@@ -27,7 +27,8 @@ namespace PFGame.Data
         [Header("Targeting")]
         public SelectionType SelectionType;
         public PFCondition TargetCondition;
-        public PFExpression Range;
+        public int RangeConstant;
+        public PFExpression RangeExpression;
 
         [Header("Behaviours")]
         public List<PFBehaviour> Behaviours;

@@ -61,6 +61,7 @@ namespace PFGame.Data
             {
                 WeaponAttackParams attackParams = new WeaponAttackParams
                 {
+                    ActionGuid = context.ActionGuid,
                     Target = context.MainTarget.CharacterTarget,
                     AttackBonus = BaseAttackBonus,
                     AttackDamageRolls = BaseAttackDamages,

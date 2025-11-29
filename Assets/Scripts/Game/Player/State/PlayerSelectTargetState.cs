@@ -72,6 +72,7 @@ namespace PFGame.Player
                 {
                     PFActionContext actionContext = new PFActionContext
                     {
+                        ActionGuid = _params.ActionGuid,
                         Source = _params.SourceCharacter,
                         MainTarget = new PFTarget(targetCharacter)
                     };
@@ -79,7 +80,6 @@ namespace PFGame.Player
                     ActionTaskParams taskParams = new ActionTaskParams
                     {
                         ActionContext = actionContext,
-                        ActionGuid = _params.ActionGuid,
                     };
 
                     taskComponent.SetNewTask(new PerformActionTask(_params.SourceCharacter, taskParams));

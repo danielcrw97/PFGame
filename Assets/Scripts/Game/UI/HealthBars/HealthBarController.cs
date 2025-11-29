@@ -6,7 +6,7 @@ using PFGame.PFCamera;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HealthBarController : MonoBehaviour
+public class HealthBarController
 {
     HealthBarGroupView _groupView;
 

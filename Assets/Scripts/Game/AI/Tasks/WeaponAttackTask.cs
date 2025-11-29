@@ -16,6 +16,7 @@ namespace PFGame.AI
 {
     public struct WeaponAttackParams
     {
+        public Guid ActionGuid;
         public PFCharacter Target;
         public sbyte AttackBonus;
         public List<DamageRoll> AttackDamageRolls;
@@ -79,7 +80,7 @@ namespace PFGame.AI
             }
             else
             {
-                // TODO NPC attacks
+                _hitResult = Combat.CombatHelpers.PerformAttackRoll(_sourceHero, _params.Target, _params.AttackBonus);
             }
         }
 
@@ -128,19 +129,41 @@ namespace PFGame.AI
         {
             _appliedOutcome = true;
 
-            if(_sourceHero && _hitResult >= CheckResult.Success)
+            if(_hitResult >= CheckResult.Success)
             {
-                DealDamageForWeapon();
+                if(_sourceHero)
+                {
+                    DealRealWeaponDamage();
+                }
+                else
+                {
+                    DealActionDamage();
+                }
             }
         }
 
-        void DealDamageForWeapon()
+        void DealRealWeaponDamage()
         {
             GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
             int diceResult = diceManager.RollDice(_weaponData.BaseDamage.DiceRoll);
 
             HealthComponent healthComp = _params.Target.GetComponent<HealthComponent>();
             healthComp.DealDamage((short)diceResult, _weaponData.BaseDamage.DamageType);
+        }
+
+        void DealActionDamage()
+        {
+            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
+            if(_params.AttackDamageRolls != null)
+            {
+                foreach(DamageRoll damageRoll in _params.AttackDamageRolls)
+                {
+                    int diceResult = diceManager.RollDice(damageRoll.DiceRoll);
+
+                    HealthComponent healthComp = _params.Target.GetComponent<HealthComponent>();
+                    healthComp.DealDamage((short)diceResult, damageRoll.DamageType);
+                }
+            }
         }
     }
 }

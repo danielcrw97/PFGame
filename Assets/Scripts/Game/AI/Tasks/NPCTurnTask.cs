@@ -1,14 +1,22 @@
+using Cysharp.Threading.Tasks;
 using PFGame.Character;
 using PFGame.Combat;
-using UnityEngine;
+using PFGame.Data;
+using System;
 
 namespace PFGame.AI
 {
     public class NPCTurnTask : BaseTask
     {
         PFNPC _npcCharacter;
+        PFCombatComponent _combatComponent;
+
+        NPCDecisionHelper _decisionHelper;
 
         const float _turnTimeout = 10.0f;
+
+        bool _calculatingBestAction = false;
+        bool _waitForActionToFinish = false;
 
         public NPCTurnTask(PFCharacter character) : base(character)
         {
@@ -24,6 +32,12 @@ namespace PFGame.AI
         public override void OnEnter()
         {
             base.OnEnter();
+
+            _decisionHelper = new NPCDecisionHelper(_npcCharacter);
+            _combatComponent = _npcCharacter.GetComponent<PFCombatComponent>();
+
+            _decisionHelper.CalculateBestAction().Forget();
+            _calculatingBestAction = true;
         }
 
         public override void OnExit()
@@ -40,6 +54,43 @@ namespace PFGame.AI
         public override void Process()
         {
             base.Process();
+
+            if(_decisionHelper.HasFinished() && _calculatingBestAction)
+            {
+                _calculatingBestAction = false;
+                Guid bestActionGuid = _decisionHelper.GetBestAction();
+
+                if(bestActionGuid == Guid.Empty)
+                {
+                    SwitchToState(new IdleTask(GetCharacter()));
+                    return;
+                }
+
+                PFActionContext actionContext = new PFActionContext
+                {
+                    ActionGuid = bestActionGuid,
+                    Source = _npcCharacter,
+                    MainTarget = _decisionHelper.GetBestTarget()
+                };
+
+                SetChildState(new PerformActionTask(_npcCharacter, new ActionTaskParams
+                {
+                    ActionContext = actionContext,
+                    ActionCostOverride = _decisionHelper.GetActionCost()
+                }));
+            }
+
+            if(_childState == null && !_calculatingBestAction)
+            {
+                if(_combatComponent.GetRemainingActions() == 0)
+                {
+                    SwitchToState(new IdleTask(GetCharacter()));
+                    return;
+                }
+
+                _decisionHelper.CalculateBestAction().Forget();
+                _calculatingBestAction = true;
+            }
 
             if(_timeInState >= _turnTimeout)
             {
