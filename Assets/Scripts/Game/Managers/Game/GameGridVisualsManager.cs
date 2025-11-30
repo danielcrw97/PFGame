@@ -87,8 +87,8 @@ namespace PFGame.Combat
 
                     Vector3 pos = (Vector3)node.position;
 
-                    const float nodeSizeScalar = 0.95f;
-                    float halfNodeSize = (nodeSize / 2.0f) * nodeSizeScalar;
+                    //const float nodeSizeScalar = 0.95f;
+                    float halfNodeSize = (nodeSize / 2.0f);
 
                     int startIndex = meshVerts.Count;
 
