@@ -89,6 +89,11 @@ namespace PFGame.Combat
             _actionsRemaining = (byte)(actionCost >= _actionsRemaining ? 0 : _actionsRemaining - actionCost);
         }
 
+        public void AddToMAP(byte numAttacks)
+        {
+            _attacksPerformed += numAttacks;
+        }
+
         public void PerformedAttack()
         {
             _attacksPerformed++;

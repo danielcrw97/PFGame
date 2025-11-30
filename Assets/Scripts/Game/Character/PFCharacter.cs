@@ -2,10 +2,12 @@ using Data;
 using Library;
 using NUnit.Framework;
 using Pathfinding;
+using PFGame.Combat;
 using PFGame.Data;
 using PFGame.Health;
 using PFGame.Player;
 using PFGame.VFX;
+using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,6 +18,19 @@ namespace PFGame.Character
 {
     public class PFCharacter : MonoBehaviour
     {
+        [SerializeField, HideInInspector]
+        PFCombatComponent _combatComponent;
+
+        [SerializeField, HideInInspector]
+        NavigationComponent _navigationComponent;
+
+        [SerializeField, HideInInspector]
+        PFTaskComponent _taskComponent;
+
+        public PFCombatComponent CombatComponent { get { return _combatComponent; }}
+        public NavigationComponent NavigationComponent { get { return _navigationComponent; }}
+        public PFTaskComponent TaskComponent { get {return _taskComponent; }}
+
         FollowerEntity _navComp;
         bool _isHero;
 
@@ -32,7 +47,7 @@ namespace PFGame.Character
 
             // Components all characters need - for high detail anyway, might be able to remove some of these for 'low lod'
             gameObject.AddComponent<HighlightController>();
-            gameObject.AddComponent<PFTaskComponent>();
+            _taskComponent = gameObject.AddComponent<PFTaskComponent>();
             gameObject.AddComponent<RelationshipComponent>();
 
             BlockManager blockManager = GameObject.FindFirstObjectByType<BlockManager>();
@@ -100,6 +115,13 @@ namespace PFGame.Character
         {
             HealthComponent healthComponent = gameObject.AddComponent<HealthComponent>();
             healthComponent.Init(_characterData);
+        }
+
+        void OnValidate()
+        {
+            TryGetComponent<PFCombatComponent>(out _combatComponent);
+            TryGetComponent<NavigationComponent>(out _navigationComponent);
+            TryGetComponent<PFTaskComponent>(out _taskComponent);
         }
     }
 }

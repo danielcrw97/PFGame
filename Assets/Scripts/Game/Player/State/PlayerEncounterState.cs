@@ -68,7 +68,7 @@ namespace PFGame.Player
             Unity.Assertions.Assert.IsNotNull(taskComponent, string.Format("PlayerEncounterState::Process - " +
                 "{0} is missing task component.", activeCharacter.GetData().Name));
 
-            PFCombatComponent combatComponent = activeCharacter.GetComponent<PFCombatComponent>();
+            PFCombatComponent combatComponent = activeCharacter.CombatComponent;
             Unity.Assertions.Assert.IsNotNull(combatComponent, string.Format("PlayerEncounterState::Process - {0} is missing combat component",
                 activeCharacter.GetData().Name));
 

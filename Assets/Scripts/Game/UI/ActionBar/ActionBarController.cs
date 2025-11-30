@@ -49,7 +49,7 @@ namespace PFGame.UI.Controller
         {
             _currentHero = hero;
 
-            PFCombatComponent combatComp = hero.GetComponent<PFCombatComponent>();
+            PFCombatComponent combatComp = hero.CombatComponent;
             byte actionsRemaining = combatComp ? combatComp.GetRemainingActions() : (byte)0;
 
             _barView.UpdateActionBarWithActions(hero.GetActionBarList(), actionsRemaining);

@@ -141,13 +141,11 @@ namespace PFGame.UI.Controller
 
         void RegisterCharacterEvents(PFHero selectedCharacter)
         {
-            if(selectedCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
-            {
-                combatComp.FinishedActionEvent += UpdateSelectedCharacterHUD;
-                combatComp.TurnStartEvent += UpdateSelectedCharacterHUD;
-            }
+            PFCombatComponent combatComp = selectedCharacter.CombatComponent;
+            combatComp.FinishedActionEvent += UpdateSelectedCharacterHUD;
+            combatComp.TurnStartEvent += UpdateSelectedCharacterHUD;
 
-            if(selectedCharacter.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))
+            if (selectedCharacter.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))
             {
                 navComp.FinishedGridMovementEvent += UpdateSelectedCharacterHUD;
             }
@@ -156,7 +154,8 @@ namespace PFGame.UI.Controller
 
         void UnregisterCharacterEvents(PFHero selectedCharacter)
         {
-            if (selectedCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
+            PFCombatComponent combatComp = selectedCharacter.CombatComponent;
+            if (combatComp != null)
             {
                 combatComp.FinishedActionEvent -= UpdateSelectedCharacterHUD;
                 combatComp.TurnStartEvent -= UpdateSelectedCharacterHUD;
@@ -185,9 +184,9 @@ namespace PFGame.UI.Controller
 
         void ProcessActionsRemaining()
         {
-            if(_hudCharacter && _hudCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComponent))
+            if(_hudCharacter && _hudCharacter.CombatComponent != null)
             {
-                _hudView.ActionPointsView.UpdateFromActionsRemaining(combatComponent.GetRemainingActions());
+                _hudView.ActionPointsView.UpdateFromActionsRemaining(_hudCharacter.CombatComponent.GetRemainingActions());
             }
         }
 
