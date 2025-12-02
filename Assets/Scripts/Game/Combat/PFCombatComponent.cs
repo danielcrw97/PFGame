@@ -5,6 +5,13 @@ using UnityEngine;
 
 namespace PFGame.Combat
 {
+    public enum MAPLevel : sbyte
+    {
+        None,
+        First,
+        Second,
+    }
+
     public class PFCombatComponent : MonoBehaviour
     {
         public event Action AddedToEncounterEvent;
@@ -18,7 +25,7 @@ namespace PFGame.Combat
 
         bool _inEncounter;
         byte _actionsRemaining;
-        byte _attacksPerformed;
+        MAPLevel _mapLevel;
 
         public static readonly byte DefaultNumActions = 3;
 
@@ -89,14 +96,23 @@ namespace PFGame.Combat
             _actionsRemaining = (byte)(actionCost >= _actionsRemaining ? 0 : _actionsRemaining - actionCost);
         }
 
-        public void AddToMAP(byte numAttacks)
+        public void AddToMAP(bool addDouble)
         {
-            _attacksPerformed += numAttacks;
+            if (_mapLevel == MAPLevel.Second)
+                return;
+
+            if (addDouble)
+            {
+                _mapLevel = MAPLevel.Second;
+                return;
+            }
+
+            _mapLevel = (MAPLevel)((sbyte)_mapLevel + 1);
         }
 
-        public void PerformedAttack()
+        public MAPLevel GetMapLevel()
         {
-            _attacksPerformed++;
+            return _mapLevel;
         }
 
         public byte GetRemainingActions()
@@ -122,8 +138,6 @@ namespace PFGame.Combat
         void CalculateInitialActions()
         {
             _actionsRemaining = DefaultNumActions;
-
-            _attacksPerformed = 0;
         }
     }
 }

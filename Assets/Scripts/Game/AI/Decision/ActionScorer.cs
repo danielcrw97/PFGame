@@ -5,7 +5,7 @@ using PFGame.Data;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "ActionScorer", menuName = "Scriptable Objects/ActionScorer")]
+[CreateAssetMenu(fileName = "ActionScorer", menuName = "Scriptable Objects/AI/ActionScorer")]
 public class ActionScorer : ScriptableObject
 {
     public List<ActionScoreConsideration> Considerations;
@@ -34,7 +34,8 @@ public struct ActionScoreParams
 {
     public PFCharacter Source;
     public PFTarget Target;
-    public ABPath PathToTarget;
+    public ABPath PathForAction;
+    public sbyte TotalCost;
 }
 
 public abstract class ActionScoreConsideration
@@ -49,15 +50,26 @@ public abstract class ActionScoreConsideration
     protected abstract float GetNormalizedValue(ActionScoreParams scoreParams);
 }
 
-public class ActionScoreMAPConsideration
+public class ActionScoreMAPConsideration : ActionScoreConsideration
 {
-    protected float GetNormalizedValue(ActionScoreParams scoreParams)
+    protected override float GetNormalizedValue(ActionScoreParams scoreParams)
     {
         PFCombatComponent combatComp = scoreParams.Source.CombatComponent;
-        if (combatComp.GetRemainingActions() >= 3)
-            return 1.0f;
+        MAPLevel mapLevel = combatComp.GetMapLevel();
+        if (mapLevel == MAPLevel.Second)
+            return 0.0f;
 
-        if (combatComp.GetRemainingActions() >= 2)
+        if (mapLevel == MAPLevel.First)
             return 0.5f;
+
+        return 1.0f;
+    }
+}
+
+public class ActionScoreCostConsideration : ActionScoreConsideration
+{
+    protected override float GetNormalizedValue(ActionScoreParams scoreParams)
+    {
+        return Mathf.Clamp(1.0f - (scoreParams.TotalCost / 3.0f), 0.0f, 1.0f);
     }
 }

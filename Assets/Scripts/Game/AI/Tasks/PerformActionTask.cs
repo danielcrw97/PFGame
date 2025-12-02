@@ -100,7 +100,7 @@ namespace PFGame.AI
             {
                 if (_actionData.Traits.HasFlag(ActionTraits.Attack))
                 {
-                    _combatComponent.AddToMAP(1);
+                    _combatComponent.AddToMAP(false);
                 }
 
                 _combatComponent.OnFinishedAction(_actionData);
