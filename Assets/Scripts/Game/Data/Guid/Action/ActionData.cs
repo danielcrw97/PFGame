@@ -33,6 +33,9 @@ namespace PFGame.Data
         [Header("Behaviours")]
         public List<PFBehaviour> Behaviours;
 
+        [Header("AI")]
+        public ActionScorer ActionScorer;
+
         [Header("Animation")]
         public AssetReferenceT<AnimationClip> AnimationReference;
 

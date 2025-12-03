@@ -15,7 +15,8 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 11400000, guid: bfd9d326bac76b84e8cd347d7dec7fb7, type: 2}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -162,6 +163,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: ActionScorer
+      Entry: 10
+      Data: 0
     - Name: AnimationReference
       Entry: 7
       Data: 5|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,

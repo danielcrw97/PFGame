@@ -125,6 +125,12 @@ namespace PFGame.AI
             return 5.0f;
         }
 
+        ActionScoreParams ConstructActionScoreParams()
+        {
+            ActionScoreParams actionScoreParams = new ActionScoreParams();
+            return actionScoreParams;
+        }
+
         void CalculateValidTargetsForAction(in ActionData actionData)
         {
             _actionTargets.Clear();

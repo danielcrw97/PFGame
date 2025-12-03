@@ -94,6 +94,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: ActionScorer
+      Entry: 6
+      Data: 
     - Name: AnimationReference
       Entry: 7
       Data: 4|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,

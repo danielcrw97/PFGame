@@ -2,11 +2,12 @@ using Pathfinding;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
+using Sirenix.OdinInspector;
 using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ActionScorer", menuName = "Scriptable Objects/AI/ActionScorer")]
-public class ActionScorer : ScriptableObject
+public class ActionScorer : SerializedScriptableObject
 {
     public List<ActionScoreConsideration> Considerations;
 
