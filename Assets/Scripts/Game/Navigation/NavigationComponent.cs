@@ -191,16 +191,14 @@ namespace PFGame.Character
         // Calculates a path within range of a position, that also is not obstructed by an obstacle
         public ABPath CalculatePathWithinRangeAndLoS(Vector3 target, int range)
         {
-            const float rangeHysteresisModifier = 0.01f;
-
-            float rangeToUse = NavigationHelpers.ConvertPFDistanceToWorldDistance(range) + rangeHysteresisModifier;
+            float rangeToUse = NavigationHelpers.ConvertPFDistanceToRangeDistance(range);
             ABPath abPath = ABPath.Construct(_followerEntity.position, target);
 
-            EndingConditionProximity proximityCondition = new EndingConditionProximity(abPath, NavigationHelpers.ConvertPFDistanceToWorldDistance(range));
+            EndingConditionProximity proximityCondition = new EndingConditionProximity(abPath, NavigationHelpers.ConvertPFDistanceToRangeDistance(range));
             EndingConditionVisibility visibilityCondition = new EndingConditionVisibility(abPath);
 
             abPath.endingCondition = new EndingConditionAnd(abPath, proximityCondition, visibilityCondition);
-            _gridSeeker.StartPath(abPath);
+            _gridSeeker.StartPath(abPath, null);
             abPath.BlockUntilCalculated();
 
             return abPath;

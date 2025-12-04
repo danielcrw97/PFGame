@@ -6,10 +6,14 @@ namespace PFGame.Navigation
     {
         public static readonly int SpeedPerNode = 5;
 
-        public static float ConvertPFDistanceToWorldDistance(int distance)
+        public static float ConvertPFDistanceToRangeDistance(int distance)
         {
             float gridNodeSize = AstarPath.active.data.gridGraph.nodeSize;
-            return (distance / SpeedPerNode) * gridNodeSize;
+
+            // We apply this offset to account for being able to attack across diagonal nodes
+            // This only works once though - reaching diagonal across two spaces would take a PF distance of 15
+            float nodeOffset = gridNodeSize * 0.5f;
+            return ((distance / SpeedPerNode) * gridNodeSize) + nodeOffset;
         }
 
         public static int ConvertPFSpeedToNodeDistance(sbyte currentSpeed)

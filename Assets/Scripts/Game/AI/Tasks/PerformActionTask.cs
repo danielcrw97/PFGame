@@ -62,6 +62,11 @@ namespace PFGame.AI
                     QuitState();
                     return;
                 }
+
+                if (_taskParams.ActionContext.CalculatedPath != null)
+                {
+                    _baseTaskQueue.Add(new MoveDownPathTask(GetCharacter(), _taskParams.ActionContext.CalculatedPath));
+                }
             }
             else
             {

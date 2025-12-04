@@ -36,7 +36,7 @@ public struct ActionScoreParams
     public PFCharacter Source;
     public PFTarget Target;
     public ABPath PathForAction;
-    public sbyte TotalCost;
+    public byte TotalCost;
 }
 
 public abstract class ActionScoreConsideration

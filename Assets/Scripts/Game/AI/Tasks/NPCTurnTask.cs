@@ -58,7 +58,9 @@ namespace PFGame.AI
             if(_decisionHelper.HasFinished() && _calculatingBestAction)
             {
                 _calculatingBestAction = false;
-                Guid bestActionGuid = _decisionHelper.GetBestAction();
+
+                NPCDecisionOutput decisionOutput = _decisionHelper.GetDecisionOutput();
+                Guid bestActionGuid = decisionOutput.BestAction;
 
                 if(bestActionGuid == Guid.Empty)
                 {
@@ -70,13 +72,14 @@ namespace PFGame.AI
                 {
                     ActionGuid = bestActionGuid,
                     Source = _npcCharacter,
-                    MainTarget = _decisionHelper.GetBestTarget()
+                    MainTarget = decisionOutput.BestTarget,
+                    CalculatedPath = decisionOutput.ActionPath,
                 };
 
                 SetChildState(new PerformActionTask(_npcCharacter, new ActionTaskParams
                 {
                     ActionContext = actionContext,
-                    ActionCostOverride = _decisionHelper.GetActionCost()
+                    ActionCostOverride = decisionOutput.ActionCost
                 }));
             }
 

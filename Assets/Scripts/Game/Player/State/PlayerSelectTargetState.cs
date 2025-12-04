@@ -95,7 +95,7 @@ namespace PFGame.Player
             PFConditionContext conditionContext = new PFConditionContext
             {
                 Source = _params.SourceCharacter,
-                Target = targetCharacter
+                Target = new PFTarget(targetCharacter)
             };
 
             if(_actionData.TargetCondition != null && !_actionData.TargetCondition.Evaluate(conditionContext))

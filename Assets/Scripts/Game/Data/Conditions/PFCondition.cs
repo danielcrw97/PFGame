@@ -11,7 +11,7 @@ namespace PFGame.Data
     public struct PFConditionContext
     {
         public PFCharacter Source;
-        public PFCharacter Target;
+        public PFTarget Target;
     }
 
     public abstract class PFCondition

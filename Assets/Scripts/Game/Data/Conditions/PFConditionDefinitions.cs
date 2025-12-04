@@ -7,10 +7,10 @@ namespace PFGame.Data
     {
         public override bool Evaluate(PFConditionContext context)
         {
-            if (!context.Target)
+            if (!context.Target.CharacterTarget)
                 return false;
 
-            RelationshipComponent relationshipComponent = context.Target.GetComponent<RelationshipComponent>();
+            RelationshipComponent relationshipComponent = context.Target.CharacterTarget.GetComponent<RelationshipComponent>();
             if (!relationshipComponent)
                 return false;
 

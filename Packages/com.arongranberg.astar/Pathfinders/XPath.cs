@@ -131,14 +131,17 @@ namespace Pathfinding {
 
 	public class EndingConditionVisibility : ABPathEndingCondition
 	{
+		GridNode _endNode;
 
 		public EndingConditionVisibility(ABPath p) : base(p)
-		{ }
+		{
+			_endNode = (GridNode)AstarPath.active.GetNearest(abPath.originalEndPoint).node;
+		}
 
         public override bool TargetFound(GraphNode node, uint H, uint G)
         {
 			GridGraph gridGraph = AstarPath.active.data.gridGraph;
-			bool obstacleFound = gridGraph.Linecast((GridNode)node, (GridNode)abPath.endNode);
+			bool obstacleFound = gridGraph.Linecast((GridNode)node, _endNode);
 			return !obstacleFound;
         }
     }

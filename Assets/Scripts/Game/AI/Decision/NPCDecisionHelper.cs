@@ -10,19 +10,26 @@ using UnityEngine;
 
 namespace PFGame.AI
 {
+    public struct NPCDecisionOutput
+    {
+        public Guid BestAction;
+        public PFTarget BestTarget;
+        public byte ActionCost;
+        public ABPath ActionPath;
+    }
+
     public class NPCDecisionHelper
     {
         PFNPC _source;
         PFCombatComponent _combatComponent;
+        NavigationComponent _navComponent;
 
         byte _actionsRemaining;
 
         List<PFTarget> _actionTargets = new List<PFTarget>();
 
-        Guid _bestAction;
-        PFTarget _bestTarget;
-        byte _actionCost;
-        bool _finishedCalculation;
+        NPCDecisionOutput _decisionOutput;
+        bool _finishedCalculation = false;
 
         public NPCDecisionHelper(PFNPC source)
         {
@@ -38,9 +45,13 @@ namespace PFGame.AI
                 _actionsRemaining = _combatComponent.GetRemainingActions();
             }
 
-            _bestAction = Guid.Empty;
-            _bestTarget.Reset();
-            _actionCost = 0;
+            _source.TryGetComponent<NavigationComponent>(out _navComponent);
+
+            _decisionOutput.BestAction = Guid.Empty;
+            _decisionOutput.BestTarget.Reset();
+            _decisionOutput.ActionCost = 0;
+            _decisionOutput.ActionPath = null;
+
             _finishedCalculation = false;
 
         }
@@ -50,16 +61,13 @@ namespace PFGame.AI
             return _finishedCalculation;
         }
 
-        public byte GetActionCost()
-        {
-            return _actionCost;
-        }
-
         public async UniTaskVoid CalculateBestAction()
         {
             Reset();
 
             float highestScore = float.MinValue;
+
+            GraphNode nearestNode = AstarPath.active.GetNearest(_source.transform.position).node;
 
             foreach (Guid guid in _source.GetAvailableActions())
             {
@@ -75,12 +83,43 @@ namespace PFGame.AI
 
                 foreach(PFTarget target in _actionTargets)
                 {
-                    float newActionScore = ScoreActionForTarget(target, actionData);
+                    PFExpressionContext expressionContext = new PFExpressionContext
+                    {
+                        Character = _source
+                    };
+
+                    int range = actionData.RangeExpression != null ?
+                        actionData.RangeExpression.Evaluate(expressionContext) : actionData.RangeConstant;
+
+                    
+                    float worldRange = NavigationHelpers.ConvertPFDistanceToRangeDistance(range);
+
+                    byte totalActionCost = baseActionCost;
+
+                    ABPath navPath = _navComponent.CalculatePathWithinRangeAndLoS(target.GetPosition(), range);
+                    if(navPath.endNode == nearestNode)
+                    {
+                        navPath = null;
+                    }
+                    else
+                    {
+                        totalActionCost += NavigationHelpers.ConvertPathLengthToActionCost(navPath.GetTotalLength(), _source.GetCurrentSpeed());
+                    }
+
+                    if (totalActionCost > _actionsRemaining)
+                        continue;
+
+                    float newActionScore = ScoreActionForTarget(target, navPath, totalActionCost, actionData);
                     if (newActionScore > highestScore)
                     {
-                        _bestAction = guid;
-                        _bestTarget = target;
-                        _actionCost = baseActionCost;
+                        _decisionOutput = new NPCDecisionOutput
+                        {
+                            BestAction = guid,
+                            BestTarget = target,
+                            ActionCost = baseActionCost,
+                            ActionPath = navPath
+                        };
+
                         highestScore = newActionScore;
                     }
                 }
@@ -91,44 +130,20 @@ namespace PFGame.AI
             _finishedCalculation = true;
         }
 
-        public Guid GetBestAction()
+        public NPCDecisionOutput GetDecisionOutput()
         {
-            return _bestAction;
+            return _decisionOutput;
         }
 
-        public PFTarget GetBestTarget()
-        {
-            return _bestTarget;
-        }
-
-        public float ScoreActionForTarget(PFTarget target, in ActionData actionData)
-        {
-            PFExpressionContext expressionContext = new PFExpressionContext
-            {
-                Character = _source
-            };
-
-            const float rangeOffset = 0.05f;
-            int range = actionData.RangeExpression != null ? actionData.RangeExpression.Evaluate(expressionContext) : actionData.RangeConstant;
-            float worldRange = NavigationHelpers.ConvertPFDistanceToWorldDistance(range) + rangeOffset;
-
-            Vector3 targetPosition = target.GetPosition();
-
-            byte actionCost = actionData.ActionCost;
-
-            float sqrDistToTarget = (targetPosition - _source.transform.position).sqrMagnitude;
-            if(sqrDistToTarget > (worldRange * worldRange))
-            {
-                // Add to action cost for moving there
-            }
-
-            return 5.0f;
-        }
-
-        ActionScoreParams ConstructActionScoreParams()
+        public float ScoreActionForTarget(PFTarget target, ABPath path, byte totalCost, in ActionData actionData)
         {
             ActionScoreParams actionScoreParams = new ActionScoreParams();
-            return actionScoreParams;
+            actionScoreParams.Source = _source;
+            actionScoreParams.Target = target;
+            actionScoreParams.PathForAction = path;
+            actionScoreParams.TotalCost = totalCost;
+
+            return actionData.ActionScorer ? actionData.ActionScorer.ScoreActionForTarget(actionScoreParams) : 0.0f;
         }
 
         void CalculateValidTargetsForAction(in ActionData actionData)
@@ -161,7 +176,7 @@ namespace PFGame.AI
                 PFConditionContext conditionContext = new PFConditionContext
                 {
                     Source = _source,
-                    Target = potentialCharacter,
+                    Target = new PFTarget(potentialCharacter),
                 };
 
                 if (actionData.TargetCondition != null && !actionData.TargetCondition.Evaluate(conditionContext))

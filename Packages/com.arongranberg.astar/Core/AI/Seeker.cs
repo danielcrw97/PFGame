@@ -355,12 +355,6 @@ namespace Pathfinding {
 				#pragma warning disable 618
 				if (tmpPathCallback == null && pathCallback == null) {
 #if UNITY_EDITOR
-					// This checks for a common error that people make when they upgrade from an older version
-					// This will be removed in a future version to avoid the slight performance cost.
-					if (TryGetComponent<IAstarAI>(out var ai)) {
-						Debug.LogWarning("A path was calculated, but no callback was specified when calling StartPath. If you wanted a movement script to use this path, use <b>ai.SetPath</b> instead of calling StartPath on the Seeker directly. The path will be forwarded to the attached movement script, but this behavior will be removed in the future.", this);
-						ai.SetPath(p);
-					}
 #endif
 				} else {
 					// This will send the path to the callback (if any) specified when calling StartPath
