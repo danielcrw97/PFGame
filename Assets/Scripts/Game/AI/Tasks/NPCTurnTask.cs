@@ -1,8 +1,10 @@
 using Cysharp.Threading.Tasks;
+using NUnit.Framework;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
 using System;
+using System.Collections.Generic;
 
 namespace PFGame.AI
 {
@@ -70,17 +72,35 @@ namespace PFGame.AI
 
                 PFActionContext actionContext = new PFActionContext
                 {
-                    ActionGuid = bestActionGuid,
                     Source = _npcCharacter,
                     MainTarget = decisionOutput.BestTarget,
                     CalculatedPath = decisionOutput.ActionPath,
                 };
 
-                SetChildState(new PerformActionTask(_npcCharacter, new ActionTaskParams
+                if (decisionOutput.ActionPath != null)
                 {
-                    ActionContext = actionContext,
-                    ActionCostOverride = decisionOutput.ActionCost
-                }));
+                    // Perform two actions, striding first to a already calculated position
+                    // TODO not sure about allocating here - guess it's not the end of the world
+                    List<Guid> actionsToPerform = new List<Guid>(2);
+                    actionsToPerform.Add(PFConstants.s_StrideGuid);
+                    actionsToPerform.Add(decisionOutput.BestAction);
+
+                    SetChildState(new PerformMultiActionTask(_npcCharacter, new MultiActionTaskParams
+                    {
+                        ActionContext = actionContext,
+                        ActionsToPerform = actionsToPerform,
+                        TotalActionCost = decisionOutput.ActionCost
+                    }));
+                }
+                else
+                {
+                    SetChildState(new PerformActionTask(_npcCharacter, new ActionTaskParams
+                    {
+                        ActionGuid = bestActionGuid,
+                        ActionContext = actionContext,
+                        ActionCostOverride = decisionOutput.ActionCost
+                    }));
+                }
             }
 
             if(_childState == null && !_calculatingBestAction)

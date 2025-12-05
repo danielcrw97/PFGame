@@ -9,7 +9,6 @@ namespace PFGame.Data
 {
     public struct PFActionContext
     {
-        public Guid ActionGuid;
         public PFCharacter Source;
         public PFTarget MainTarget;
         public List<PFTarget> ExtraTargets;

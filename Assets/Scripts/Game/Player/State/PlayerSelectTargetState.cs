@@ -72,13 +72,13 @@ namespace PFGame.Player
                 {
                     PFActionContext actionContext = new PFActionContext
                     {
-                        ActionGuid = _params.ActionGuid,
                         Source = _params.SourceCharacter,
                         MainTarget = new PFTarget(targetCharacter)
                     };
 
                     ActionTaskParams taskParams = new ActionTaskParams
                     {
+                        ActionGuid = _params.ActionGuid,
                         ActionContext = actionContext,
                     };
 
@@ -104,12 +104,7 @@ namespace PFGame.Player
             }
 
             int actionRange = ActionHelpers.GetRangeForAction(_params.SourceCharacter, _actionData);
-
-            float gridNodeSize = AstarPath.active.data.gridGraph.nodeSize;
-            int numNodes = Mathf.RoundToInt(actionRange / NavigationHelpers.SpeedPerNode);
-
-            const float realDistOffset = 0.05f;
-            float maxRealDist = (gridNodeSize * numNodes) + realDistOffset;
+            float maxRealDist = NavigationHelpers.ConvertPFDistanceToRangeDistance(actionRange);
             if (targetCharacter.transform.position.GetXZDist(_params.SourceCharacter.transform.position) >= maxRealDist)
             {
                 return false;

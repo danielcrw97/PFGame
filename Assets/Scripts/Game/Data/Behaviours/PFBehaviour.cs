@@ -19,7 +19,7 @@ namespace PFGame.Data
     // Data driven behaviour for a PFCharacter
     public abstract class PFBehaviour
     {
-        public abstract BaseTask CreateTaskFromBehaviour(PFActionContext context);
+        public abstract BaseTask CreateTaskFromBehaviour(PFActionContext context, Guid actionGuid);
     }
 
     /*
@@ -35,7 +35,7 @@ namespace PFGame.Data
 
     public class PFBehaviourMoveToLocation : PFBehaviour
     {
-        public override BaseTask CreateTaskFromBehaviour(PFActionContext context)
+        public override BaseTask CreateTaskFromBehaviour(PFActionContext context, Guid actionGuid)
         {
             if(context.CalculatedPath != null)
             {
@@ -55,13 +55,13 @@ namespace PFGame.Data
         [ShowIf("IsNPCAttack")]
         public List<DamageRoll> BaseAttackDamages;
 
-        public override BaseTask CreateTaskFromBehaviour(PFActionContext context)
+        public override BaseTask CreateTaskFromBehaviour(PFActionContext context, Guid actionGuid)
         {
             if(context.MainTarget.CharacterTarget)
             {
                 WeaponAttackParams attackParams = new WeaponAttackParams
                 {
-                    ActionGuid = context.ActionGuid,
+                    ActionGuid = actionGuid,
                     Target = context.MainTarget.CharacterTarget,
                     AttackBonus = BaseAttackBonus,
                     AttackDamageRolls = BaseAttackDamages,

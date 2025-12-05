@@ -14,17 +14,17 @@ public class ActionScorer : SerializedScriptableObject
     public float ScoreActionForTarget(ActionScoreParams scoreParams)
     {
         float finalValue = 1.0f;
-        int numConsiderations = 0;
 
-        foreach(ActionScoreConsideration consideration in Considerations)
-        {
-            finalValue *= consideration.EvaluateScore(scoreParams);
-        }
-
+        int numConsiderations = Considerations.Count;
         if (numConsiderations == 0)
         {
             Debug.LogWarning(string.Format("ActionScorer::ScoreActionForTarget - Scorer %s has no considerations", this.name));
             return 0.0f;
+        }
+
+        foreach (ActionScoreConsideration consideration in Considerations)
+        {
+            finalValue *= consideration.EvaluateScore(scoreParams);
         }
 
         return Mathf.Pow(finalValue, 1.0f / numConsiderations);

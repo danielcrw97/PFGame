@@ -116,7 +116,7 @@ namespace PFGame.AI
                         {
                             BestAction = guid,
                             BestTarget = target,
-                            ActionCost = baseActionCost,
+                            ActionCost = totalActionCost,
                             ActionPath = navPath
                         };
 

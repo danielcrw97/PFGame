@@ -129,7 +129,8 @@ namespace PFGame.Character
 
             CalculateReachableNodes();
 
-            FinishedGridMovementEvent.Invoke();
+            if(FinishedGridMovementEvent != null)
+                FinishedGridMovementEvent.Invoke();
         }
 
         public void SetNavDestination(Vector3 destination, bool blockDestination = true)
@@ -162,11 +163,11 @@ namespace PFGame.Character
         {
             if(_snappedToGrid)
             {
-                return _gridPath.reachedDestination || !_gridPath.hasPath;
+                return _gridPath.reachedDestination || _gridPath.reachedEndOfPath || !_gridPath.hasPath;
             }
             else
             {
-                return _followerEntity.reachedDestination || !_followerEntity.hasPath;
+                return _followerEntity.reachedDestination || _followerEntity.reachedEndOfPath || !_followerEntity.hasPath;
             }
         }
 

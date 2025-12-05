@@ -1,6 +1,7 @@
 using PFGame.AI;
 using PFGame.Character;
 using PFGame.Combat;
+using PFGame.Data;
 using PFGame.Navigation;
 using PFGame.Party;
 using System;
@@ -20,7 +21,7 @@ namespace PFGame.Player
 
         PFCharacter _activeCharacter = null;
 
-        static readonly Guid s_StrideGuid = new Guid("a3047d1e-45b9-4e41-9b0a-cc7789ae18a9");
+        public static readonly Guid s_StrideGuid = new Guid("a3047d1e-45b9-4e41-9b0a-cc7789ae18a9");
 
         public override void OnEnter()
         {
@@ -143,7 +144,7 @@ namespace PFGame.Player
                     byte actionCost = NavigationHelpers.ConvertPathLengthToActionCost(pathLength, activeCharacter.GetCurrentSpeed());
 
                     ActionTaskParams strideTaskParams = new ActionTaskParams();
-                    strideTaskParams.ActionContext.ActionGuid = s_StrideGuid;
+                    strideTaskParams.ActionGuid = PFConstants.s_StrideGuid;
                     strideTaskParams.ActionContext.Source = activeCharacter;
                     strideTaskParams.ActionContext.MainTarget = new Data.PFTarget(hoveredPos);
                     strideTaskParams.ActionContext.CalculatedPath = _currentPath;

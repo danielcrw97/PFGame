@@ -93,7 +93,16 @@ MonoBehaviour:
       Entry: 3
       Data: 0
     - Name: TargetCondition
-      Entry: 6
+      Entry: 7
+      Data: 2|PFGame.Data.PFConditionNot, Assembly-CSharp
+    - Name: Condition
+      Entry: 7
+      Data: 3|PFGame.Data.PFConditionIsSelf, Assembly-CSharp
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: RangeConstant
       Entry: 3
@@ -103,14 +112,14 @@ MonoBehaviour:
       Data: 
     - Name: Behaviours
       Entry: 7
-      Data: 2|System.Collections.Generic.List`1[[PFGame.Data.PFBehaviour, Assembly-CSharp]],
+      Data: 4|System.Collections.Generic.List`1[[PFGame.Data.PFBehaviour, Assembly-CSharp]],
         mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 3|PFGame.Data.PFBehaviourPerformWeaponAttack, Assembly-CSharp
+      Data: 5|PFGame.Data.PFBehaviourPerformWeaponAttack, Assembly-CSharp
     - Name: IsNPCAttack
       Entry: 5
       Data: true
@@ -119,7 +128,7 @@ MonoBehaviour:
       Data: 10
     - Name: BaseAttackDamages
       Entry: 7
-      Data: 4|System.Collections.Generic.List`1[[PFGame.Health.DamageRoll, Assembly-CSharp]],
+      Data: 6|System.Collections.Generic.List`1[[PFGame.Health.DamageRoll, Assembly-CSharp]],
         mscorlib
     - Name: 
       Entry: 12
@@ -168,7 +177,7 @@ MonoBehaviour:
       Data: 0
     - Name: AnimationReference
       Entry: 7
-      Data: 5|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
+      Data: 7|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
         UnityEngine.AnimationModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 6
@@ -190,7 +199,7 @@ MonoBehaviour:
       Data: 
     - Name: ActionImage
       Entry: 7
-      Data: 6|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+      Data: 8|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 6

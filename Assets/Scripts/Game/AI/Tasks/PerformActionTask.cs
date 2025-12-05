@@ -11,8 +11,10 @@ namespace PFGame.AI
 {
     public struct ActionTaskParams
     {
+        public Guid ActionGuid;
         public PFActionContext ActionContext;
         public byte ActionCostOverride;
+        public bool MakeActionFree;
     }
 
     public class PerformActionTask : BaseTask
@@ -23,6 +25,8 @@ namespace PFGame.AI
         PFCombatComponent _combatComponent;
 
         List<BaseTask> _baseTaskQueue = new List<BaseTask>();
+
+        const float _actionTimeout = 10.0f;
 
         public PerformActionTask(PFCharacter character, ActionTaskParams taskParams) : base(character)
         {
@@ -38,17 +42,20 @@ namespace PFGame.AI
         {
             base.OnEnter();
 
-            if(!GuidManagerMap.ActionManager.TryGetGuidObject(_taskParams.ActionContext.ActionGuid, out _actionData))
+            if(!GuidManagerMap.ActionManager.TryGetGuidObject(_taskParams.ActionGuid, out _actionData))
             {
-                Debug.LogError(string.Format("PerformActionTask::OnEnter - Action data not found for guid {0}", _taskParams.ActionContext.ActionGuid.ToString()));
+                Debug.LogError(string.Format("PerformActionTask::OnEnter - Action data not found for guid {0}", _taskParams.ActionGuid.ToString()));
                 QuitState();
                 return;
             }
 
             if(GetCharacter().TryGetComponent<PFCombatComponent>(out _combatComponent))
             {
-                byte actionCost = CalculateActionCost();
-                _combatComponent.SpendActions(actionCost);
+                if(!_taskParams.MakeActionFree)
+                {
+                    byte actionCost = CalculateActionCost();
+                    _combatComponent.SpendActions(actionCost);
+                }
 
                 _combatComponent.OnStartAction(_actionData);
             }         
@@ -62,11 +69,6 @@ namespace PFGame.AI
                     QuitState();
                     return;
                 }
-
-                if (_taskParams.ActionContext.CalculatedPath != null)
-                {
-                    _baseTaskQueue.Add(new MoveDownPathTask(GetCharacter(), _taskParams.ActionContext.CalculatedPath));
-                }
             }
             else
             {
@@ -79,6 +81,12 @@ namespace PFGame.AI
         public override void Process()
         {
             base.Process();
+
+            if(_timeInState >= _actionTimeout)
+            {
+                QuitState();
+                return;
+            }
 
             // Once async action task is done, finish
             if (_baseTaskQueue.Count > 0 || _childState != null)
@@ -117,7 +125,7 @@ namespace PFGame.AI
             for(int i = behaviours.Count - 1; i >= 0; --i)
             {
                 PFBehaviour behaviour = behaviours[i];
-                BaseTask taskToQueue = behaviour.CreateTaskFromBehaviour(_taskParams.ActionContext);
+                BaseTask taskToQueue = behaviour.CreateTaskFromBehaviour(_taskParams.ActionContext, _taskParams.ActionGuid);
                 if(taskToQueue != null)
                 {
                     _baseTaskQueue.Add(taskToQueue);
