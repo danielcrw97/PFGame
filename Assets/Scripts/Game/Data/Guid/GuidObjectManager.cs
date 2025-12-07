@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class GuidObjectManager<T>
 {
+    // TODO dcrowe - Change to a contiguous structure like a native flat hash map? 
     public readonly Dictionary<Guid, T> GuidObjectMap = new Dictionary<Guid, T>();
 
     public void AddGuidObject(Guid guid, T guidObject)

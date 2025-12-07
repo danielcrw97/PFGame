@@ -1,16 +1,16 @@
 using UnityEngine;
+using UnityEngine.AI;
 using RPGCharacterAnims.Lookups;
 
 namespace RPGCharacterAnims
 {
     [RequireComponent(typeof(RPGCharacterController))]
-	[RequireComponent(typeof(RPGCharacterNavigationController))]
-	public class NPC : MonoBehaviour
+    public class NPC : MonoBehaviour
     {
+        [HideInInspector] public NavMeshAgent navMeshAgent;
         private RPGCharacterController rpgCharacterController;
         private RPGCharacterNavigationController rpgNavigationController;
         private Vector3 targetPosition;
-		public float followDistance = 3f;
 
 		void Awake()
 		{
@@ -20,9 +20,11 @@ namespace RPGCharacterAnims
 
 		private void Update()
 		{
-			targetPosition = rpgCharacterController.target.transform.position;
-			if (IsOutOfRange(transform.position, targetPosition))
-			{ rpgCharacterController.StartAction(HandlerTypes.Navigation, RandomOffset(targetPosition)); }
+			if (targetPosition != null) {
+				targetPosition = rpgCharacterController.target.transform.position;
+				if (IsOutOfRange(transform.position, targetPosition))
+				{ rpgCharacterController.StartAction(HandlerTypes.Navigation, RandomOffset(targetPosition)); }
+			}
 		}
 
 		private Vector3 RandomOffset(Vector3 position)
@@ -30,7 +32,7 @@ namespace RPGCharacterAnims
 
 		private bool IsOutOfRange(Vector3 npc, Vector3 player)
 		{
-			if (Vector3.Distance(npc, player) > followDistance) { return true; }
+			if (Vector3.Distance(npc, player) > 3f) { return true; }
 			else { return false; }
 		}
 	}

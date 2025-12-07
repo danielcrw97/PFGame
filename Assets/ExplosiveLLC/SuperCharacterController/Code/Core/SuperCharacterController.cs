@@ -20,6 +20,9 @@ public partial class SuperCharacterController:MonoBehaviour
 	private int fixedUpdatesPerSecond = 0;
 
 	[SerializeField]
+	private bool disableRaycasting = false;
+
+	[SerializeField]
 	private bool clampToMovingGround = true;
 
 	[SerializeField]
@@ -120,6 +123,8 @@ public partial class SuperCharacterController:MonoBehaviour
 		manualUpdateOnly = false;
 
 		gameObject.SendMessage("SuperStart", SendMessageOptions.DontRequireReceiver);
+
+		if (disableRaycasting) { currentGround.disableRaycasting = true; }
 	}
 
 	private void Update()
@@ -166,7 +171,8 @@ public partial class SuperCharacterController:MonoBehaviour
 	{
 		initialPosition = transform.position;
 
-		ProbeGround(1);
+		// Not Disabled Raycasting.
+		if (!disableRaycasting) { ProbeGround(1); }
 
 		transform.position += debugMove * deltaTime;
 
@@ -176,18 +182,22 @@ public partial class SuperCharacterController:MonoBehaviour
 
 		RecursivePushback(0, MaxPushbackIterations);
 
-		ProbeGround(2);
+		// Not Disabled Raycasting.
+		if (!disableRaycasting) {
+			ProbeGround(2);
 
-		if (slopeLimiting) { SlopeLimit(); }
+			if (slopeLimiting) { SlopeLimit(); }
 
-		ProbeGround(3);
+			ProbeGround(3);
 
-		if (clamping) { ClampToGround(); }
+			if (clamping) { ClampToGround(); }
 
-		bool isClamping = clamping || currentlyClampedTo != null;
-		Transform clampedTo = currentlyClampedTo != null ? currentlyClampedTo : currentGround.transform;
+			bool isClamping = clamping || currentlyClampedTo != null;
 
-		if (isClamping) { lastGroundPosition = clampedTo.position; }
+			Transform clampedTo = currentlyClampedTo != null ? currentlyClampedTo : currentGround.transform;
+
+			if (isClamping) { lastGroundPosition = clampedTo.position; }
+		}
 
 		if (debugGrounding) { currentGround.DebugGround(true, true, true, true, true); }
 

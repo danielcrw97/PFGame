@@ -42,6 +42,8 @@ public partial class SuperCharacterController
 		private const float groundingMaxPercentFromCenter = 0.85f;
 		private const float groundingMinPercentFromcenter = 0.50f;
 
+		public bool disableRaycasting = false;
+
 		/// <summary>
 		/// Scan the surface below us for ground. Follow up the initial scan with subsequent scans
 		/// designed to test what kind of surface we are standing above and handle different edge cases.
@@ -168,7 +170,10 @@ public partial class SuperCharacterController
 		}
 
 		public bool IsGrounded(bool currentlyGrounded, float distance)
-		{ return IsGrounded(currentlyGrounded, distance, out Vector3 n); }
+		{
+			if (disableRaycasting) { return true; }
+			else { return IsGrounded(currentlyGrounded, distance, out Vector3 n); }
+		}
 
 		public bool IsGrounded(bool currentlyGrounded, float distance, out Vector3 groundNormal)
 		{

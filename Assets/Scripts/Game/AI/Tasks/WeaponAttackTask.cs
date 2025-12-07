@@ -131,6 +131,10 @@ namespace PFGame.AI
 
             if(_hitResult >= CheckResult.Success)
             {
+                // TODO dcrowe - Check for any effects here!
+                // For example, imagine a two action attack that does an extra d6 of damage
+                // We'd do that here instead of the default effect - dealing weapon damage
+                // This is so we don't have to setup effects for every attack, but can still have special behaviours
                 if(_sourceHero)
                 {
                     DealRealWeaponDamage();

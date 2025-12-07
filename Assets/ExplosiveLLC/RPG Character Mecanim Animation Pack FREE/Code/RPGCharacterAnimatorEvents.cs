@@ -1,11 +1,11 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-[System.Serializable]
-public class AnimatorMoveEvent : UnityEvent<Vector3, Quaternion> { }
-
 namespace RPGCharacterAnims
 {
+	[System.Serializable]
+	public class AnimatorMoveEvent : UnityEvent<Vector3, Quaternion> { }
+
 	[HelpURL("https://docs.unity3d.com/Manual/script-AnimationWindowEvent.html")]
 
     public class RPGCharacterAnimatorEvents : MonoBehaviour
