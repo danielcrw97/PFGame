@@ -107,6 +107,9 @@ MonoBehaviour:
     - Name: Effect
       Entry: 7
       Data: 5|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
+    - Name: characterEnum
+      Entry: 3
+      Data: 1
     - Name: StatusGuid
       Entry: 7
       Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.StatusSO, Assembly-CSharp]],
@@ -166,6 +169,9 @@ MonoBehaviour:
     - Name: Effect
       Entry: 7
       Data: 7|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
+    - Name: characterEnum
+      Entry: 3
+      Data: 1
     - Name: StatusGuid
       Entry: 7
       Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.StatusSO, Assembly-CSharp]],

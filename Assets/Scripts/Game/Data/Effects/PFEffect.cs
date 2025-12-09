@@ -11,7 +11,14 @@ namespace PFGame.Data
 {
     public abstract class PFEffect
     {
+        public ContextualCharacterEnum characterEnum;
+
         public abstract void ApplyEffect(CheckContext context);
+
+        protected PFCharacter GetEffectCharacter(CheckContext context)
+        {
+            return characterEnum == ContextualCharacterEnum.Source ? context.Source : context.Target.CharacterTarget;
+        }
     }
 
     public class PFEffectDealDamage : PFEffect
@@ -47,7 +54,8 @@ namespace PFGame.Data
             if (StatusGuid.GetGuid() == Guid.Empty)
                 return;
 
-            if (!context.Target.CharacterTarget || !context.Target.CharacterTarget.TryGetComponent<PFStatusComponent>(out PFStatusComponent targetStatus))
+            PFCharacter character = GetEffectCharacter();
+            if (!character || !character.TryGetComponent<PFStatusComponent>(out PFStatusComponent targetStatus))
                 return;
 
             targetStatus.AddStatus(StatusGuid.GetGuid(), context.Source, Duration, Rank);
