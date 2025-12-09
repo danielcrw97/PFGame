@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
 
-[RequireComponent(typeof(PFCharacter))]
 public class PFTaskComponent : MonoBehaviour, ICharacterComponent
 {
     PFCharacter _characterComp;

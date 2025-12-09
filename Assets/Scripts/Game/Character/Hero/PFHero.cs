@@ -1,6 +1,8 @@
 using Cysharp.Threading.Tasks;
+using Data;
 using Library;
 using NUnit.Framework;
+using PFGame.Data;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -53,7 +55,7 @@ namespace PFGame.Character
             // TODO Right now just adding all actions to the action bar list
             // Should probably add class specific actions on free slots gained on level up
             const int actionBarListCap = 10;
-            foreach (Guid guid in _actionSet)
+            foreach (Guid guid in _availableActions)
             {
                 _actionBarList.Add(guid);
 
@@ -67,6 +69,13 @@ namespace PFGame.Character
             return _actionBarList;
         }
 
+        public override void PopulateActions()
+        {
+            base.PopulateActions();
+
+            AddSkillActions();
+        }
+
         public override sbyte CalculateProficiencyBonus(PFProficiency proficiency)
         {
             sbyte finalBonus = 0;
@@ -76,6 +85,29 @@ namespace PFGame.Character
             }
 
             return finalBonus;
+        }
+
+        public override void AddSkillActions()
+        {
+            base.AddSkillActions();
+
+            GlobalSkillActions globalSkillActions = GlobalSOManager.GetGlobalSO<GlobalSkillActions>();
+
+            foreach(var kvPair in globalSkillActions.SkillActions)
+            {
+                if (kvPair.Value == null)
+                    continue;
+
+                PFProficiencyRank profRank = PFProficiencyRank.Untrained;
+                _heroData.Proficiencies.TryGetValue(kvPair.Key, out profRank);
+                if (profRank == PFProficiencyRank.Untrained)
+                    continue;
+
+                foreach(var guidRef in kvPair.Value)
+                {
+                    AddAction(guidRef.GetGuid());
+                }
+            }
         }
 
         public sbyte GetAttributeModifier(AttributeScore abilityScore)

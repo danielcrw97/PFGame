@@ -1,7 +1,9 @@
 using PFGame.Character;
+using PFGame.Combat;
 using PFGame.Data;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace PFGame.Status
@@ -18,6 +20,47 @@ namespace PFGame.Status
     public class PFStatusComponent : MonoBehaviour
     {
         List<Status> _statuses = new List<Status>();
+        HashSet<Guid> _existingStatuses = new HashSet<Guid>();
+
+        PFCombatComponent _combatComponent;
+
+        void Awake()
+        {
+            _combatComponent = GetComponent<PFCombatComponent>();
+
+            _combatComponent.TurnEndEvent += OnTurnEnded;
+        }
+
+        void OnDestroy()
+        {
+            if(_combatComponent)
+            {
+                _combatComponent.TurnEndEvent -= OnTurnEnded;
+            }
+        }
+
+        public void RemoveStatus(Guid statusGuid)
+        {
+            if (!_existingStatuses.Contains(statusGuid))
+                return;
+
+            int removeIndex = -1;
+            int currentIndex = 0;
+            foreach(Status status in _statuses)
+            {              
+                if(status.StatusGuid == statusGuid)
+                {
+                    removeIndex = currentIndex;
+                }
+
+                currentIndex++;
+            }
+
+            if(removeIndex >= 0)
+            {
+                _statuses.RemoveAt(removeIndex);
+            }
+        }
 
         public void AddStatus(Guid statusGuid, PFCharacter source, PFDuration duration, byte rank = 1)
         {
@@ -28,12 +71,15 @@ namespace PFGame.Status
             }
 
             int existingStatusIndex = -1;
-            for(int i = 0; i < _statuses.Count; ++i)
+            if(_existingStatuses.Contains(statusGuid))
             {
-                Status status = _statuses[i];
-                if(status.StatusGuid == statusGuid)
+                for (int i = 0; i < _statuses.Count; ++i)
                 {
-                    existingStatusIndex = i;
+                    Status status = _statuses[i];
+                    if (status.StatusGuid == statusGuid)
+                    {
+                        existingStatusIndex = i;
+                    }
                 }
             }
 
@@ -63,6 +109,35 @@ namespace PFGame.Status
                     Source = source,
                     StatusRank = rank
                 });
+
+                _existingStatuses.Add(statusGuid);
+            }
+        }
+
+        void OnTurnEnded()
+        {
+            for(int i = 0; i < _statuses.Count; ++i)
+            {
+                Status status = _statuses[i];
+
+                if (!status.StatusData.Flags.HasFlag(StatusFlags.IsRanked))
+                    continue;
+
+                if (!status.StatusData.Flags.HasFlag(StatusFlags.ReduceRankOnEndOfTurn))
+                    continue;
+
+                Status newStatus = status;
+                newStatus.StatusRank -= 1;
+
+                if(newStatus.StatusRank == 0)
+                {
+                    RemoveStatus(newStatus.StatusGuid);
+                }
+                else
+                {
+                    _statuses[i] = newStatus;
+                }
+                
             }
         }
     }

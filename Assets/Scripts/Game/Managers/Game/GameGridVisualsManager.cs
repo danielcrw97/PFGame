@@ -129,6 +129,7 @@ namespace PFGame.Combat
 
             filter.mesh = visualMesh;
 
+            _moveableAreaVisualisation.gameObject.SetActive(true);
             _moveableAreaVisualisation.highlighted = true;
             _movableNodesRowInfo.Clear();
         }
@@ -183,6 +184,7 @@ namespace PFGame.Combat
             _moveableAreaVisualisation.ignoreObjectVisibility = true;
             _moveableAreaVisualisation.ProfileLoad(highlightSettings.MovableAreaVisuals);
             _moveableAreaVisualisation.highlighted = false;
+            _moveableAreaVisualisation.gameObject.SetActive(false);
         }
 
         // Generates the minimum and maximum node for each row we want to visualise

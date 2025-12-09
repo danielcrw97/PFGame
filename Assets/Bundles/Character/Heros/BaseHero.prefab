@@ -63,6 +63,39 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1782330879050589405}
   m_SourcePrefab: {fileID: 100100000, guid: 9f22ce6fcc0fd7147b8233bbffdc68c1, type: 3}
+--- !u!114 &318102271838282629 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2685013664901916915, guid: 9f22ce6fcc0fd7147b8233bbffdc68c1, type: 3}
+  m_PrefabInstance: {fileID: 2389500345205525366}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7463397130467769696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91def4196a739e8418131f4f2bf80e6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1253268020654239742 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3480637616340460680, guid: 9f22ce6fcc0fd7147b8233bbffdc68c1, type: 3}
+  m_PrefabInstance: {fileID: 2389500345205525366}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7463397130467769696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40d88ea1ee952e54b9eaf84516d79516, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4135741229263479513 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1750826423155288495, guid: 9f22ce6fcc0fd7147b8233bbffdc68c1, type: 3}
+  m_PrefabInstance: {fileID: 2389500345205525366}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7463397130467769696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b44defc56a052740b3cba5487830c8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7463397130467769696 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5096497815871649302, guid: 9f22ce6fcc0fd7147b8233bbffdc68c1, type: 3}
@@ -80,6 +113,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50a4f1e9d3cd0df4eb2eb53feb591750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _combatComponent: {fileID: 4135741229263479513}
+  _navigationComponent: {fileID: 8057294188750629340}
+  _taskComponent: {fileID: 7929678947567679395}
+  _relationshipComponent: {fileID: 318102271838282629}
+  _highlightController: {fileID: 1253268020654239742}
   HeroInitData: {fileID: 0}
 --- !u!114 &1782330879050589405
 MonoBehaviour:
@@ -91,5 +129,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0b5a592c390928488409e82e8267e49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7929678947567679395 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5702354386757106901, guid: 9f22ce6fcc0fd7147b8233bbffdc68c1, type: 3}
+  m_PrefabInstance: {fileID: 2389500345205525366}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7463397130467769696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32e139aef3177fb4caebb64278359f4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8057294188750629340 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5690429552798130858, guid: 9f22ce6fcc0fd7147b8233bbffdc68c1, type: 3}
+  m_PrefabInstance: {fileID: 2389500345205525366}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7463397130467769696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2166a4a9e913df944a3b2b160b5c1499, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

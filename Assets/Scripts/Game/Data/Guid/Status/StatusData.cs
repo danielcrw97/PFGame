@@ -15,7 +15,7 @@ namespace PFGame.Data
     public struct StatusData
     {
         public LocalizedString Name;
-        public bool IsRankedStatus;
+        public StatusFlags Flags;
         public List<PFModifier> Modifiers;
         public List<Guid> AddedActions;
     }

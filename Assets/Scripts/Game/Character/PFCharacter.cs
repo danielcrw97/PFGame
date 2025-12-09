@@ -126,6 +126,11 @@ namespace PFGame.Character
             }
         }
 
+        public virtual void AddSkillActions()
+        {
+
+        }
+
         public List<Guid> GetAvailableActions()
         {
             return _availableActions;

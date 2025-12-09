@@ -18,7 +18,6 @@ GameObject:
   - component: {fileID: 2796023063009809195}
   - component: {fileID: 1750826423155288495}
   - component: {fileID: 4986632407651204409}
-  - component: {fileID: 8624123259516366759}
   - component: {fileID: 5702354386757106901}
   - component: {fileID: 2685013664901916915}
   - component: {fileID: 3480637616340460680}
@@ -272,23 +271,6 @@ MonoBehaviour:
   slowWhenNotFacingTarget: 1
   preventMovingBackwards: 0
   constrainInsideGraph: 1
---- !u!114 &8624123259516366759
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5096497815871649302}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a6ccc0dbaed8fd469f3992b10425bae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _combatComponent: {fileID: 1750826423155288495}
-  _navigationComponent: {fileID: 5690429552798130858}
-  _taskComponent: {fileID: 5702354386757106901}
-  _relationshipComponent: {fileID: 2685013664901916915}
-  _highlightController: {fileID: 3480637616340460680}
 --- !u!114 &5702354386757106901
 MonoBehaviour:
   m_ObjectHideFlags: 0

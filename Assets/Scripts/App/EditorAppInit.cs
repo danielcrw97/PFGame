@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Brightrock.Game
+namespace App
 {
 #if UNITY_EDITOR
     public static class EditorAppInit

@@ -282,20 +282,21 @@ MonoBehaviour:
       Data: 10|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
-      Entry: 6
-      Data: 
+      Entry: 1
+      Data: bd6261da97e17504f940c84f65297a3d
     - Name: m_SubObjectName
-      Entry: 6
-      Data: 
+      Entry: 1
+      Data: ICON_FantasyWarrior_Status_Dead01_Clean
     - Name: m_SubObjectType
-      Entry: 6
-      Data: 
+      Entry: 1
+      Data: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null
     - Name: m_SubObjectGUID
-      Entry: 6
+      Entry: 1
       Data: 
     - Name: m_EditorAssetChanged
       Entry: 5
-      Data: false
+      Data: true
     - Name: 
       Entry: 8
       Data: 
