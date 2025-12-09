@@ -58,6 +58,9 @@ namespace PFGame.Combat
         {
             CalculateInitialActions();
 
+            // Reset MAP
+            _mapLevel = MAPLevel.None;
+
             if(TurnStartEvent != null)
             {
                 TurnStartEvent.Invoke();

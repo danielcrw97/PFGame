@@ -6,5 +6,5 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "GlobalDefaultActions", menuName = "Scriptable Objects/GlobalSO/GlobalDefaultActions")]
 public class GlobalDefaultActions : GlobalScriptableObject
 {
-    public List<ActionSO> DefaultActions;
+    public List<GuidObjectRef<ActionSO>> DefaultActions;
 }

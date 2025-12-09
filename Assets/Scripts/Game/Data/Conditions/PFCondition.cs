@@ -8,14 +8,8 @@ using UnityEngine;
 
 namespace PFGame.Data
 {
-    public struct PFConditionContext
-    {
-        public PFCharacter Source;
-        public PFTarget Target;
-    }
-
     public abstract class PFCondition
     {
-        public abstract bool Evaluate(PFConditionContext context); 
+        public abstract bool Evaluate(CheckContext context); 
     }
 }

@@ -25,7 +25,12 @@ namespace PFGame.Data
     {
         None = 0,
         Attack = 1 << 1,
-        Strike = 1 << 2
+        Strike = 1 << 2,
+        Auditory = 1 << 3,
+        Concentrate = 1 << 4,
+        Emotion = 1 << 5,
+        Fear = 1 << 6,
+        Mental = 1 << 7,
     }
 
     [System.Flags]

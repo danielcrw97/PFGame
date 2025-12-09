@@ -13,6 +13,7 @@ namespace PFGame.AI
         MoveDownPath,
         NPCTaskTurn,
         PerformMultiAction,
+        Ability
     }
 
     public abstract class BaseTask : FSMTimedState

@@ -24,7 +24,7 @@ public class PFNPC : PFCharacter
         {
             foreach (var guidRef in NPCInitData.Actions)
             {
-                _availableActions.Add(guidRef.GetSGuid().SysGuid);
+                AddAction(guidRef.GetGuid());
             }
         }
     }

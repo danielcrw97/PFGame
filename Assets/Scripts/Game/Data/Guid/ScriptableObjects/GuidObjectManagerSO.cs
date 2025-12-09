@@ -3,7 +3,14 @@ using Sirenix.OdinInspector;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class GuidObjectManagerSO<T> : ScriptableObject, ISerializationCallbackReceiver where T : GuidObjectSO
+public abstract class GuidObjectManagerBase : SerializedScriptableObject
+{
+    public abstract void LoadGuidObjects();
+
+    public abstract void ReloadObjects();
+}
+
+public abstract class GuidObjectManagerSO<T> : GuidObjectManagerBase, ISerializationCallbackReceiver where T : GuidObjectSO
 {
     public List<T> SerializableObjects;
 
@@ -15,7 +22,7 @@ public abstract class GuidObjectManagerSO<T> : ScriptableObject, ISerializationC
     {
     }
 
-    public void LoadGuidObjects()
+    public override void LoadGuidObjects()
     {
         if(Application.isPlaying)
         {
@@ -27,8 +34,8 @@ public abstract class GuidObjectManagerSO<T> : ScriptableObject, ISerializationC
     }
 
 #if UNITY_EDITOR
-    [Button("Reload Guid Objects")]
-    public void ReloadObjects()
+    [Button("Reload Guid Manager")]
+    public override void ReloadObjects()
     {
         SerializableObjects.Clear();
 

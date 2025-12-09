@@ -173,7 +173,7 @@ namespace PFGame.AI
                 if (!potentialCharacter)
                     continue;
 
-                PFConditionContext conditionContext = new PFConditionContext
+                CheckContext conditionContext = new CheckContext
                 {
                     Source = _source,
                     Target = new PFTarget(potentialCharacter),

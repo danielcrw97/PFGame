@@ -44,7 +44,7 @@ namespace PFGame.Party
                     Unity.Assertions.Assert.IsNotNull(AstarPath.active, string.Format("GamePartyManager::OnLoadLevel - Null AStarPath, scene {0} needs AStar graph set up.", levelData.name));
                     Vector3 modifiedPos = (Vector3)AstarPath.active.GetNearest(desiredSpawnPos).position;
 
-                    heroComp.SetPosition(modifiedPos);
+                    heroComp.NavigationComponent.Teleport(modifiedPos);
                     heroComp.transform.rotation = Quaternion.LookRotation(levelData.SpawnFacingDir, Vector3.up);
 
                     PFPartyMember partyComp = heroObject.AddComponent<PFPartyMember>();

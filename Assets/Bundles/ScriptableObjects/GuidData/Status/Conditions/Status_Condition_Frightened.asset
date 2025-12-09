@@ -33,6 +33,12 @@ MonoBehaviour:
     - Name: StatusData
       Entry: 7
       Data: PFGame.Data.StatusData, Assembly-CSharp
+    - Name: Name
+      Entry: 6
+      Data: 
+    - Name: IsRankedStatus
+      Entry: 5
+      Data: false
     - Name: Modifiers
       Entry: 7
       Data: 0|System.Collections.Generic.List`1[[PFGame.PFModifier, Assembly-CSharp]],

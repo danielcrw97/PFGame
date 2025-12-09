@@ -1,6 +1,7 @@
+using Sirenix.OdinInspector;
 using UnityEngine;
 
-public class GlobalScriptableObject : ScriptableObject
+public class GlobalScriptableObject : SerializedScriptableObject
 {
     public string Name;
 }

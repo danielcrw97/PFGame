@@ -21,6 +21,39 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: CharacterData
+      Entry: 7
+      Data: PFGame.Character.PFCharacterData, Assembly-CSharp
+    - Name: Name
+      Entry: 6
+      Data: 
+    - Name: Level
+      Entry: 3
+      Data: 2
+    - Name: Speed
+      Entry: 3
+      Data: 25
+    - Name: Perception
+      Entry: 3
+      Data: 3
+    - Name: FortSave
+      Entry: 3
+      Data: 3
+    - Name: ReflexSave
+      Entry: 3
+      Data: 3
+    - Name: WillSave
+      Entry: 3
+      Data: 3
+    - Name: ArmorClass
+      Entry: 3
+      Data: 13
+    - Name: BaseHP
+      Entry: 3
+      Data: 10
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: Actions
       Entry: 7
       Data: 0|System.Collections.Generic.List`1[[PFGame.Data.GuidObjectRef`1[[PFGame.Data.ActionSO,
@@ -50,25 +83,4 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  CharacterData:
-    Name:
-      m_TableReference:
-        m_TableCollectionName: 
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    Level: 2
-    Speed: 25
-    Perception: 3
-    FortSave: 3
-    ReflexSave: 3
-    WillSave: 3
-    ArmorClass: 13
-    BaseHP: 15
   InitialPartyAttitude: 0
-  references:
-    version: 2
-    RefIds: []

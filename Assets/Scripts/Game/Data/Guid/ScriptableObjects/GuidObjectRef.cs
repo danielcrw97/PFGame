@@ -1,5 +1,6 @@
 ﻿using Library;
 using Sirenix.OdinInspector;
+using System;
 using UnityEditor;
 using UnityEngine;
 
@@ -13,6 +14,11 @@ namespace PFGame.Data
         public SGuid GetSGuid()
         {
             return SysGuid;
+        }
+
+        public Guid GetGuid()
+        {
+            return SysGuid.SysGuid;
         }
 
         // Not serialized, just for display

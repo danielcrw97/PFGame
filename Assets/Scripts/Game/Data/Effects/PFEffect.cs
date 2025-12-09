@@ -1,5 +1,6 @@
 ﻿using PFGame.Character;
 using PFGame.Dice;
+using PFGame.Status;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,15 +9,9 @@ using System.Threading.Tasks;
 
 namespace PFGame.Data
 {
-    public struct EffectContext
-    {
-        public PFCharacter Target;
-        public PFCharacter Source;
-    }
-
     public abstract class PFEffect
     {
-        public abstract void ApplyEffect(EffectContext context);
+        public abstract void ApplyEffect(CheckContext context);
     }
 
     public class PFEffectDealDamage : PFEffect
@@ -25,7 +20,7 @@ namespace PFGame.Data
         public byte NumDice;
         public int StaticDamageAmount;
 
-        public override void ApplyEffect(EffectContext context)
+        public override void ApplyEffect(CheckContext context)
         {
             
         }
@@ -35,9 +30,27 @@ namespace PFGame.Data
     {
         public byte NumExtraDamageDice;
 
-        public override void ApplyEffect(EffectContext context)
+        public override void ApplyEffect(CheckContext context)
         {
 
+        }
+    }
+
+    public class PFEffectApplyStatus : PFEffect
+    {
+        public GuidObjectRef<StatusSO> StatusGuid;
+        public PFDuration Duration;
+        public byte Rank;
+
+        public override void ApplyEffect(CheckContext context)
+        {
+            if (StatusGuid.GetGuid() == Guid.Empty)
+                return;
+
+            if (!context.Target.CharacterTarget || !context.Target.CharacterTarget.TryGetComponent<PFStatusComponent>(out PFStatusComponent targetStatus))
+                return;
+
+            targetStatus.AddStatus(StatusGuid.GetGuid(), context.Source, Duration, Rank);
         }
     }
 }

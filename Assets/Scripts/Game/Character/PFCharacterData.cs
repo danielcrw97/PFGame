@@ -7,7 +7,6 @@ using UnityEngine.Localization;
 
 namespace PFGame.Character
 {
-    [Serializable]
     public struct PFCharacterData
     {
         public LocalizedString Name;

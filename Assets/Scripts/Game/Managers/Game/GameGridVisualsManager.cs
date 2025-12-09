@@ -28,7 +28,9 @@ namespace PFGame.Combat
             InitMovableAreaVisuals();
 
             GlobalHighlightSettings highlightSettings = GlobalSOManager.GetGlobalSO<GlobalHighlightSettings>();
+
             _moveTargetVisuals = GameObject.Instantiate(highlightSettings.GridMoveTargetPrefab.LoadAssetAsync().WaitForCompletion()).GetComponent<HighlightEffect>();
+            _moveTargetVisuals.highlighted = false;
             Unity.Assertions.Assert.IsNotNull(_moveTargetVisuals, "GameGridVisualsManager::OnLoadLevel - Could not create highlight effect for move target.");
 
             return UniTask.CompletedTask;
@@ -51,7 +53,7 @@ namespace PFGame.Combat
             _moveTargetNode = null;
             if(_moveTargetVisuals)
             {
-                GameObject.Destroy(_moveTargetVisuals);
+                GameObject.Destroy(_moveTargetVisuals.gameObject);
             }
         }
 
@@ -127,16 +129,13 @@ namespace PFGame.Combat
 
             filter.mesh = visualMesh;
 
-            _moveableAreaVisualisation.gameObject.SetActive(true);
+            _moveableAreaVisualisation.highlighted = true;
             _movableNodesRowInfo.Clear();
         }
 
         public void ClearMovableAreaVisuals()
         {
-            if (_moveableAreaVisualisation)
-            {
-                _moveableAreaVisualisation.gameObject.SetActive(false);
-            }
+            _moveableAreaVisualisation.highlighted = false;
 
             MeshFilter filter = _moveableAreaVisualisation.GetComponent<MeshFilter>();
             if(filter.mesh)
@@ -153,10 +152,7 @@ namespace PFGame.Combat
 
             _moveTargetNode = node;
 
-            if(!_moveTargetVisuals.gameObject.activeSelf)
-            {
-                _moveTargetVisuals.gameObject.SetActive(true);
-            }
+            _moveTargetVisuals.highlighted = true;
 
             const float upOffset = 0.5f;
             _moveTargetVisuals.transform.position = (Vector3)node.position + (Vector3.up * upOffset);
@@ -166,10 +162,7 @@ namespace PFGame.Combat
         {
             _moveTargetNode = null;
 
-            if(_moveTargetVisuals.gameObject.activeSelf)
-            {
-                _moveTargetVisuals.gameObject.SetActive(false);
-            }
+            _moveTargetVisuals.highlighted = false;
         }
 
         void InitMovableAreaVisuals()
@@ -189,8 +182,7 @@ namespace PFGame.Combat
             _moveableAreaVisualisation = movableAreaVisuals.AddComponent<HighlightEffect>();
             _moveableAreaVisualisation.ignoreObjectVisibility = true;
             _moveableAreaVisualisation.ProfileLoad(highlightSettings.MovableAreaVisuals);
-            _moveableAreaVisualisation.highlighted = true;
-            _moveableAreaVisualisation.gameObject.SetActive(false);
+            _moveableAreaVisualisation.highlighted = false;
         }
 
         // Generates the minimum and maximum node for each row we want to visualise

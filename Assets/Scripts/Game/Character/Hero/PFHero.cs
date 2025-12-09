@@ -16,16 +16,6 @@ namespace PFGame.Character
         Legendary = 8,
     }
 
-    public enum PFProficiency : sbyte
-    {
-        SimpleWeapons,
-        MartialWeapons,
-        AdvancedWeapons,
-        Fortitude,
-        Reflex,
-        Will,
-    }
-
     public enum AttributeScore
     {
         Strength,
@@ -77,7 +67,7 @@ namespace PFGame.Character
             return _actionBarList;
         }
 
-        public sbyte CalculateProficiencyBonus(PFProficiency proficiency)
+        public override sbyte CalculateProficiencyBonus(PFProficiency proficiency)
         {
             sbyte finalBonus = 0;
             if(_heroData.Proficiencies.TryGetValue(proficiency, out PFProficiencyRank rank))

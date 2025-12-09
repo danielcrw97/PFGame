@@ -183,6 +183,18 @@ namespace PFGame.Character
             }
         }
 
+        public void Teleport(Vector3 destination)
+        {
+            if(_snappedToGrid)
+            {
+                _gridPath.Teleport(destination, true);
+            }
+            else
+            {
+                _followerEntity.Teleport(destination, true);
+            }
+        }
+
         public int GetActionCostToGetWithinRange(Vector3 target, int range)
         {
             ABPath quickestPath = CalculatePathWithinRangeAndLoS(target, range);

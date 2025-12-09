@@ -21,6 +21,39 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
+    - Name: CharacterData
+      Entry: 7
+      Data: PFGame.Character.PFCharacterData, Assembly-CSharp
+    - Name: Name
+      Entry: 6
+      Data: 
+    - Name: Level
+      Entry: 3
+      Data: 1
+    - Name: Speed
+      Entry: 3
+      Data: 25
+    - Name: Perception
+      Entry: 3
+      Data: 0
+    - Name: FortSave
+      Entry: 3
+      Data: 0
+    - Name: ReflexSave
+      Entry: 3
+      Data: 0
+    - Name: WillSave
+      Entry: 3
+      Data: 0
+    - Name: ArmorClass
+      Entry: 3
+      Data: 16
+    - Name: BaseHP
+      Entry: 3
+      Data: 14
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: HeroData
       Entry: 7
       Data: PFGame.Character.PFHeroData, Assembly-CSharp
@@ -47,7 +80,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 2
+      Data: 3
     - Name: 
       Entry: 7
       Data: 
@@ -65,7 +98,19 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 3
-      Data: 0
+      Data: 2
+    - Name: $v
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 14
     - Name: $v
       Entry: 3
       Data: 2
@@ -127,13 +172,3 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-  CharacterData:
-    Name: Apollo
-    Level: 1
-    Speed: 25
-    Perception: 0
-    FortSave: 0
-    ReflexSave: 0
-    WillSave: 0
-    ArmorClass: 0
-    BaseHP: 10

@@ -1,3 +1,4 @@
+using PFGame.Serialization;
 using PFGame.VFX;
 using UnityEngine;
 
@@ -12,24 +13,10 @@ namespace PFGame.Character
         Member
     }
 
-    public class RelationshipComponent : MonoBehaviour
+    public class RelationshipComponent : MonoBehaviour, IDynamicallyLoadedCharacter
     {
         HighlightController _highlightController;
         PartyRelationship _relationship;
-
-        void Awake()
-        {
-            TryGetComponent<HighlightController>(out _highlightController);
-
-            if (TryGetComponent<PFHero>(out PFHero hero))
-            {
-                SetRelationship(PartyRelationship.Member);
-            }
-            else
-            {
-                SetRelationship(PartyRelationship.Enemy);
-            }
-        }
 
         public PartyRelationship GetPartyRelationship()
         {
@@ -44,6 +31,20 @@ namespace PFGame.Character
             }
 
             _relationship = relationship;
+        }
+
+        public void OnFinishedLoad()
+        {
+            TryGetComponent<HighlightController>(out _highlightController);
+
+            if (TryGetComponent<PFHero>(out PFHero hero))
+            {
+                SetRelationship(PartyRelationship.Member);
+            }
+            else
+            {
+                SetRelationship(PartyRelationship.Enemy);
+            }
         }
     }
 }

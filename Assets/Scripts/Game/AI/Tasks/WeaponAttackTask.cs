@@ -1,5 +1,6 @@
 ﻿using PFGame.Animation;
 using PFGame.Character;
+using PFGame.Data;
 using PFGame.Dice;
 using PFGame.Equipment;
 using PFGame.Health;
@@ -22,9 +23,12 @@ namespace PFGame.AI
         public List<DamageRoll> AttackDamageRolls;
         public bool IsRHAttack;
     }
+
     public class WeaponAttackTask : BaseTask
     {
         static readonly float _taskTimeout = 5.0f;
+
+        ActionData _actionData;
 
         WeaponAttackParams _params;
         WeaponData _weaponData;
@@ -60,6 +64,8 @@ namespace PFGame.AI
 
             sourceChar.TryGetComponent<NavigationComponent>(out _navComponent);
 
+            GuidManagerMap.ActionManager.TryGetGuidObject(_params.ActionGuid, out _actionData);
+
             _animator.TriggerWeaponAttack(true);
 
             if(sourceChar is PFHero)
@@ -80,7 +86,7 @@ namespace PFGame.AI
             }
             else
             {
-                _hitResult = Combat.CombatHelpers.PerformAttackRoll(_sourceHero, _params.Target, _params.AttackBonus);
+                _hitResult = Combat.CombatHelpers.PerformAttackRoll(sourceChar, _params.Target, _params.AttackBonus, _actionData.WeaponTraits);
             }
         }
 

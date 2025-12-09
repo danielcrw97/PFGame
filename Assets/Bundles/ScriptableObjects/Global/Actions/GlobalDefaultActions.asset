@@ -12,6 +12,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07b2fc591a3011248a76ec39772b1292, type: 3}
   m_Name: GlobalDefaultActions
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: DefaultActions
+      Entry: 7
+      Data: 0|System.Collections.Generic.List`1[[PFGame.Data.GuidObjectRef`1[[PFGame.Data.ActionSO,
+        Assembly-CSharp]], Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.ActionSO, Assembly-CSharp]],
+        Assembly-CSharp
+    - Name: SysGuid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: 7e20f55905ea4a43b4c26b99e42a1bad
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   Name: 
-  DefaultActions:
-  - {fileID: 11400000, guid: 7ba02365d73d4e542902785f684914df, type: 2}

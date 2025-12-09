@@ -16,57 +16,79 @@ using static Pathfinding.BlockManager;
 
 namespace PFGame.Character
 {
+    public enum PFProficiency : sbyte
+    {
+        None,
+        SimpleWeapons,
+        MartialWeapons,
+        AdvancedWeapons,
+        Fortitude,
+        Reflex,
+        Will,
+        Spell,
+        Acrobatics,
+        Arcana,
+        Athletics,
+        Crafting,
+        Deception,
+        Diplomacy,
+        Intimidation,
+        Medicine,
+        Nature,
+        Occultism,
+        Performance,
+        Religion,
+        Society,
+        Stealth,
+        Survival,
+        Thievery
+    }
+
     public class PFCharacter : MonoBehaviour
     {
-        [SerializeField, HideInInspector]
+        [SerializeField, HideInPlayMode]
         PFCombatComponent _combatComponent;
 
-        [SerializeField, HideInInspector]
+        [SerializeField, HideInPlayMode]
         NavigationComponent _navigationComponent;
 
-        [SerializeField, HideInInspector]
+        [SerializeField, HideInPlayMode]
         PFTaskComponent _taskComponent;
+
+        [SerializeField, HideInPlayMode]
+        RelationshipComponent _relationshipComponent;
+
+        [SerializeField, HideInPlayMode]
+        HighlightController _highlightController;
 
         public PFCombatComponent CombatComponent { get { return _combatComponent; }}
         public NavigationComponent NavigationComponent { get { return _navigationComponent; }}
         public PFTaskComponent TaskComponent { get {return _taskComponent; }}
 
-        FollowerEntity _navComp;
+        public RelationshipComponent RelationshipComponent {  get {  return _relationshipComponent; }}
+
+        public HighlightController HighlightController { get { return _highlightController; }}
+
         bool _isHero;
 
         protected PFCharacterData _characterData;
-        protected HashSet<Guid> _actionSet = new HashSet<Guid>();
 
+        protected HashSet<Guid> _actionSet = new HashSet<Guid>();
         protected List<Guid> _availableActions = new List<Guid>();
 
         List<ICharacterComponent> _characterComponents = new List<ICharacterComponent>(8);
 
         protected virtual void Awake()
         {
-            _navComp = GetComponent<FollowerEntity>();
-
-            // Components all characters need - for high detail anyway, might be able to remove some of these for 'low lod'
-            gameObject.AddComponent<HighlightController>();
-            _taskComponent = gameObject.AddComponent<PFTaskComponent>();
-            gameObject.AddComponent<RelationshipComponent>();
-
-            BlockManager blockManager = GameObject.FindFirstObjectByType<BlockManager>();
-            _navComp.pathfindingSettings.traversalProvider = new BlockManager.TraversalProvider(blockManager, BlockManager.BlockMode.AllExceptSelector, new List<SingleNodeBlocker>());
-
             _isHero = this is PFHero;
 
-            BuildComponentsFromCharacterData();
+            InitComponentsFromCharacterData();
         }
 
         protected virtual void Start()
         {
             GetComponents<ICharacterComponent>(_characterComponents);
             PopulateActions();
-        }
-
-        public void SetPosition(Vector3 position)
-        {
-            _navComp.Teleport(position);
         }
 
         public void UpdateCharacter()
@@ -77,6 +99,19 @@ namespace PFGame.Character
             }
         }
 
+        // NPCs and PCs calculate profiencies differently
+        // PCs use proficiency ranks (e.g. trained) and ability bonus (e.g. strength)
+        // NPCs use ranks supplied in data
+        public virtual sbyte CalculateProficiencyBonus(PFProficiency proficiency)
+        {
+            return 0;
+        }
+
+        public sbyte CalculateProficiencyDC(PFProficiency proficiency)
+        {
+            return (sbyte)(10 + CalculateProficiencyBonus(proficiency));
+        }
+
         public bool IsHero()
         {
             return _isHero;
@@ -85,9 +120,9 @@ namespace PFGame.Character
         public virtual void PopulateActions()
         {
             GlobalDefaultActions defaultActions = GlobalSOManager.GetGlobalSO<GlobalDefaultActions>();
-            foreach(ActionSO actionSO in defaultActions.DefaultActions)
+            foreach(var actionRef in defaultActions.DefaultActions)
             {
-                _actionSet.Add(actionSO.Guid.SysGuid);
+                AddAction(actionRef.GetGuid());
             }
         }
 
@@ -111,10 +146,19 @@ namespace PFGame.Character
             return _characterData.ArmorClass;
         }
 
-        protected void BuildComponentsFromCharacterData()
+        protected void InitComponentsFromCharacterData()
         {
             HealthComponent healthComponent = gameObject.AddComponent<HealthComponent>();
             healthComponent.Init(_characterData);
+        }
+
+        protected void AddAction(Guid action)
+        {
+            if (_actionSet.Contains(action))
+                return;
+
+            _actionSet.Add(action);
+            _availableActions.Add(action);
         }
 
         void OnValidate()
@@ -122,6 +166,8 @@ namespace PFGame.Character
             TryGetComponent<PFCombatComponent>(out _combatComponent);
             TryGetComponent<NavigationComponent>(out _navigationComponent);
             TryGetComponent<PFTaskComponent>(out _taskComponent);
+            TryGetComponent<HighlightController>(out _highlightController);
+            TryGetComponent<RelationshipComponent>(out _relationshipComponent);
         }
     }
 }

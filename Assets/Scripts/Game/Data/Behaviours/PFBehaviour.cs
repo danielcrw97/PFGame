@@ -1,5 +1,8 @@
-﻿using Library;
+﻿using JetBrains.Annotations;
+using Library;
+using Pathfinding;
 using PFGame.AI;
+using PFGame.Character;
 using PFGame.Health;
 using Sirenix.OdinInspector;
 using System;
@@ -8,6 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace PFGame.Data
 {
@@ -19,30 +23,39 @@ namespace PFGame.Data
     // Data driven behaviour for a PFCharacter
     public abstract class PFBehaviour
     {
-        public abstract BaseTask CreateTaskFromBehaviour(PFActionContext context, Guid actionGuid);
+        public abstract BaseTask CreateTaskFromBehaviour(in PFActionContext context, Guid actionGuid);
     }
 
-    /*
-    public class PFBehaviourCastSpell : PFBehaviour
+    public class PFBehaviourMoveToTarget : PFBehaviour
     {
+        public int MoveRange;
 
-        public override BaseTask CreateTaskFromBehaviour()
+        public override BaseTask CreateTaskFromBehaviour(in PFActionContext context, Guid actionGuid)
         {
-            throw new NotImplementedException();
-        }
-    }
-    */
+            PFTarget mainTarget = context.MainTarget;
 
-    public class PFBehaviourMoveToLocation : PFBehaviour
-    {
-        public override BaseTask CreateTaskFromBehaviour(PFActionContext context, Guid actionGuid)
-        {
+            // Already have a path, move down it
             if(context.CalculatedPath != null)
             {
                 return new MoveDownPathTask(context.Source, context.CalculatedPath);
             }
 
-            return new MoveToPositionTask(context.Source, context.MainTarget.Position);
+            if (MoveRange == 0)
+            {
+                Vector3 targetPos = mainTarget.GetPosition();
+                return new MoveToPositionTask(context.Source, targetPos);
+            }
+
+            if(context.Source.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))
+            {
+                ABPath pathInRange = navComp.CalculatePathWithinRangeAndLoS(mainTarget.GetPosition(), MoveRange);
+                if(pathInRange != null)
+                {
+                    return new MoveDownPathTask(context.Source, pathInRange);
+                }
+            }
+
+            return null;
         }
     }
 
@@ -55,7 +68,7 @@ namespace PFGame.Data
         [ShowIf("IsNPCAttack")]
         public List<DamageRoll> BaseAttackDamages;
 
-        public override BaseTask CreateTaskFromBehaviour(PFActionContext context, Guid actionGuid)
+        public override BaseTask CreateTaskFromBehaviour(in PFActionContext context, Guid actionGuid)
         {
             if(context.MainTarget.CharacterTarget)
             {
@@ -72,6 +85,24 @@ namespace PFGame.Data
             }
 
             return null;
+        }
+    }
+
+    public class PFBehaviourAbilityTask : PFBehaviour
+    {
+        public PFCheck Check;
+        public AssetReferenceT<AnimationClip> AnimClip;
+
+        public override BaseTask CreateTaskFromBehaviour(in PFActionContext context, Guid actionGuid)
+        {
+            AbilityParams abilityParams = new AbilityParams
+            {
+                ActionGuid = actionGuid,
+                AbilityCheck = Check,
+                AbilityAnim = AnimClip
+            };
+
+            return new AbilityTask(context.Source, abilityParams, context);
         }
     }
 }

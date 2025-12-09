@@ -70,13 +70,6 @@ namespace PFGame.Combat
                 Debug.LogError("GameEncounterManager::AddParticipant - Tried to add character without combat component to encounter.");
             }
 
-            /*
-            if(participant.TryGetComponent<NavigationComponent>(out NavigationComponent navComp))
-            {
-                navComp.SnapToCombatGrid(_blockedNodesForPlacement);
-            }
-            */
-
             EncounterParticipant encounterParticipant = new EncounterParticipant
             {
                 Character = participant,
@@ -162,6 +155,10 @@ namespace PFGame.Combat
 
         public void EndEncounter()
         {
+            GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
+            gridVisualsManager.ClearMovableAreaVisuals();
+            gridVisualsManager.ClearMoveTarget();
+
             _activeEncounter = false;
             _activeParticipantIndex = 0;
             _participants.Clear();
