@@ -54,7 +54,7 @@ namespace PFGame.Data
             if (StatusGuid.GetGuid() == Guid.Empty)
                 return;
 
-            PFCharacter character = GetEffectCharacter();
+            PFCharacter character = GetEffectCharacter(context);
             if (!character || !character.TryGetComponent<PFStatusComponent>(out PFStatusComponent targetStatus))
                 return;
 

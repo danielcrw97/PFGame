@@ -232,20 +232,21 @@ MonoBehaviour:
       Data: 8|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
         UnityEngine.AnimationModule]], Unity.Addressables
     - Name: m_AssetGUID
-      Entry: 6
-      Data: 
+      Entry: 1
+      Data: 08061e875324be84496c2c8dd94801b1
     - Name: m_SubObjectName
-      Entry: 6
-      Data: 
+      Entry: 1
+      Data: Unarmed-Activate
     - Name: m_SubObjectType
-      Entry: 6
-      Data: 
+      Entry: 1
+      Data: UnityEngine.AnimationClip, UnityEngine.AnimationModule, Version=0.0.0.0,
+        Culture=neutral, PublicKeyToken=null
     - Name: m_SubObjectGUID
-      Entry: 6
+      Entry: 1
       Data: 
     - Name: m_EditorAssetChanged
       Entry: 5
-      Data: false
+      Data: true
     - Name: 
       Entry: 8
       Data: 

@@ -9,8 +9,8 @@ public static class GuidManagerMap
     public static GuidObjectManager<StatusData> StatusManager = new GuidObjectManager<StatusData>();
     public static void ResetManagers()
     {
-        ActionManager.GuidObjectMap.Clear();
-        WeaponManager.GuidObjectMap.Clear();
-        StatusManager.GuidObjectMap.Clear();
+        ActionManager.Clear();
+        WeaponManager.Clear();
+        StatusManager.Clear();
     }
 }

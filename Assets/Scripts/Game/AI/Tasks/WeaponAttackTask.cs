@@ -59,8 +59,8 @@ namespace PFGame.AI
 
             _animator = sourceChar.GetComponent<CharacterAnimator>();
 
-            _animator.HitTargetEvent += ApplyOutcome;
-            _animator.AttackFinishedEvent += OnAttackFinished;
+            _animator.HitTargetAnimEvent += ApplyOutcome;
+            _animator.AttackFinishedAnimEvent += OnAttackFinished;
 
             sourceChar.TryGetComponent<NavigationComponent>(out _navComponent);
 
@@ -117,8 +117,8 @@ namespace PFGame.AI
         {
             base.OnExit();
 
-            _animator.HitTargetEvent -= ApplyOutcome;
-            _animator.AttackFinishedEvent -= OnAttackFinished;
+            _animator.HitTargetAnimEvent -= ApplyOutcome;
+            _animator.AttackFinishedAnimEvent -= OnAttackFinished;
         }
 
         void OnAttackFinished()

@@ -1,6 +1,7 @@
 using Library;
 using System;
 using System.Collections.Generic;
+using Unity.Collections;
 using UnityEngine;
 
 public class GuidObjectManager<T>
@@ -8,15 +9,15 @@ public class GuidObjectManager<T>
     // TODO dcrowe - Change to a contiguous structure like a flat hash map? 
     // Or even just a linear list with binary search 
     // Should compare options once we have a larger data set
-    public readonly Dictionary<Guid, T> GuidObjectMap = new Dictionary<Guid, T>();
+    Dictionary<Guid, T> _guidObjectMap = new Dictionary<Guid, T>();
 
     public void AddGuidObject(Guid guid, T guidObject)
     {
 #if UNITY_EDITOR
-        Unity.Assertions.Assert.IsTrue(!GuidObjectMap.ContainsKey(guid), "GuidObjectManager::AddGuidObject - Duplicate guid in map!");
+        Unity.Assertions.Assert.IsTrue(!_guidObjectMap.ContainsKey(guid), "GuidObjectManager::AddGuidObject - Duplicate guid in map!");
 #endif
 
-        GuidObjectMap.Add(guid, guidObject);
+        _guidObjectMap.Add(guid, guidObject);
     }
 
     public bool TryGetGuidObject(Guid guid, out T guidObj)
@@ -28,11 +29,16 @@ public class GuidObjectManager<T>
             return false;
         }
 
-        return GuidObjectMap.TryGetValue(guid, out guidObj);
+        return _guidObjectMap.TryGetValue(guid, out guidObj);
     }
 
     public T GetGuidObject(Guid guid)
     {
-        return GuidObjectMap[guid];
+        return _guidObjectMap[guid];
+    }
+
+    public void Clear()
+    {
+        _guidObjectMap.Clear();
     }
 }

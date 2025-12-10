@@ -1,8 +1,11 @@
-﻿using PFGame.Character;
+﻿using PFGame.Animation;
+using PFGame.Character;
 using PFGame.Data;
 using System;
+using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace PFGame.AI
 {
@@ -20,11 +23,25 @@ namespace PFGame.AI
         PFActionContext _actionContext;
         AbilityParams _abilityParams;
 
+        PFCheckMaker _checkMaker;
+
+        CharacterAnimator _characterAnimator;
+
+        bool _appliedOutcome = false;
+
+        AsyncOperationHandle<AnimationClip> _animLoad;
+        bool _triggeredAnims;
+
+        const float _abilityTimeout = 7.5f;
+
         public AbilityTask(PFCharacter source, in AbilityParams abilityParams, in PFActionContext actionContext)
             : base(source)
         {
             _actionContext = actionContext;
             _abilityParams = abilityParams;
+            _triggeredAnims = false;
+
+            _checkMaker = new PFCheckMaker(_abilityParams.AbilityCheck);
         }
 
         public override PFTaskType GetTaskType()
@@ -35,16 +52,92 @@ namespace PFGame.AI
         public override void OnEnter()
         {
             base.OnEnter();
+
+            _checkMaker.MakeCheck(_actionContext);
+
+            if(_abilityParams.AbilityAnim != null)
+            {
+                _animLoad = _abilityParams.AbilityAnim.LoadAssetAsync();
+            }
+
+            _characterAnimator = GetCharacter().CharacterAnimator;
+            if(_characterAnimator)
+            {
+                _characterAnimator.AbilityEffectsAnimEvent += ApplyOutcome;
+                _characterAnimator.AbilityFinishedAnimEvent += AbilityAnimFinished;
+            }
         }
 
         public override void Process()
         {
             base.Process();
+
+            if(_timeInState >= _abilityTimeout)
+            {
+                QuitState();
+                return;
+            }
+
+            if (_animLoad.IsValid() && !_animLoad.IsDone)
+                return;
+
+            if(!_triggeredAnims)
+            {
+                TriggerAnims();
+            }
+        }
+
+        void TriggerAnims()
+        {
+            CharacterAnimator animator = GetCharacter().CharacterAnimator;
+            if (_animLoad.IsValid())
+            {
+                AnimationClip abilityClip = _animLoad.Result;
+
+                if (animator && abilityClip)
+                {
+                    animator.SetAbilityOverride(abilityClip);
+                }
+
+                _triggeredAnims = true;
+            }
+
+            if (animator)
+            {
+                animator.TriggerAbility();
+            }
+
+            _triggeredAnims = true;
         }
 
         public override void OnExit()
         {
             base.OnExit();
+
+            if (!_appliedOutcome)
+            {
+                ApplyOutcome();
+            }
+
+            if(_animLoad.IsValid())
+            {
+                _animLoad.Release();
+            }
+
+            if (_characterAnimator)
+            {
+                _characterAnimator.AbilityFinishedAnimEvent -= AbilityAnimFinished;
+            }
+        }
+
+        void AbilityAnimFinished()
+        {
+            QuitState();
+        }
+
+        void ApplyOutcome()
+        {
+            _checkMaker.ApplyEffects(_actionContext);
         }
     }
 }

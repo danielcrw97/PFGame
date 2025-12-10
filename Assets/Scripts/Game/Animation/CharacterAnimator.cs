@@ -1,7 +1,9 @@
+using NUnit.Framework;
 using Pathfinding;
 using PFGame.Character;
 using PFGame.Combat;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem.Utilities;
 
@@ -14,22 +16,35 @@ namespace PFGame.Animation
         PFCharacter _character;
         NavigationComponent _navComponent;
 
-        public event Action HitTargetEvent;
-        public event Action AttackFinishedEvent;
+        AnimatorOverrideController _overrides;
+
+        public event Action HitTargetAnimEvent;
+        public event Action AbilityEffectsAnimEvent;
+
+        public event Action AttackFinishedAnimEvent;
+        public event Action AbilityFinishedAnimEvent;
 
         static readonly int _speedHash = Animator.StringToHash("Speed");
         static readonly int _inCombatHash = Animator.StringToHash("InCombat");
         static readonly int _rhAttackHash = Animator.StringToHash("RHAttack");
+        static readonly int _triggerAbilityHash = Animator.StringToHash("TriggerAbility");
 
         void Awake()
         {
             _animator = GetComponent<Animator>();
             _character = GetComponent<PFCharacter>();
             _navComponent = GetComponent<NavigationComponent>();
+
+            if(_animator.runtimeAnimatorController is not AnimatorOverrideController)
+            {
+                _overrides = new AnimatorOverrideController(_animator.runtimeAnimatorController);
+                _animator.runtimeAnimatorController = _overrides;
+            }
         }
 
         public void SetAnimatorOverrides(AnimatorOverrideController overrides)
         {
+            _overrides = overrides;
             _animator.runtimeAnimatorController = overrides;
         }
 
@@ -49,11 +64,29 @@ namespace PFGame.Animation
             _animator.SetTrigger(_rhAttackHash);
         }
 
+        public void TriggerAbility()
+        {
+            _animator.SetTrigger(_triggerAbilityHash);
+        }
+
+        public void SetAbilityOverride(AnimationClip abilityClip)
+        {
+            _overrides["UseAbility"] = abilityClip;
+        }
+
         public void Hit()
         {
-            if (HitTargetEvent != null)
+            if (HitTargetAnimEvent != null)
             {
-                HitTargetEvent.Invoke();
+                HitTargetAnimEvent.Invoke();
+            }
+        }
+
+        public void ApplyEffects()
+        {
+            if(AbilityEffectsAnimEvent != null)
+            {
+                AbilityEffectsAnimEvent.Invoke();
             }
         }
 
@@ -69,9 +102,17 @@ namespace PFGame.Animation
 
         public void AttackFinished()
         {
-            if(AttackFinishedEvent != null)
+            if(AttackFinishedAnimEvent != null)
             {
-                AttackFinishedEvent.Invoke();
+                AttackFinishedAnimEvent.Invoke();
+            }
+        }
+
+        public void AbilityFinished()
+        {
+            if(AbilityFinishedAnimEvent != null)
+            {
+                AbilityFinishedAnimEvent.Invoke();
             }
         }
     }

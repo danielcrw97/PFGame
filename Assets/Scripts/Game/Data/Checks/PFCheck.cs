@@ -1,5 +1,6 @@
 ﻿using PFGame.Character;
 using PFGame.Dice;
+using Sirenix.Utilities;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 
@@ -40,10 +41,10 @@ namespace PFGame.Data
 
         // TODO dcrowe - Map of targets to results!
 
-        public PFCheckMaker(PFCheck checkToMake)
+        public PFCheckMaker(in PFCheck checkToMake)
         {
             _check = checkToMake;
-            _result = CheckResult.Failure;
+            _result = CheckResult.Failure;  
         }
 
         public void MakeCheck(in PFActionContext context)
@@ -62,9 +63,12 @@ namespace PFGame.Data
 
             sbyte profBonus = characterPerformingCheck.CalculateProficiencyBonus(_check.CheckProficiency);
             // Apply status modifiers
+            // Apply inventory item modifiers
             // Apply MAP if attack
 
             sbyte checkDC = characterPerformingCheck.CalculateProficiencyDC(_check.DCProficiency);
+            // Apply status modifiers
+            // Apply inventory item modifiers
 
             GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
             _result = diceManager.RollCheck(profBonus, checkDC);
@@ -72,7 +76,7 @@ namespace PFGame.Data
 
         public void ApplyEffects(in PFActionContext context)
         {
-            List<ConditionalEffect> effectsToApply = null;
+            List<ConditionalEffect> effectsToApply = GetEffectsToApplyFromResult(_result);
 
             if(effectsToApply != null)
             {
@@ -89,6 +93,23 @@ namespace PFGame.Data
                         effect.Effect.ApplyEffect(checkContext);
                     }
                 }
+            }
+        }
+
+        List<ConditionalEffect> GetEffectsToApplyFromResult(CheckResult checkResult)
+        {
+            switch(checkResult)
+            {
+                case CheckResult.CriticalSuccess:
+                    return _check.Effects.CritSuccessEffects.IsNullOrEmpty() ? _check.Effects.SuccessEffects : _check.Effects.CritSuccessEffects;
+                case CheckResult.Success:
+                    return _check.Effects.SuccessEffects;
+                case CheckResult.Failure:
+                    return _check.Effects.FailureEffects;
+                case CheckResult.CriticalFailure:
+                    return _check.Effects.CritFailureEffects.IsNullOrEmpty() ? _check.Effects.FailureEffects : _check.Effects.CritFailureEffects;
+                default:
+                    return null;
             }
         }
     }

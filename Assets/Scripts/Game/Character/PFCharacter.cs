@@ -2,6 +2,7 @@ using Data;
 using Library;
 using NUnit.Framework;
 using Pathfinding;
+using PFGame.Animation;
 using PFGame.Combat;
 using PFGame.Data;
 using PFGame.Health;
@@ -61,6 +62,9 @@ namespace PFGame.Character
         [SerializeField, HideInPlayMode]
         HighlightController _highlightController;
 
+        [SerializeField, HideInPlayMode]
+        CharacterAnimator _characterAnimator;
+
         public PFCombatComponent CombatComponent { get { return _combatComponent; }}
         public NavigationComponent NavigationComponent { get { return _navigationComponent; }}
         public PFTaskComponent TaskComponent { get {return _taskComponent; }}
@@ -68,6 +72,8 @@ namespace PFGame.Character
         public RelationshipComponent RelationshipComponent {  get {  return _relationshipComponent; }}
 
         public HighlightController HighlightController { get { return _highlightController; }}
+
+        public CharacterAnimator CharacterAnimator { get { return _characterAnimator; }}
 
         bool _isHero;
 
@@ -168,11 +174,14 @@ namespace PFGame.Character
 
         void OnValidate()
         {
+            // TODO dcrowe - Only do these if missing
+            // Might not even need this if it slows editor down, should just set on base character prefab
             TryGetComponent<PFCombatComponent>(out _combatComponent);
             TryGetComponent<NavigationComponent>(out _navigationComponent);
             TryGetComponent<PFTaskComponent>(out _taskComponent);
             TryGetComponent<HighlightController>(out _highlightController);
             TryGetComponent<RelationshipComponent>(out _relationshipComponent);
+            TryGetComponent<CharacterAnimator>(out _characterAnimator);
         }
     }
 }
