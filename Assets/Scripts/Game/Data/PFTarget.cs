@@ -5,19 +5,21 @@ namespace PFGame.Data
 {
     public struct PFTarget
     {
+        Vector3 _position;
         public PFCharacter CharacterTarget;
-        public Vector3 Position;
+
+        public Vector3 Position => GetPosition();
 
         public PFTarget(PFCharacter target)
         {
             CharacterTarget = target;
-            Position = Vector3.zero;
+            _position = Vector3.zero;
         }
 
         public PFTarget(Vector3 position)
         {
             CharacterTarget = null;
-            Position = position;
+            _position = position;
         }
 
         public Vector3 GetPosition()
@@ -28,7 +30,7 @@ namespace PFGame.Data
         public void Reset()
         {
             CharacterTarget = null;
-            Position = Vector3.zero;
+            _position = Vector3.zero;
         }
     }
 }

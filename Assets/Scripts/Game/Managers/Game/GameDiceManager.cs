@@ -10,41 +10,56 @@ namespace PFGame.Dice
         public CheckResult RollCheck(sbyte modifier, sbyte dc)
         {
             DiceRoll diceRoll = new DiceRoll(DiceType.D20, 1, modifier);
-            int result = RollDice(diceRoll);
+            int result = RollDice(diceRoll, out int diceNumber);
 
             int relativeResult = result - dc;
 
+            CheckResult checkResult = CheckResult.Failure;
             if(relativeResult >= 0)
             {
                 if(relativeResult >= s_critSuccessThreshold)
                 {
-                    return CheckResult.CriticalSuccess;
+                    checkResult = CheckResult.CriticalSuccess;
                 }
 
-                return CheckResult.Success;
+                checkResult = CheckResult.Success;
             }
             else
             {
                 if(relativeResult <= s_critFailThreshold)
                 {
-                    return CheckResult.CriticalFailure;
+                    checkResult = CheckResult.CriticalFailure;
                 }
 
-                return CheckResult.Failure;
+                checkResult = CheckResult.Failure;
             }
+
+            // Handling for NAT 20/NAT 1
+            if(diceNumber == 20 && checkResult < CheckResult.CriticalSuccess)
+            {
+                checkResult = (CheckResult)((int)checkResult + 1);
+            }
+            else if (diceNumber == 1 && checkResult > CheckResult.CriticalFailure)
+            {
+                checkResult = (CheckResult)((int)checkResult - 1);
+            }
+
+            return checkResult;
         }
 
-        public int RollDice(DiceRoll roll)
+        public int RollDice(DiceRoll roll, out int o_diceNumber)
         {
-            return RollDice(roll.DiceType, roll.NumDice);
+            o_diceNumber = 0;
+            return RollDice(roll.DiceType, roll.NumDice, ref o_diceNumber) + roll.Bonus;
         }
 
-        public int RollDice(DiceType diceType, byte number)
+        public int RollDice(DiceType diceType, byte number, ref int diceNumber)
         {
             int totalNumber = 0;
             for(int i = 0; i < number; ++i)
             {
-                totalNumber += RollDiceType(diceType);
+                diceNumber = RollDiceType(diceType);
+                totalNumber += diceNumber;
             }
 
             return totalNumber;

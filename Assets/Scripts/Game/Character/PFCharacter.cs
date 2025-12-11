@@ -65,6 +65,12 @@ namespace PFGame.Character
         [SerializeField, HideInPlayMode]
         CharacterAnimator _characterAnimator;
 
+        [SerializeField, HideInPlayMode]
+        CapsuleCollider _capsuleCollider;
+
+        [SerializeField, HideInPlayMode]
+        HealthComponent _healthComponent;
+
         public PFCombatComponent CombatComponent { get { return _combatComponent; }}
         public NavigationComponent NavigationComponent { get { return _navigationComponent; }}
         public PFTaskComponent TaskComponent { get {return _taskComponent; }}
@@ -74,6 +80,8 @@ namespace PFGame.Character
         public HighlightController HighlightController { get { return _highlightController; }}
 
         public CharacterAnimator CharacterAnimator { get { return _characterAnimator; }}
+
+        public HealthComponent HealthComponent {  get { return _healthComponent; } }
 
         bool _isHero;
 
@@ -121,6 +129,11 @@ namespace PFGame.Character
         public bool IsHero()
         {
             return _isHero;
+        }
+
+        public Vector3 GetPosAtTopOfCharacter()
+        {
+            return transform.position + (Vector3.up * _capsuleCollider.height);
         }
 
         public virtual void PopulateActions()
@@ -182,6 +195,7 @@ namespace PFGame.Character
             TryGetComponent<HighlightController>(out _highlightController);
             TryGetComponent<RelationshipComponent>(out _relationshipComponent);
             TryGetComponent<CharacterAnimator>(out _characterAnimator);
+            TryGetComponent<CapsuleCollider>(out _capsuleCollider);
         }
     }
 }

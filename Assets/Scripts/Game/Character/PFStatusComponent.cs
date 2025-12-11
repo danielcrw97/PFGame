@@ -1,9 +1,12 @@
+using Data;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using Unity.Collections.LowLevel.Unsafe;
 using UnityEngine;
 
 namespace PFGame.Status
@@ -11,7 +14,6 @@ namespace PFGame.Status
     public struct Status
     {
         public Guid StatusGuid;
-        public StatusData StatusData;
         public PFDuration Duration;
         public PFCharacter Source;
         public byte StatusRank;
@@ -19,14 +21,16 @@ namespace PFGame.Status
 
     public class PFStatusComponent : MonoBehaviour
     {
-        List<Status> _statuses = new List<Status>();
-        HashSet<Guid> _existingStatuses = new HashSet<Guid>();
+        List<Status> _statuses = new List<Status>(8);
+        HashSet<Guid> _existingStatuses = new HashSet<Guid>(8);
 
+        PFCharacter _character;
         PFCombatComponent _combatComponent;
 
         void Awake()
         {
-            _combatComponent = GetComponent<PFCombatComponent>();
+            _character = GetComponent<PFCharacter>();
+            _combatComponent = _character.CombatComponent;
 
             _combatComponent.TurnEndEvent += OnTurnEnded;
         }
@@ -97,14 +101,19 @@ namespace PFGame.Status
                     existingStatus.Duration = duration;
                 }
 
+                GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+                globalPopups.InfoText.Spawn(_character.GetPosAtTopOfCharacter(), CalculateStatusString(statusData, existingStatus.StatusRank), transform);
+
                 _statuses[existingStatusIndex] = existingStatus;
             }
             else
             {
+                GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+                globalPopups.InfoText.Spawn(_character.GetPosAtTopOfCharacter(), CalculateStatusString(statusData, rank), transform);
+
                 _statuses.Add(new Status
                 {
                     StatusGuid = statusGuid,
-                    StatusData = statusData,
                     Duration = duration,
                     Source = source,
                     StatusRank = rank
@@ -120,10 +129,13 @@ namespace PFGame.Status
             {
                 Status status = _statuses[i];
 
-                if (!status.StatusData.Flags.HasFlag(StatusFlags.IsRanked))
+                if (!GuidManagerMap.StatusManager.TryGetGuidObject(status.StatusGuid, out StatusData statusData))
                     continue;
 
-                if (!status.StatusData.Flags.HasFlag(StatusFlags.ReduceRankOnEndOfTurn))
+                if (!statusData.Flags.HasFlag(StatusFlags.IsRanked))
+                    continue;
+
+                if (!statusData.Flags.HasFlag(StatusFlags.ReduceRankOnEndOfTurn))
                     continue;
 
                 Status newStatus = status;
@@ -139,6 +151,20 @@ namespace PFGame.Status
                 }
                 
             }
+        }
+
+        string CalculateStatusString(in StatusData statusData, byte rank)
+        {
+            if(statusData.Flags.HasFlag(StatusFlags.IsRanked))
+            {
+                StringBuilder builder = new StringBuilder();
+                builder.Append(statusData.Name.GetLocalizedString());
+                builder.Append(" ");
+                builder.Append(rank.ToString());
+                return builder.ToString();
+            }
+
+            return statusData.Name.GetLocalizedString();
         }
     }
 }

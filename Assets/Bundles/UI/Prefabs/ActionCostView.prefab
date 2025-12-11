@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93551e7810519294abfc6df3e1ae4a87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CursorOffset: {x: 0, y: -50}
+  CursorOffset: {x: -10, y: 10}
   ActionImages:
   - {fileID: 8234767022412226003}
   - {fileID: 1444053444817886258}

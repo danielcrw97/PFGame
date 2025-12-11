@@ -92,7 +92,7 @@ namespace PFGame.Player
 
         bool IsTargetValid(PFCharacter targetCharacter)
         {
-            CheckContext conditionContext = new CheckContext
+            EffectContext conditionContext = new EffectContext
             {
                 Source = _params.SourceCharacter,
                 Target = new PFTarget(targetCharacter)

@@ -27,6 +27,14 @@ namespace PFGame.Data
                 GlobalSOList.Add(obj);
             }
         }
+
+        void OnValidate()
+        {
+            if(!Application.isPlaying)
+            {
+                ReloadGlobalInitObjects();
+            }
+        }
 #endif
 
     }

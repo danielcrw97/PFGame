@@ -2250,6 +2250,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4121947592682050571}
     m_Modifications:
+    - target: {fileID: 37091196993004473, guid: 45ffbe1b6d25c774cbaef6b0dded8746, type: 3}
+      propertyPath: CursorOffset.x
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 37091196993004473, guid: 45ffbe1b6d25c774cbaef6b0dded8746, type: 3}
+      propertyPath: CursorOffset.y
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1338877521546488885, guid: 45ffbe1b6d25c774cbaef6b0dded8746, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

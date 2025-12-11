@@ -1,35 +1,47 @@
 ﻿using PFGame.Character;
 using PFGame.Dice;
+using PFGame.Health;
 using PFGame.Status;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using UnityEngine;
 
 namespace PFGame.Data
 {
     public abstract class PFEffect
     {
-        public ContextualCharacterEnum characterEnum;
+        public ContextualCharacterEnum CharacterEnum;
 
-        public abstract void ApplyEffect(CheckContext context);
+        public abstract void ApplyEffect(ref EffectContext context);
 
-        protected PFCharacter GetEffectCharacter(CheckContext context)
+        protected PFCharacter GetEffectCharacter(ref EffectContext context)
         {
-            return characterEnum == ContextualCharacterEnum.Source ? context.Source : context.Target.CharacterTarget;
+            return CharacterEnum == ContextualCharacterEnum.Source ? context.Source : context.Target.CharacterTarget;
         }
     }
 
     public class PFEffectDealDamage : PFEffect
     {
-        public DiceType DiceType;
-        public byte NumDice;
-        public int StaticDamageAmount;
+        public DamageRoll DamageRoll;
+        public DamageFlags DamageFlags;
 
-        public override void ApplyEffect(CheckContext context)
+        public override void ApplyEffect(ref EffectContext context)
         {
-            
+            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
+            int diceResult = diceManager.RollDice(DamageRoll.DiceRoll, out int diceNumber);
+
+            if (DamageFlags.HasFlag(DamageFlags.DealDouble))
+                diceResult = diceResult * 2;
+
+            PFCharacter effectCharacter = GetEffectCharacter(ref context);
+            if(effectCharacter)
+            {
+                context.DamageDealt += diceResult;
+                effectCharacter.HealthComponent.DealDamage((short)diceResult, DamageRoll.DamageType, DamageFlags);
+            }
+            else
+            {
+                Debug.LogWarning("PFEffectDealDamage::ApplyEffect - No character found for deal damage effect.");
+            }
         }
     }
 
@@ -37,7 +49,7 @@ namespace PFGame.Data
     {
         public byte NumExtraDamageDice;
 
-        public override void ApplyEffect(CheckContext context)
+        public override void ApplyEffect(ref EffectContext context)
         {
 
         }
@@ -49,12 +61,12 @@ namespace PFGame.Data
         public PFDuration Duration;
         public byte Rank;
 
-        public override void ApplyEffect(CheckContext context)
+        public override void ApplyEffect(ref EffectContext context)
         {
             if (StatusGuid.GetGuid() == Guid.Empty)
                 return;
 
-            PFCharacter character = GetEffectCharacter(context);
+            PFCharacter character = GetEffectCharacter(ref context);
             if (!character || !character.TryGetComponent<PFStatusComponent>(out PFStatusComponent targetStatus))
                 return;
 

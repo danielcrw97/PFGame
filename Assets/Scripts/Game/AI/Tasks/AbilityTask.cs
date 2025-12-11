@@ -72,7 +72,14 @@ namespace PFGame.AI
         {
             base.Process();
 
-            if(_timeInState >= _abilityTimeout)
+            PFCharacter sourceCharacter = GetCharacter();
+            if (sourceCharacter.NavigationComponent)
+            {
+                Vector3 desiredForward = (_actionContext.MainTarget.Position - sourceCharacter.transform.position).normalized;
+                sourceCharacter.NavigationComponent.UpdateRotationTowards(desiredForward);
+            }
+
+            if (_timeInState >= _abilityTimeout)
             {
                 QuitState();
                 return;

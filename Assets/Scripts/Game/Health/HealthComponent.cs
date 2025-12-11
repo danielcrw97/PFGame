@@ -21,7 +21,7 @@ namespace PFGame.Health
             _tempHP = 0;
         }
 
-        public void DealDamage(short damage, DamageType damageType)
+        public void DealDamage(short damage, DamageType damageType, DamageFlags flags)
         {
             if (damage < 0)
                 return;

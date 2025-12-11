@@ -11,7 +11,7 @@ namespace PFGame.Data
     {
         public List<PFCondition> Conditions;
 
-        public override bool Evaluate(CheckContext context)
+        public override bool Evaluate(EffectContext context)
         {
             foreach (PFCondition condition in Conditions)
             {

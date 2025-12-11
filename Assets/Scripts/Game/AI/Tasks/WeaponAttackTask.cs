@@ -1,4 +1,5 @@
-﻿using PFGame.Animation;
+﻿using Data;
+using PFGame.Animation;
 using PFGame.Character;
 using PFGame.Data;
 using PFGame.Dice;
@@ -39,6 +40,8 @@ namespace PFGame.AI
         PFHero _sourceHero;
         CheckResult _hitResult = CheckResult.Failure;
         bool _appliedOutcome = false;
+
+        static EffectBlock _defaultAttackEffects;
 
         public WeaponAttackTask(PFCharacter character, WeaponAttackParams attackParams) : base(character)
         {
@@ -135,12 +138,14 @@ namespace PFGame.AI
         {
             _appliedOutcome = true;
 
-            if(_hitResult >= CheckResult.Success)
+            // TODO dcrowe - Check for any effects here!
+            // For example, imagine a two action attack that does an extra d6 of damage
+            // Or an attack that still does a bit of damage on miss
+            // We'd do that here instead of the default effect - dealing weapon damage
+            // This is so we don't have to setup effects for every attack, but can still have special behaviours
+
+            if (_hitResult >= CheckResult.Success)
             {
-                // TODO dcrowe - Check for any effects here!
-                // For example, imagine a two action attack that does an extra d6 of damage
-                // We'd do that here instead of the default effect - dealing weapon damage
-                // This is so we don't have to setup effects for every attack, but can still have special behaviours
                 if(_sourceHero)
                 {
                     DealRealWeaponDamage();
@@ -150,15 +155,17 @@ namespace PFGame.AI
                     DealActionDamage();
                 }
             }
+            else
+            {
+                DisplayMissText();
+            }
         }
 
         void DealRealWeaponDamage()
         {
-            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
-            int diceResult = diceManager.RollDice(_weaponData.BaseDamage.DiceRoll);
-
-            HealthComponent healthComp = _params.Target.GetComponent<HealthComponent>();
-            healthComp.DealDamage((short)diceResult, _weaponData.BaseDamage.DamageType);
+            // Add on dice for striking runes
+            // Add other damage dice
+            ApplyDamageEffect(_weaponData.BaseDamage);
         }
 
         void DealActionDamage()
@@ -168,12 +175,37 @@ namespace PFGame.AI
             {
                 foreach(DamageRoll damageRoll in _params.AttackDamageRolls)
                 {
-                    int diceResult = diceManager.RollDice(damageRoll.DiceRoll);
-
-                    HealthComponent healthComp = _params.Target.GetComponent<HealthComponent>();
-                    healthComp.DealDamage((short)diceResult, damageRoll.DamageType);
+                    ApplyDamageEffect(damageRoll);
                 }
             }
+        }
+
+        void ApplyDamageEffect(DamageRoll damageRoll)
+        {
+            PFEffectDealDamage dealDamageEffect = new PFEffectDealDamage();
+            dealDamageEffect.CharacterEnum = ContextualCharacterEnum.Target;
+            dealDamageEffect.DamageRoll = damageRoll;
+
+            EffectContext effectContext = new EffectContext
+            {
+                Source = GetCharacter(),
+                Target = new PFTarget(_params.Target)
+            };
+            dealDamageEffect.ApplyEffect(ref effectContext);
+
+            DisplayDamageNumber(effectContext.DamageDealt);
+        }
+
+        void DisplayMissText()
+        {
+            GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+            globalPopups.InfoText.Spawn(_params.Target.GetPosAtTopOfCharacter(), _hitResult == CheckResult.CriticalFailure ? "Critical Miss" : "Miss", _params.Target.transform);
+        }
+
+        void DisplayDamageNumber(int damageNum)
+        {
+            GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+            globalPopups.DamageResult.Spawn(_params.Target.GetPosAtTopOfCharacter(), damageNum, _params.Target.transform);
         }
     }
 }

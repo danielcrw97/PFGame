@@ -19,6 +19,9 @@ public class HealthBarController
 
     public void UpdateHealthBars()
     {
+        // TODO dcrowe disabled health bars for now
+        // Need a think about whether we end up going this route or not or only show health bars on highlight
+        /*
         GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
         List<EncounterParticipant> encounterParticipants = encounterManager.GetParticipants();
 
@@ -52,6 +55,7 @@ public class HealthBarController
             HealthBarView healthBar = healthBars[i];
             healthBar.SetVisible(false);
         }
+        */
     }
 
     public void ClearHealthBars()

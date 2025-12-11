@@ -28,10 +28,11 @@ namespace PFGame.Data
         public EffectBlock Effects;
     }
 
-    public struct CheckContext
+    public struct EffectContext
     {
         public PFCharacter Source;
         public PFTarget Target;
+        public int DamageDealt;
     }
 
     public struct PFCheckMaker
@@ -82,7 +83,7 @@ namespace PFGame.Data
             {
                 foreach(ConditionalEffect effect in effectsToApply)
                 {
-                    CheckContext checkContext = new CheckContext
+                    EffectContext checkContext = new EffectContext
                     {
                         Source = context.Source,
                         Target = context.MainTarget
@@ -90,7 +91,7 @@ namespace PFGame.Data
 
                     if(effect.Condition == null || effect.Condition.Evaluate(checkContext))
                     {
-                        effect.Effect.ApplyEffect(checkContext);
+                        effect.Effect.ApplyEffect(ref checkContext);
                     }
                 }
             }
