@@ -19,7 +19,7 @@ namespace PFGame.Equipment
         // We set fist as the default weapon GUID - can maybe be overriden later
         Guid _defaultWeaponGuid = s_fistWeaponGuid;
 
-        static readonly Guid s_fistWeaponGuid = Guid.Parse("031656d9-3468-4e93-899e-9099ff079082");
+        static readonly Guid s_fistWeaponGuid = Guid.Parse("2003bbcb-2fe2-40e0-b927-4ce8906a16b7");
 
         public Guid GetEquippedWeapon(bool offhand = false)
         {

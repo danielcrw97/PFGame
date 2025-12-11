@@ -196,6 +196,7 @@ namespace PFGame.Character
             TryGetComponent<RelationshipComponent>(out _relationshipComponent);
             TryGetComponent<CharacterAnimator>(out _characterAnimator);
             TryGetComponent<CapsuleCollider>(out _capsuleCollider);
+            TryGetComponent<HealthComponent>(out _healthComponent);
         }
     }
 }
