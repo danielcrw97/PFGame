@@ -36,9 +36,6 @@ namespace PFGame.Data
         [Header("AI")]
         public ActionScorer ActionScorer;
 
-        [Header("Animation")]
-        public AssetReferenceT<AnimationClip> AnimationReference;
-
         [Header("UI")]
         public AssetReferenceT<Sprite> ActionImage;
     }

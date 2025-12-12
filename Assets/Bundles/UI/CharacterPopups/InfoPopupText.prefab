@@ -115,7 +115,7 @@ MonoBehaviour:
     horizontal: 0
     vertical: 0
     characterSpacing: 0
-    size: -3
+    size: -2
   enableRightText: 0
   rightText: 
   rightTextSettings:
@@ -469,7 +469,7 @@ MonoBehaviour:
     desiredDirection: {x: 0, y: 0, z: 0}
   enablePush: 1
   pushSettings:
-    radius: 0.5
+    radius: 2
     pushOffset: 0.75
   updateDelay: 0.0125
   enablePooling: 1
@@ -591,7 +591,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <size=-3>Hello</size>
+  m_text: <size=-2>Hello</size>
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fcfcd7da3c44c554db6791d28dd79a59, type: 2}
   m_sharedMaterial: {fileID: -6627135030329028012, guid: fcfcd7da3c44c554db6791d28dd79a59, type: 2}

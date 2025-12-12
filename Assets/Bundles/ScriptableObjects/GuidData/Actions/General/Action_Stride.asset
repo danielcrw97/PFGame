@@ -82,31 +82,9 @@ MonoBehaviour:
     - Name: ActionScorer
       Entry: 6
       Data: 
-    - Name: AnimationReference
-      Entry: 7
-      Data: 2|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
-        UnityEngine.AnimationModule]], Unity.Addressables
-    - Name: m_AssetGUID
-      Entry: 6
-      Data: 
-    - Name: m_SubObjectName
-      Entry: 6
-      Data: 
-    - Name: m_SubObjectType
-      Entry: 6
-      Data: 
-    - Name: m_SubObjectGUID
-      Entry: 6
-      Data: 
-    - Name: m_EditorAssetChanged
-      Entry: 5
-      Data: false
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: ActionImage
       Entry: 7
-      Data: 3|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+      Data: 2|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 6

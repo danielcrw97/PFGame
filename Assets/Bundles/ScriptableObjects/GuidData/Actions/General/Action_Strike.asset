@@ -97,38 +97,16 @@ MonoBehaviour:
     - Name: ActionScorer
       Entry: 6
       Data: 
-    - Name: AnimationReference
-      Entry: 7
-      Data: 4|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
-        UnityEngine.AnimationModule]], Unity.Addressables
-    - Name: m_AssetGUID
-      Entry: 6
-      Data: 
-    - Name: m_SubObjectName
-      Entry: 6
-      Data: 
-    - Name: m_SubObjectType
-      Entry: 6
-      Data: 
-    - Name: m_SubObjectGUID
-      Entry: 6
-      Data: 
-    - Name: m_EditorAssetChanged
-      Entry: 5
-      Data: false
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: ActionImage
       Entry: 7
-      Data: 5|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+      Data: 4|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 1
-      Data: 913049fbce00fa1488723285a835a7e7
+      Data: 5279d0dd74459644185e7bfa51ff9682
     - Name: m_SubObjectName
       Entry: 1
-      Data: ICON_FantasyWarrior_Stat_Strength02_Clean
+      Data: 4
     - Name: m_SubObjectType
       Entry: 1
       Data: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,

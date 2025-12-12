@@ -109,7 +109,7 @@ MonoBehaviour:
       Data: 5|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
     - Name: CharacterEnum
       Entry: 3
-      Data: 0
+      Data: 1
     - Name: StatusGuid
       Entry: 7
       Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.StatusSO, Assembly-CSharp]],
@@ -171,7 +171,7 @@ MonoBehaviour:
       Data: 7|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
     - Name: CharacterEnum
       Entry: 3
-      Data: 0
+      Data: 1
     - Name: StatusGuid
       Entry: 7
       Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.StatusSO, Assembly-CSharp]],
@@ -262,38 +262,16 @@ MonoBehaviour:
     - Name: ActionScorer
       Entry: 6
       Data: 
-    - Name: AnimationReference
-      Entry: 7
-      Data: 9|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
-        UnityEngine.AnimationModule]], Unity.Addressables
-    - Name: m_AssetGUID
-      Entry: 6
-      Data: 
-    - Name: m_SubObjectName
-      Entry: 6
-      Data: 
-    - Name: m_SubObjectType
-      Entry: 6
-      Data: 
-    - Name: m_SubObjectGUID
-      Entry: 6
-      Data: 
-    - Name: m_EditorAssetChanged
-      Entry: 5
-      Data: false
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: ActionImage
       Entry: 7
-      Data: 10|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+      Data: 9|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 1
-      Data: bd6261da97e17504f940c84f65297a3d
+      Data: 7c44ac67d9efa5f468f39f3841af823a
     - Name: m_SubObjectName
       Entry: 1
-      Data: ICON_FantasyWarrior_Status_Dead01_Clean
+      Data: 37
     - Name: m_SubObjectType
       Entry: 1
       Data: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral,
