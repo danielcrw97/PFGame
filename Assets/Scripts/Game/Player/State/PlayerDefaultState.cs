@@ -32,6 +32,7 @@ namespace PFGame.Player
             // TODO dcrowe - Put this into data
             _navigatableLayer = (1 << LayerMask.NameToLayer("Floor")) | (1 << LayerMask.NameToLayer("Stairs"));
         }
+
         public override void Process()
         {
             base.Process();
