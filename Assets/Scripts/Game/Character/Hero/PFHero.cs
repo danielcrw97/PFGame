@@ -3,6 +3,7 @@ using Data;
 using Library;
 using NUnit.Framework;
 using PFGame.Data;
+using PFGame.Weapon;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,14 +19,16 @@ namespace PFGame.Character
         Legendary = 8,
     }
 
-    public enum AttributeScore
+    public enum PFAttribute
     {
         Strength,
         Dexterity,
         Consitution,
         Intelligence,
         Wisdom,
-        Charisma
+        Charisma,
+
+        INVALID
     }
    
     public class PFHero : PFCharacter
@@ -76,12 +79,21 @@ namespace PFGame.Character
             AddSkillActions();
         }
 
-        public override sbyte CalculateProficiencyBonus(PFProficiency proficiency)
+        public override sbyte CalculateProficiencyBonus(PFProficiency proficiency, PFAttribute forcedAttribute)
         {
             sbyte finalBonus = 0;
             if(_heroData.Proficiencies.TryGetValue(proficiency, out PFProficiencyRank rank))
             {
                 finalBonus += (sbyte)(GetData().Level + rank);
+            }
+
+            if(forcedAttribute != PFAttribute.INVALID)
+            {
+                finalBonus += GetAttributeModifier(forcedAttribute);
+            }
+            else
+            {
+                finalBonus += GetAttributeModifier(GetAttributeForProficiency(proficiency));
             }
 
             return finalBonus;
@@ -110,21 +122,21 @@ namespace PFGame.Character
             }
         }
 
-        public sbyte GetAttributeModifier(AttributeScore abilityScore)
+        public sbyte GetAttributeModifier(PFAttribute abilityScore)
         {
             switch(abilityScore)
             {
-                case AttributeScore.Strength:
+                case PFAttribute.Strength:
                     return _heroData.AttributeBonuses.Strength;
-                case AttributeScore.Dexterity:
+                case PFAttribute.Dexterity:
                     return _heroData.AttributeBonuses.Dexterity;
-                case AttributeScore.Consitution:
+                case PFAttribute.Consitution:
                     return _heroData.AttributeBonuses.Constitution;
-                case AttributeScore.Intelligence:
+                case PFAttribute.Intelligence:
                     return _heroData.AttributeBonuses.Intelligence;
-                case AttributeScore.Wisdom:
+                case PFAttribute.Wisdom:
                     return _heroData.AttributeBonuses.Wisdom;
-                case AttributeScore.Charisma:
+                case PFAttribute.Charisma:
                     return _heroData.AttributeBonuses.Charisma;           
             }
 
@@ -141,6 +153,49 @@ namespace PFGame.Character
         void GenerateCharacterDataFromHeroData()
         {
 
+        }
+
+        static PFAttribute GetAttributeForProficiency(PFProficiency proficiency)
+        {
+            switch(proficiency)
+            {
+                case PFProficiency.SimpleWeapons:
+                case PFProficiency.MartialWeapons:
+                case PFProficiency.AdvancedWeapons:
+                case PFProficiency.Athletics:
+                    return PFAttribute.Strength;
+
+                case PFProficiency.Acrobatics:
+                case PFProficiency.Thievery:
+                case PFProficiency.Stealth:
+                case PFProficiency.AC:
+                case PFProficiency.Reflex:
+                    return PFAttribute.Dexterity;
+
+                case PFProficiency.Fortitude:
+                    return PFAttribute.Consitution;
+
+                case PFProficiency.Arcana:
+                case PFProficiency.Crafting:
+                case PFProficiency.Occultism:
+                case PFProficiency.Society:
+                    return PFAttribute.Intelligence;
+
+                case PFProficiency.Medicine:
+                case PFProficiency.Nature:
+                case PFProficiency.Survival:
+                case PFProficiency.Will:
+                    return PFAttribute.Wisdom;
+
+                case PFProficiency.Deception:
+                case PFProficiency.Diplomacy:
+                case PFProficiency.Intimidation:
+                case PFProficiency.Performance:
+                    return PFAttribute.Charisma;
+
+                default:
+                    return PFAttribute.Intelligence;
+            }
         }
     }
 }

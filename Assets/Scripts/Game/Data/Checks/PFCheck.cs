@@ -3,6 +3,9 @@ using PFGame.Dice;
 using Sirenix.Utilities;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor.Localization.Plugins.XLIFF.V12;
+using UnityEditor.Timeline.Actions;
+using UnityEngine;
 
 namespace PFGame.Data
 {
@@ -35,16 +38,27 @@ namespace PFGame.Data
         public int DamageDealt;
     }
 
+    public struct CheckParams
+    {
+        public WeaponTraits WeaponTraits;
+        public sbyte ForcedProfModifier;
+        public bool ForceProfModifier;
+    }
+
     public struct PFCheckMaker
     {
         PFCheck _check;
+        CheckParams _params;
         CheckResult _result;
+
+        public CheckResult Result => _result;
 
         // TODO dcrowe - Map of targets to results!
 
-        public PFCheckMaker(in PFCheck checkToMake)
+        public PFCheckMaker(in PFCheck checkToMake, CheckParams checkParams)
         {
             _check = checkToMake;
+            _params = checkParams;
             _result = CheckResult.Failure;  
         }
 
@@ -57,22 +71,11 @@ namespace PFGame.Data
                 return;
             }
 
-            // TODO have all targets make check for say AOE spell
-            PFCharacter characterPerformingCheck = _check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.Source : context.MainTarget.CharacterTarget;
-            if (!characterPerformingCheck)
-                return;
-
-            sbyte profBonus = characterPerformingCheck.CalculateProficiencyBonus(_check.CheckProficiency);
-            // Apply status modifiers
-            // Apply inventory item modifiers
-            // Apply MAP if attack
-
-            sbyte checkDC = characterPerformingCheck.CalculateProficiencyDC(_check.DCProficiency);
-            // Apply status modifiers
-            // Apply inventory item modifiers
+            sbyte finalBonus = CalculateCheckModifier(in context);
+            sbyte finalDC = CalculateCheckDC(in context);
 
             GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
-            _result = diceManager.RollCheck(profBonus, checkDC);
+            _result = diceManager.RollCheck(finalBonus, finalDC);
         }
 
         public void ApplyEffects(in PFActionContext context)
@@ -95,6 +98,46 @@ namespace PFGame.Data
                     }
                 }
             }
+        }
+
+        sbyte CalculateCheckModifier(in PFActionContext context)
+        {
+            // TODO have all targets make check for say AOE spell
+            PFCharacter checkCharacter = _check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.Source : context.MainTarget.CharacterTarget;
+            if (!checkCharacter)
+            {
+                Debug.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null source");
+                return 0;
+            }
+
+            sbyte profBonus = _params.ForceProfModifier ? _params.ForcedProfModifier : checkCharacter.CalculateProficiencyBonus(_check.CheckProficiency, PFAttribute.INVALID);
+
+            ModifierBlock checkModifierBlock = new ModifierBlock();
+            checkCharacter.StatusComponent.AddStatusModifiers(ref checkModifierBlock);
+            // Apply inventory item modifiers
+            // Apply MAP if attack
+
+            sbyte finalBonus = checkModifierBlock.GetResultFromModifiers(profBonus);
+            return finalBonus;
+        }
+
+        sbyte CalculateCheckDC(in PFActionContext context)
+        {
+            PFCharacter dcCharacter = _check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.MainTarget.CharacterTarget : context.Source;
+            if (!dcCharacter)
+            {
+                Debug.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null target");
+                return 0;
+            }
+
+            sbyte checkDC = dcCharacter.CalculateProficiencyDC(_check.DCProficiency);
+
+            ModifierBlock dcModifierBlock = new ModifierBlock();
+            dcCharacter.StatusComponent.AddStatusModifiers(ref dcModifierBlock);
+            // Apply inventory item modifiers
+
+            sbyte finalDC = dcModifierBlock.GetResultFromModifiers(checkDC);
+            return finalDC;
         }
 
         List<ConditionalEffect> GetEffectsToApplyFromResult(CheckResult checkResult)

@@ -7,6 +7,7 @@ using PFGame.Combat;
 using PFGame.Data;
 using PFGame.Health;
 using PFGame.Player;
+using PFGame.Status;
 using PFGame.VFX;
 using Sirenix.OdinInspector;
 using System;
@@ -17,6 +18,7 @@ using static Pathfinding.BlockManager;
 
 namespace PFGame.Character
 {
+    // NOTE : If you add to this list, please add corresponding attribute in GetAttributeForProficiency
     public enum PFProficiency : sbyte
     {
         None,
@@ -42,7 +44,9 @@ namespace PFGame.Character
         Society,
         Stealth,
         Survival,
-        Thievery
+        Thievery,
+        AC,
+
     }
 
     public class PFCharacter : MonoBehaviour
@@ -71,6 +75,9 @@ namespace PFGame.Character
         [SerializeField, HideInPlayMode]
         HealthComponent _healthComponent;
 
+        [SerializeField, HideInPlayMode]
+        PFStatusComponent _statusComponent;
+
         public PFCombatComponent CombatComponent { get { return _combatComponent; }}
         public NavigationComponent NavigationComponent { get { return _navigationComponent; }}
         public PFTaskComponent TaskComponent { get {return _taskComponent; }}
@@ -82,6 +89,8 @@ namespace PFGame.Character
         public CharacterAnimator CharacterAnimator { get { return _characterAnimator; }}
 
         public HealthComponent HealthComponent {  get { return _healthComponent; } }
+
+        public PFStatusComponent StatusComponent {  get { return _statusComponent; } }
 
         bool _isHero;
 
@@ -116,14 +125,19 @@ namespace PFGame.Character
         // NPCs and PCs calculate profiencies differently
         // PCs use proficiency ranks (e.g. trained) and ability bonus (e.g. strength)
         // NPCs use ranks supplied in data
-        public virtual sbyte CalculateProficiencyBonus(PFProficiency proficiency)
+        public virtual sbyte CalculateProficiencyBonus(PFProficiency proficiency, PFAttribute forcedAttribute)
         {
             return 0;
         }
 
         public sbyte CalculateProficiencyDC(PFProficiency proficiency)
         {
-            return (sbyte)(10 + CalculateProficiencyBonus(proficiency));
+            if(proficiency == PFProficiency.AC)
+            {
+                return GetCurrentAC();
+            }
+
+            return (sbyte)(10 + CalculateProficiencyBonus(proficiency, PFAttribute.INVALID));
         }
 
         public bool IsHero()
@@ -197,6 +211,7 @@ namespace PFGame.Character
             TryGetComponent<CharacterAnimator>(out _characterAnimator);
             TryGetComponent<CapsuleCollider>(out _capsuleCollider);
             TryGetComponent<HealthComponent>(out _healthComponent);
+            TryGetComponent<PFStatusComponent>(out _statusComponent);
         }
     }
 }

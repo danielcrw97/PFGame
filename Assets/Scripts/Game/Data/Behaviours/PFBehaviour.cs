@@ -81,7 +81,7 @@ namespace PFGame.Data
                     IsRHAttack = true
                 };
 
-                return new WeaponAttackTask(context.Source, attackParams);
+                return new WeaponAttackTask(context.Source, in context, attackParams);
             }
 
             return null;

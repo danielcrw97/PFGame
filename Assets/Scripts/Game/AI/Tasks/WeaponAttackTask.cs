@@ -29,7 +29,7 @@ namespace PFGame.AI
     {
         static readonly float _taskTimeout = 5.0f;
 
-        ActionData _actionData;
+        PFActionContext _actionContext;
 
         WeaponAttackParams _params;
         WeaponData _weaponData;
@@ -38,14 +38,17 @@ namespace PFGame.AI
         NavigationComponent _navComponent;
 
         PFHero _sourceHero;
-        CheckResult _hitResult = CheckResult.Failure;
         bool _appliedOutcome = false;
 
-        static EffectBlock _defaultAttackEffects;
+        PFCheckMaker _checkMaker;
 
-        public WeaponAttackTask(PFCharacter character, WeaponAttackParams attackParams) : base(character)
+        List<ConditionalEffect> _critHitEffects = new List<ConditionalEffect>();
+        List<ConditionalEffect> _hitEffects = new List<ConditionalEffect>();
+
+        public WeaponAttackTask(PFCharacter character, in PFActionContext actionContext, WeaponAttackParams attackParams) : base(character)
         {
             _params = attackParams;
+            _actionContext = actionContext;
             Unity.Assertions.Assert.IsNotNull(_params.Target);
         }
 
@@ -58,6 +61,9 @@ namespace PFGame.AI
         {
             base.OnEnter();
 
+            _critHitEffects.Clear();
+            _hitEffects.Clear();
+
             PFCharacter sourceChar = GetCharacter();
 
             _animator = sourceChar.GetComponent<CharacterAnimator>();
@@ -67,11 +73,10 @@ namespace PFGame.AI
 
             sourceChar.TryGetComponent<NavigationComponent>(out _navComponent);
 
-            GuidManagerMap.ActionManager.TryGetGuidObject(_params.ActionGuid, out _actionData);
-
             _animator.TriggerWeaponAttack(true);
 
-            if(sourceChar is PFHero)
+            PFProficiency weaponProficiency = PFProficiency.None;
+            if (sourceChar is PFHero)
             {
                 _sourceHero = (PFHero)sourceChar;
 
@@ -85,12 +90,42 @@ namespace PFGame.AI
                     Debug.LogWarning(string.Format("WeaponAttackTask::ONEnter - No equipment found for character {0}", GetCharacter().name));
                 }
 
-                _hitResult = Combat.CombatHelpers.PerformWeaponAttackRoll(_sourceHero, _params.Target, _weaponData);
+                AddDamageEffectsForRoll(_weaponData.BaseDamage);
+                weaponProficiency = WeaponHelpers.GetProficiencyForWeapon(_weaponData);
             }
             else
             {
-                _hitResult = Combat.CombatHelpers.PerformAttackRoll(sourceChar, _params.Target, _params.AttackBonus, _actionData.WeaponTraits);
+                weaponProficiency = PFProficiency.None;
+
+                if(_params.AttackDamageRolls != null)
+                {
+                    foreach (DamageRoll damageRoll in _params.AttackDamageRolls)
+                    {
+                        AddDamageEffectsForRoll(damageRoll);
+                    }
+                }
             }
+
+            PFCheck hitCheck = new PFCheck
+            {
+                CheckProficiency = WeaponHelpers.GetProficiencyForWeapon(in _weaponData),
+                DCProficiency = PFProficiency.AC,
+                CharacterToPerformCheck = ContextualCharacterEnum.Source,
+                Effects = new EffectBlock
+                {
+                    CritSuccessEffects = _critHitEffects,
+                    SuccessEffects = _hitEffects
+                }
+            };
+
+            _checkMaker = new PFCheckMaker(hitCheck, new CheckParams
+            {
+                WeaponTraits = _weaponData.WeaponTraits,
+                ForceProfModifier = !sourceChar.IsHero(),
+                ForcedProfModifier = _params.AttackBonus
+            });
+
+            _checkMaker.MakeCheck(_actionContext);
         }
 
         public override void Process()
@@ -144,68 +179,37 @@ namespace PFGame.AI
             // We'd do that here instead of the default effect - dealing weapon damage
             // This is so we don't have to setup effects for every attack, but can still have special behaviours
 
-            if (_hitResult >= CheckResult.Success)
-            {
-                if(_sourceHero)
-                {
-                    DealRealWeaponDamage();
-                }
-                else
-                {
-                    DealActionDamage();
-                }
-            }
-            else
+            _checkMaker.ApplyEffects(in _actionContext);
+
+            if(_checkMaker.Result <= CheckResult.Failure)
             {
                 DisplayMissText();
             }
         }
 
-        void DealRealWeaponDamage()
+        void AddDamageEffectsForRoll(DamageRoll damageRoll)
         {
-            // Add on dice for striking runes
-            // Add other damage dice
-            ApplyDamageEffect(_weaponData.BaseDamage);
-        }
-
-        void DealActionDamage()
-        {
-            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
-            if(_params.AttackDamageRolls != null)
-            {
-                foreach(DamageRoll damageRoll in _params.AttackDamageRolls)
-                {
-                    ApplyDamageEffect(damageRoll);
-                }
-            }
-        }
-
-        void ApplyDamageEffect(DamageRoll damageRoll)
-        {
+            ConditionalEffect conditionalEffect = new ConditionalEffect();
             PFEffectDealDamage dealDamageEffect = new PFEffectDealDamage();
             dealDamageEffect.CharacterEnum = ContextualCharacterEnum.Target;
             dealDamageEffect.DamageRoll = damageRoll;
+            conditionalEffect.Effect = dealDamageEffect;
 
-            EffectContext effectContext = new EffectContext
-            {
-                Source = GetCharacter(),
-                Target = new PFTarget(_params.Target)
-            };
-            dealDamageEffect.ApplyEffect(ref effectContext);
+            ConditionalEffect conditionalCritEffect = new ConditionalEffect();
+            PFEffectDealDamage critDamageEffect = new PFEffectDealDamage();
+            critDamageEffect.CharacterEnum = ContextualCharacterEnum.Target;
+            critDamageEffect.DamageRoll = damageRoll;
+            critDamageEffect.DamageFlags = critDamageEffect.DamageFlags | DamageFlags.DealDouble;
+            conditionalCritEffect.Effect = critDamageEffect;
 
-            DisplayDamageNumber(effectContext.DamageDealt);
+            _hitEffects.Add(conditionalEffect);
+            _critHitEffects.Add(conditionalCritEffect);
         }
 
         void DisplayMissText()
         {
             GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-            globalPopups.InfoText.Spawn(_params.Target.GetPosAtTopOfCharacter(), _hitResult == CheckResult.CriticalFailure ? "Critical Miss" : "Miss", _params.Target.transform);
-        }
-
-        void DisplayDamageNumber(int damageNum)
-        {
-            GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-            globalPopups.DamageResult.Spawn(_params.Target.GetPosAtTopOfCharacter(), damageNum, _params.Target.transform);
+            globalPopups.InfoText.Spawn(_params.Target.GetPosAtTopOfCharacter(), _checkMaker.Result == CheckResult.CriticalFailure ? "Critical Miss" : "Miss", _params.Target.transform);
         }
     }
 }

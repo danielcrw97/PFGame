@@ -123,6 +123,23 @@ namespace PFGame.Status
             }
         }
 
+        public void AddStatusModifiers(ref ModifierBlock modifierBlock)
+        {
+            foreach (Status status in _statuses)
+            {
+                if (!GuidManagerMap.StatusManager.TryGetGuidObject(status.StatusGuid, out StatusData statusData))
+                    continue;
+
+                if (statusData.Modifiers == null)
+                    continue;
+
+                foreach(PFModifier modifier in statusData.Modifiers)
+                {
+                    modifierBlock.AddModifierToBlock(modifier, statusData.Name);
+                }
+            }
+        }
+
         void OnTurnEnded()
         {
             for(int i = 0; i < _statuses.Count; ++i)

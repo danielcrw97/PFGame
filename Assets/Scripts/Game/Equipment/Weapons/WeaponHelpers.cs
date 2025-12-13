@@ -26,19 +26,19 @@ namespace PFGame.Equipment
             return PFProficiency.SimpleWeapons;
         }
 
-        public static AttributeScore GetAttributeForWeapon(PFHero hero, in WeaponData weaponData)
+        public static PFAttribute GetAttributeForWeapon(PFHero hero, in WeaponData weaponData)
         {
             if(weaponData.WeaponType == WeaponType.Ranged)
             {
-                return AttributeScore.Dexterity;
+                return PFAttribute.Dexterity;
             }
 
-            if(weaponData.WeaponTraits.HasFlag(WeaponTraits.Finesse) && hero.GetAttributeModifier(AttributeScore.Dexterity) >= hero.GetAttributeModifier(AttributeScore.Strength))
+            if(weaponData.WeaponTraits.HasFlag(WeaponTraits.Finesse) && hero.GetAttributeModifier(PFAttribute.Dexterity) >= hero.GetAttributeModifier(PFAttribute.Strength))
             {
-                return AttributeScore.Dexterity;
+                return PFAttribute.Dexterity;
             }
 
-            return AttributeScore.Strength;
+            return PFAttribute.Strength;
         }
     }
 }

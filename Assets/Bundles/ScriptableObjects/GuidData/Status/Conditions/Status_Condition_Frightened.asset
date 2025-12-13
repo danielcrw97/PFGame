@@ -92,12 +92,12 @@ MonoBehaviour:
     - Name: 
       Entry: 7
       Data: PFGame.PFModifier, Assembly-CSharp
-    - Name: BonusAmount
+    - Name: ModifierAmount
       Entry: 3
-      Data: -1
-    - Name: BonusType
+      Data: 0
+    - Name: ModifierType
       Entry: 3
-      Data: 2
+      Data: 0
     - Name: ValidityFlags
       Entry: 3
       Data: 1

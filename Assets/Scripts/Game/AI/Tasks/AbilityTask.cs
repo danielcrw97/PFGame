@@ -41,7 +41,7 @@ namespace PFGame.AI
             _abilityParams = abilityParams;
             _triggeredAnims = false;
 
-            _checkMaker = new PFCheckMaker(_abilityParams.AbilityCheck);
+            _checkMaker = new PFCheckMaker(_abilityParams.AbilityCheck, new CheckParams());
         }
 
         public override PFTaskType GetTaskType()

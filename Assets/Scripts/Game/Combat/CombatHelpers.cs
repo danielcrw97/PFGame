@@ -15,18 +15,6 @@ namespace PFGame.Combat
             return encounterManager.IsInEncounter(character);
         }
 
-        public static CheckResult PerformWeaponAttackRoll(PFHero source, PFCharacter target, in WeaponData weaponData)
-        {
-            // Add weapon modifiers
-            sbyte profBonus = source.CalculateProficiencyBonus(WeaponHelpers.GetProficiencyForWeapon(weaponData));
-            sbyte attributeMod = source.GetAttributeModifier(WeaponHelpers.GetAttributeForWeapon(source, weaponData));
-
-            sbyte baseModifier = (sbyte)(profBonus + attributeMod);
-
-            return PerformAttackRoll(source, target, baseModifier, weaponData.WeaponTraits);
-            
-        }
-
         public static CheckResult PerformAttackRoll(PFCharacter source, PFCharacter target, sbyte attackBonus, WeaponTraits weaponTraits)
         {
             MAPLevel mapLevel = source.CombatComponent.GetMapLevel();
