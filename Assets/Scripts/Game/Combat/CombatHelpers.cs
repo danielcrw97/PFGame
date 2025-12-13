@@ -15,34 +15,20 @@ namespace PFGame.Combat
             return encounterManager.IsInEncounter(character);
         }
 
-        public static CheckResult PerformAttackRoll(PFCharacter source, PFCharacter target, sbyte attackBonus, WeaponTraits weaponTraits)
+        public static PFModifier GetModifierForMAP(MAPLevel mapLevel, bool isAgile)
         {
-            MAPLevel mapLevel = source.CombatComponent.GetMapLevel();
-            sbyte mapModifier = GetModifierForMAP(mapLevel, weaponTraits.HasFlag(WeaponTraits.Agile));
-            // TODO apply status modifiers to attack bonus
+            sbyte mapAmount = (sbyte)(mapLevel == MAPLevel.None ? 0 :
+                mapLevel == MAPLevel.First ? (isAgile ? -4 : -5) :
+                isAgile ? -8 : -10);
 
-            sbyte finalModifier = (sbyte)(attackBonus + mapModifier);
-
-            sbyte targetAC = target.GetCurrentAC();
-            // TODO apply status modifiers to AC
-
-            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
-            return diceManager.RollCheck(finalModifier, targetAC);
-        }
-
-        public static sbyte GetModifierForMAP(MAPLevel mapLevel, bool isAgile)
-        {
-            switch(mapLevel)
+            PFModifier mapModifier = new PFModifier
             {
-                case MAPLevel.None:
-                    return 0;
-                case MAPLevel.First:
-                    return (sbyte)(isAgile ? -4 : -5);
-                case MAPLevel.Second:
-                    return (sbyte)(isAgile ? -8 : -10);
-                default:
-                    return 0;
-            }
+                ModifierAmount = mapAmount,
+                ModifierType = ModifierType.Untyped,
+                ValidityFlags = ModifierValidityFlags.Attack
+            };
+
+            return mapModifier;
         }
 
         public static byte CalculateWeaponAttackBonus(PFCharacter source, in WeaponData weaponData)

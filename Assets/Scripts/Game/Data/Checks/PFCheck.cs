@@ -1,4 +1,5 @@
 ﻿using PFGame.Character;
+using PFGame.Combat;
 using PFGame.Dice;
 using Sirenix.Utilities;
 using System;
@@ -117,17 +118,7 @@ namespace PFGame.Data
 
             sbyte profBonus = _params.ForceProfModifier ? _params.ForcedProfModifier : checkCharacter.CalculateProficiencyBonus(_check.CheckProficiency, PFAttribute.INVALID);
 
-            ModifierValidityFlags validityFlags = ModifierValidityFlags.None;
-            PFModifier.AddValidityFlagsFromProficiency(_check.CheckProficiency, ref validityFlags);
-            PFModifier.AddValidityFlagsFromActionTraits(actionData.Traits, ref validityFlags);
-
-            ModifierBlock checkModifierBlock = new ModifierBlock();
-            checkCharacter.StatusComponent.AddStatusModifiers(ref checkModifierBlock, validityFlags);
-            // Apply inventory item modifiers
-            // Apply MAP if attack
-
-            sbyte finalBonus = checkModifierBlock.GetResultFromModifiers(profBonus);
-            return finalBonus;
+            return CalculateResultWithModifiers(profBonus, checkCharacter, in actionData);
         }
 
         sbyte CalculateCheckDC(in PFActionContext context, in ActionData actionData)
@@ -141,17 +132,33 @@ namespace PFGame.Data
 
             sbyte checkDC = dcCharacter.CalculateProficiencyDC(_check.DCProficiency);
 
-            // Get modifiers
+            return CalculateResultWithModifiers(checkDC, dcCharacter, in actionData);
+        }
+
+        sbyte CalculateResultWithModifiers(sbyte checkValue, PFCharacter checkCharacter, in ActionData actionData)
+        {
             ModifierValidityFlags validityFlags = ModifierValidityFlags.None;
-            PFModifier.AddValidityFlagsFromProficiency(_check.DCProficiency, ref validityFlags);
+            PFModifier.AddValidityFlagsFromProficiency(_check.CheckProficiency, ref validityFlags);
             PFModifier.AddValidityFlagsFromActionTraits(actionData.Traits, ref validityFlags);
 
-            ModifierBlock dcModifierBlock = new ModifierBlock();
-            dcCharacter.StatusComponent.AddStatusModifiers(ref dcModifierBlock, validityFlags);
-            // Apply inventory item modifiers
+            // Add modifiers that are valid from statuses, MAP etc
+            ModifierBlock checkModifierBlock = new ModifierBlock();
 
-            sbyte finalDC = dcModifierBlock.GetResultFromModifiers(checkDC);
-            return finalDC;
+            // Statuses
+            checkCharacter.StatusComponent.AddStatusModifiers(ref checkModifierBlock, validityFlags);
+
+            // MAP
+            PFModifier mapModifier = CombatHelpers.GetModifierForMAP(checkCharacter.CombatComponent.GetMapLevel(), _params.WeaponTraits.HasFlag(WeaponTraits.Agile));
+            if(mapModifier.ModifierAmount != 0)
+            {
+                checkModifierBlock.TryAddModifierToBlock(mapModifier, null, validityFlags);
+            }
+            checkModifierBlock.TryAddModifierToBlock(CombatHelpers.GetModifierForMAP(checkCharacter.CombatComponent.GetMapLevel(), _params.WeaponTraits.HasFlag(WeaponTraits.Agile)), null, validityFlags);
+
+            // Apply inventory item modifiers!
+
+            sbyte finalBonus = checkModifierBlock.GetResultFromModifiers(checkValue);
+            return finalBonus;
         }
 
         List<ConditionalEffect> GetEffectsToApplyFromResult(CheckResult checkResult)

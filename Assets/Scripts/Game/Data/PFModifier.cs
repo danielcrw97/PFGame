@@ -125,7 +125,7 @@ namespace PFGame
             if(modifier.ModifierAmount == 0)
             {
                 Debug.LogWarning(string.Format("ModifierBlock::AddModifierToBlock - Modifier with reason {0} has no modifier amount, data needs adjusting."
-                    , reason.GetLocalizedString()));
+                    , reason != null ? reason.GetLocalizedString() : ""));
 
                 return;
             }
