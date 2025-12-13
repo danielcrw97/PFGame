@@ -46,6 +46,7 @@ namespace PFGame.Character
         Survival,
         Thievery,
         AC,
+        Perception
 
     }
 

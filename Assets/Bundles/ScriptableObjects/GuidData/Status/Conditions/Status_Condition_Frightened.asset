@@ -94,13 +94,13 @@ MonoBehaviour:
       Data: PFGame.PFModifier, Assembly-CSharp
     - Name: ModifierAmount
       Entry: 3
-      Data: 0
+      Data: -1
     - Name: ModifierType
       Entry: 3
-      Data: 0
+      Data: 2
     - Name: ValidityFlags
       Entry: 3
-      Data: 1
+      Data: 4294967295
     - Name: 
       Entry: 8
       Data: 

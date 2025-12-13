@@ -1,6 +1,7 @@
 ﻿using PFGame.Character;
 using PFGame.Dice;
 using Sirenix.Utilities;
+using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEditor.Localization.Plugins.XLIFF.V12;
@@ -50,16 +51,18 @@ namespace PFGame.Data
         PFCheck _check;
         CheckParams _params;
         CheckResult _result;
+        Guid _actionGuid;
 
         public CheckResult Result => _result;
 
         // TODO dcrowe - Map of targets to results!
 
-        public PFCheckMaker(in PFCheck checkToMake, CheckParams checkParams)
+        public PFCheckMaker(in PFCheck checkToMake, CheckParams checkParams, Guid actionGuid)
         {
             _check = checkToMake;
             _params = checkParams;
-            _result = CheckResult.Failure;  
+            _result = CheckResult.Failure;
+            _actionGuid = actionGuid;
         }
 
         public void MakeCheck(in PFActionContext context)
@@ -71,8 +74,10 @@ namespace PFGame.Data
                 return;
             }
 
-            sbyte finalBonus = CalculateCheckModifier(in context);
-            sbyte finalDC = CalculateCheckDC(in context);
+            GuidManagerMap.ActionManager.TryGetGuidObject(_actionGuid, out ActionData actionData);
+
+            sbyte finalBonus = CalculateCheckModifier(in context, actionData);
+            sbyte finalDC = CalculateCheckDC(in context, actionData);
 
             GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
             _result = diceManager.RollCheck(finalBonus, finalDC);
@@ -100,7 +105,7 @@ namespace PFGame.Data
             }
         }
 
-        sbyte CalculateCheckModifier(in PFActionContext context)
+        sbyte CalculateCheckModifier(in PFActionContext context, in ActionData actionData)
         {
             // TODO have all targets make check for say AOE spell
             PFCharacter checkCharacter = _check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.Source : context.MainTarget.CharacterTarget;
@@ -112,8 +117,12 @@ namespace PFGame.Data
 
             sbyte profBonus = _params.ForceProfModifier ? _params.ForcedProfModifier : checkCharacter.CalculateProficiencyBonus(_check.CheckProficiency, PFAttribute.INVALID);
 
+            ModifierValidityFlags validityFlags = ModifierValidityFlags.None;
+            PFModifier.AddValidityFlagsFromProficiency(_check.CheckProficiency, ref validityFlags);
+            PFModifier.AddValidityFlagsFromActionTraits(actionData.Traits, ref validityFlags);
+
             ModifierBlock checkModifierBlock = new ModifierBlock();
-            checkCharacter.StatusComponent.AddStatusModifiers(ref checkModifierBlock);
+            checkCharacter.StatusComponent.AddStatusModifiers(ref checkModifierBlock, validityFlags);
             // Apply inventory item modifiers
             // Apply MAP if attack
 
@@ -121,7 +130,7 @@ namespace PFGame.Data
             return finalBonus;
         }
 
-        sbyte CalculateCheckDC(in PFActionContext context)
+        sbyte CalculateCheckDC(in PFActionContext context, in ActionData actionData)
         {
             PFCharacter dcCharacter = _check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.MainTarget.CharacterTarget : context.Source;
             if (!dcCharacter)
@@ -132,8 +141,13 @@ namespace PFGame.Data
 
             sbyte checkDC = dcCharacter.CalculateProficiencyDC(_check.DCProficiency);
 
+            // Get modifiers
+            ModifierValidityFlags validityFlags = ModifierValidityFlags.None;
+            PFModifier.AddValidityFlagsFromProficiency(_check.DCProficiency, ref validityFlags);
+            PFModifier.AddValidityFlagsFromActionTraits(actionData.Traits, ref validityFlags);
+
             ModifierBlock dcModifierBlock = new ModifierBlock();
-            dcCharacter.StatusComponent.AddStatusModifiers(ref dcModifierBlock);
+            dcCharacter.StatusComponent.AddStatusModifiers(ref dcModifierBlock, validityFlags);
             // Apply inventory item modifiers
 
             sbyte finalDC = dcModifierBlock.GetResultFromModifiers(checkDC);

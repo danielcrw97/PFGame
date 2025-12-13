@@ -123,7 +123,7 @@ namespace PFGame.Status
             }
         }
 
-        public void AddStatusModifiers(ref ModifierBlock modifierBlock)
+        public void AddStatusModifiers(ref ModifierBlock modifierBlock, ModifierValidityFlags modifierValidityFLags)
         {
             foreach (Status status in _statuses)
             {
@@ -135,7 +135,7 @@ namespace PFGame.Status
 
                 foreach(PFModifier modifier in statusData.Modifiers)
                 {
-                    modifierBlock.AddModifierToBlock(modifier, statusData.Name);
+                    modifierBlock.TryAddModifierToBlock(modifier, statusData.Name, modifierValidityFLags);
                 }
             }
         }

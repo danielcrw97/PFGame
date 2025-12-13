@@ -1,6 +1,9 @@
 using NUnit.Framework;
+using PFGame.Character;
+using PFGame.Data;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.Localization;
 
 namespace PFGame
@@ -17,14 +20,16 @@ namespace PFGame
     public enum ModifierValidityFlags : long
     {
         None = 0,
-        All = 1 << 0,
+        Attack = 1 << 0,
         AC = 1 << 1,
         Perception = 1 << 2,
         Fortitude = 1 << 3,
         Reflex = 1 << 4,
         Will = 1 << 5,
+        WeaponAttack = 1 << 6,
         Speed = 1 << 6,
-        Actions = 1 << 7
+
+        All = 0xFFFFFFFF
     }
 
     public struct PFModifier
@@ -32,6 +37,44 @@ namespace PFGame
         public sbyte ModifierAmount;
         public ModifierType ModifierType;
         public ModifierValidityFlags ValidityFlags;
+
+        public static void AddValidityFlagsFromActionTraits(ActionTraits _actionTraits, ref ModifierValidityFlags validityFlags)
+        {
+            if (_actionTraits.HasFlag(ActionTraits.Attack))
+                validityFlags = validityFlags | ModifierValidityFlags.Attack;
+        }
+
+        public static void AddValidityFlagsFromProficiency(PFProficiency proficiency, ref ModifierValidityFlags validityFLags)
+        {
+            switch(proficiency)
+            {
+                case PFProficiency.AC:
+                    validityFLags = validityFLags | ModifierValidityFlags.AC;
+                    break;
+
+                case PFProficiency.Perception:
+                    validityFLags = validityFLags | ModifierValidityFlags.Perception;
+                    break;
+
+                case PFProficiency.Fortitude:
+                    validityFLags = validityFLags | ModifierValidityFlags.Fortitude;
+                    break;
+
+                case PFProficiency.Reflex:
+                    validityFLags = validityFLags | ModifierValidityFlags.Reflex;
+                    break;
+
+                case PFProficiency.Will:
+                    validityFLags = validityFLags | ModifierValidityFlags.Will;
+                    break;
+
+                case PFProficiency.SimpleWeapons:
+                case PFProficiency.MartialWeapons:
+                case PFProficiency.AdvancedWeapons:
+                    validityFLags = validityFLags | ModifierValidityFlags.WeaponAttack;
+                    break;
+            }
+        }
     }
 
     public struct ModifierInfo
@@ -77,8 +120,22 @@ namespace PFGame
             return finalResult;
         }
 
-        public void AddModifierToBlock(PFModifier modifier, LocalizedString reason)
+        public void TryAddModifierToBlock(PFModifier modifier, LocalizedString reason, ModifierValidityFlags validityFlags)
         {
+            if(modifier.ModifierAmount == 0)
+            {
+                Debug.LogWarning(string.Format("ModifierBlock::AddModifierToBlock - Modifier with reason {0} has no modifier amount, data needs adjusting."
+                    , reason.GetLocalizedString()));
+
+                return;
+            }
+
+            // Modifier not valid!
+            if((modifier.ValidityFlags & validityFlags) == 0)
+            {
+                return;
+            }
+
             bool isBonus = modifier.ModifierAmount > 0;
 
             switch(modifier.ModifierType)
@@ -94,33 +151,33 @@ namespace PFGame
                 case ModifierType.Item:
                     if(isBonus)
                     {
-                        TryAddModifierToBlock(ref ItemBonus, modifier, reason);
+                        AddModifierIfBigger(ref ItemBonus, modifier, reason);
                     }
                     else
                     {
-                        TryAddModifierToBlock(ref ItemPenalty, modifier, reason);
+                        AddModifierIfBigger(ref ItemPenalty, modifier, reason);
                     }
                     break;
 
                 case ModifierType.Status:
                     if(isBonus)
                     {
-                        TryAddModifierToBlock(ref StatusBonus, modifier, reason);
+                        AddModifierIfBigger(ref StatusBonus, modifier, reason);
                     }
                     else
                     {
-                        TryAddModifierToBlock(ref StatusPenalty, modifier, reason);
+                        AddModifierIfBigger(ref StatusPenalty, modifier, reason);
                     }
                     break;
 
                 case ModifierType.Circumstance:
                     if(isBonus)
                     {
-                        TryAddModifierToBlock(ref CircumstanceBonus, modifier, reason);
+                        AddModifierIfBigger(ref CircumstanceBonus, modifier, reason);
                     }
                     else
                     {
-                        TryAddModifierToBlock(ref CircumstancePenalty, modifier, reason);
+                        AddModifierIfBigger(ref CircumstancePenalty, modifier, reason);
 
                     }
                     break;
@@ -130,7 +187,7 @@ namespace PFGame
             }
         }
 
-        void TryAddModifierToBlock(ref ModifierInfo modifierInfo, PFModifier modifier, LocalizedString reason)
+        void AddModifierIfBigger(ref ModifierInfo modifierInfo, PFModifier modifier, LocalizedString reason)
         {
             if(MathF.Abs(modifier.ModifierAmount) > MathF.Abs(modifierInfo.Modifier))
             {

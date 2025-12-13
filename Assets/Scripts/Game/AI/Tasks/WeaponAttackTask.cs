@@ -95,7 +95,7 @@ namespace PFGame.AI
             }
             else
             {
-                weaponProficiency = PFProficiency.None;
+                weaponProficiency = PFProficiency.MartialWeapons;
 
                 if(_params.AttackDamageRolls != null)
                 {
@@ -123,7 +123,7 @@ namespace PFGame.AI
                 WeaponTraits = _weaponData.WeaponTraits,
                 ForceProfModifier = !sourceChar.IsHero(),
                 ForcedProfModifier = _params.AttackBonus
-            });
+            }, _params.ActionGuid);
 
             _checkMaker.MakeCheck(_actionContext);
         }
