@@ -1,5 +1,6 @@
 ﻿using PFGame.Character;
 using PFGame.Combat;
+using PFGame.Debug;
 using PFGame.Dice;
 using Sirenix.Utilities;
 using System;
@@ -75,7 +76,7 @@ namespace PFGame.Data
                 return;
             }
 
-            GuidManagerMap.ActionManager.TryGetGuidObject(_actionGuid, out ActionData actionData);
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_actionGuid);
 
             sbyte finalBonus = CalculateCheckModifier(in context, actionData);
             sbyte finalDC = CalculateCheckDC(in context, actionData);
@@ -112,7 +113,7 @@ namespace PFGame.Data
             PFCharacter checkCharacter = _check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.Source : context.MainTarget.CharacterTarget;
             if (!checkCharacter)
             {
-                Debug.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null source");
+                GameLogger.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null source");
                 return 0;
             }
 
@@ -126,7 +127,7 @@ namespace PFGame.Data
             PFCharacter dcCharacter = _check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.MainTarget.CharacterTarget : context.Source;
             if (!dcCharacter)
             {
-                Debug.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null target");
+                GameLogger.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null target");
                 return 0;
             }
 
@@ -153,7 +154,6 @@ namespace PFGame.Data
             {
                 checkModifierBlock.TryAddModifierToBlock(mapModifier, null, validityFlags);
             }
-            checkModifierBlock.TryAddModifierToBlock(CombatHelpers.GetModifierForMAP(checkCharacter.CombatComponent.GetMapLevel(), _params.WeaponTraits.HasFlag(WeaponTraits.Agile)), null, validityFlags);
 
             // Apply inventory item modifiers!
 

@@ -2,6 +2,7 @@ using Data;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
+using PFGame.Debug;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -55,6 +56,7 @@ namespace PFGame.Status
                 if(status.StatusGuid == statusGuid)
                 {
                     removeIndex = currentIndex;
+                    break;
                 }
 
                 currentIndex++;
@@ -64,13 +66,15 @@ namespace PFGame.Status
             {
                 _statuses.RemoveAt(removeIndex);
             }
+            _existingStatuses.Remove(statusGuid);
         }
 
         public void AddStatus(Guid statusGuid, PFCharacter source, PFDuration duration, byte rank = 1)
         {
-            if(!GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out StatusData statusData))
+            ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out bool success);
+            if (!success)
             {
-                Debug.LogWarning(string.Format("Found no status with GUID {0}", statusGuid.ToString()));
+                GameLogger.LogWarning(string.Format("Found no status with GUID {0}", statusGuid.ToString()));
                 return;
             }
 
@@ -127,7 +131,8 @@ namespace PFGame.Status
         {
             foreach (Status status in _statuses)
             {
-                if (!GuidManagerMap.StatusManager.TryGetGuidObject(status.StatusGuid, out StatusData statusData))
+                ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(status.StatusGuid, out bool success);
+                if (!success)
                     continue;
 
                 if (statusData.Modifiers == null)
@@ -146,7 +151,8 @@ namespace PFGame.Status
             {
                 Status status = _statuses[i];
 
-                if (!GuidManagerMap.StatusManager.TryGetGuidObject(status.StatusGuid, out StatusData statusData))
+                ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(status.StatusGuid, out bool success);
+                if (!success)
                     continue;
 
                 if (!statusData.Flags.HasFlag(StatusFlags.IsRanked))

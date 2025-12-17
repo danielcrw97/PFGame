@@ -1,6 +1,7 @@
 using Pathfinding;
 using PFGame.Character;
 using PFGame.Combat;
+using PFGame.Debug;
 using PFGame.VFX;
 using System.Collections.Generic;
 using TMPro;
@@ -34,7 +35,7 @@ namespace PFGame.AI
 
             if(!_navComponent)
             {
-                Debug.LogError("MoveToPositionTask::OnEnter - Null nav component for character");
+                GameLogger.LogError("MoveToPositionTask::OnEnter - Null nav component for character");
                 QuitState();
                 return;
             }

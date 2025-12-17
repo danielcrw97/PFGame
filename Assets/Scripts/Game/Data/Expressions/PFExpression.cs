@@ -45,7 +45,8 @@ namespace PFGame.Data
                 if (hero.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
                 {
                     Guid equippedWeapon = equipmentComp.GetEquippedWeapon(UseOffhand);
-                    if(GuidManagerMap.WeaponManager.TryGetGuidObject(equippedWeapon, out WeaponData weaponData))
+                    ref readonly WeaponData weaponData = ref GuidManagerMap.WeaponManager.TryGetGuidObject(equippedWeapon, out bool success);
+                    if (success)
                     {
                         return weaponData.WeaponTraits.HasFlag(WeaponTraits.Reach) ? 10 : 5;
                     }

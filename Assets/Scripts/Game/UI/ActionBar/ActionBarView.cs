@@ -53,11 +53,17 @@ namespace PFGame.UI.View
             {
                 ActionBarSlot barSlot = _slotList[i];
 
-                bool canUseAction = false;
-
                 Guid actionGuid = actionGuidList.Count > i ? actionGuidList[i] : Guid.Empty;
-                GuidObjectManager<ActionData> actionManager = GuidManagerMap.ActionManager;
-                if(actionGuid != Guid.Empty && actionManager.TryGetGuidObject(actionGuid, out ActionData actionData))
+
+                if (actionGuid == Guid.Empty)
+                {
+                    barSlot.SetAction(actionGuid, false);
+                    continue;
+                }
+
+                bool canUseAction = false;
+                ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(actionGuid, out bool success);
+                if (success)
                 {
                     // TODO make async?
                     if(actionData.ActionImage.IsValid())

@@ -1,5 +1,6 @@
 using PFGame.Character;
 using PFGame.Combat;
+using PFGame.Debug;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
 
@@ -26,7 +27,7 @@ namespace PFGame.AI
             _navComponent = GetCharacter().GetComponent<NavigationComponent>();
             if (!_navComponent)
             {
-                Debug.LogError(string.Format("MoveDownPathTask::OnEnter - No nav component for {0}", GetCharacter().GetData().Name));
+                GameLogger.LogError(string.Format("MoveDownPathTask::OnEnter - No nav component for {0}", GetCharacter().GetData().Name));
                 QuitState();
                 return;
             }

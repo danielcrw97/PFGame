@@ -2,6 +2,7 @@
 using PFGame.Animation;
 using PFGame.Character;
 using PFGame.Data;
+using PFGame.Debug;
 using PFGame.Dice;
 using PFGame.Equipment;
 using PFGame.Health;
@@ -32,12 +33,10 @@ namespace PFGame.AI
         PFActionContext _actionContext;
 
         WeaponAttackParams _params;
-        WeaponData _weaponData;
 
         CharacterAnimator _animator;
         NavigationComponent _navComponent;
 
-        PFHero _sourceHero;
         bool _appliedOutcome = false;
 
         PFCheckMaker _checkMaker;
@@ -75,27 +74,32 @@ namespace PFGame.AI
 
             _animator.TriggerWeaponAttack(true);
 
-            PFProficiency weaponProficiency = PFProficiency.None;
+            PFProficiency weaponProficiency = PFProficiency.SimpleWeapons;
+            WeaponTraits weaponTraits = WeaponTraits.None;
             if (sourceChar is PFHero)
             {
-                _sourceHero = (PFHero)sourceChar;
-
                 if (sourceChar.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
                 {
                     Guid mainWeapon = equipmentComp.GetEquippedWeapon();
-                    GuidManagerMap.WeaponManager.TryGetGuidObject(mainWeapon, out _weaponData);
+                    ref readonly WeaponData weaponData = ref GuidManagerMap.WeaponManager.TryGetGuidObject(mainWeapon, out bool success);
+                    if(success)
+                    {
+                        AddDamageEffectsForRoll(weaponData.BaseDamage);
+                        weaponProficiency = WeaponHelpers.GetProficiencyForWeapon(weaponData);
+                        weaponTraits = weaponData.WeaponTraits;
+                    }
                 }
                 else
                 {
-                    Debug.LogWarning(string.Format("WeaponAttackTask::ONEnter - No equipment found for character {0}", GetCharacter().name));
+                    GameLogger.LogWarning(string.Format("WeaponAttackTask::ONEnter - No equipment found for character {0}", GetCharacter().name));
                 }
-
-                AddDamageEffectsForRoll(_weaponData.BaseDamage);
-                weaponProficiency = WeaponHelpers.GetProficiencyForWeapon(_weaponData);
             }
             else
             {
                 weaponProficiency = PFProficiency.MartialWeapons;
+
+                ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_params.ActionGuid);
+                weaponTraits = actionData.WeaponTraits;
 
                 if(_params.AttackDamageRolls != null)
                 {
@@ -108,7 +112,7 @@ namespace PFGame.AI
 
             PFCheck hitCheck = new PFCheck
             {
-                CheckProficiency = WeaponHelpers.GetProficiencyForWeapon(in _weaponData),
+                CheckProficiency = weaponProficiency,
                 DCProficiency = PFProficiency.AC,
                 CharacterToPerformCheck = ContextualCharacterEnum.Source,
                 Effects = new EffectBlock
@@ -120,7 +124,7 @@ namespace PFGame.AI
 
             _checkMaker = new PFCheckMaker(hitCheck, new CheckParams
             {
-                WeaponTraits = _weaponData.WeaponTraits,
+                WeaponTraits = weaponTraits,
                 ForceProfModifier = !sourceChar.IsHero(),
                 ForcedProfModifier = _params.AttackBonus
             }, _params.ActionGuid);

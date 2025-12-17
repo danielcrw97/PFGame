@@ -14,5 +14,10 @@ namespace PFGame.Data
         {
             return "StatusSO";
         }
+
+        protected override BaseGuidObjectManager GetGuidObjectManager()
+        {
+            return GuidManagerMap.StatusManager;
+        }
     }
 }

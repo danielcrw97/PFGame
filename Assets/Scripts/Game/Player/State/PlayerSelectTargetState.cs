@@ -3,6 +3,7 @@ using PFGame.AI;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
+using PFGame.Debug;
 using PFGame.Navigation;
 using System;
 using UnityEngine;
@@ -22,7 +23,8 @@ namespace PFGame.Player
         InputAction _backAction;
 
         SelectTargetParams _params;
-        ActionData _actionData;
+
+        int _displayedActionCost;
 
         public PlayerSelectTargetState(SelectTargetParams selectTargetParams)
         {
@@ -33,12 +35,15 @@ namespace PFGame.Player
         {
             base.OnEnter();
 
-            if(!GuidManagerMap.ActionManager.TryGetGuidObject(_params.ActionGuid, out _actionData))
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(_params.ActionGuid, out bool found);
+            if (!found)
             {
-                Debug.LogError(string.Format("PlayerSelectTargetParams::OnEnter - No action data for action with guid {0}", _params.ActionGuid.ToString()));
+                GameLogger.LogError(string.Format("PlayerSelectTargetParams::OnEnter - No action data for action with guid {0}", _params.ActionGuid.ToString()));
                 ReturnToDefaultState();
                 return;
             }
+
+            _displayedActionCost = actionData.ActionCost;
 
             _selectAction = InputSystem.actions.FindAction("Select");
             _backAction = InputSystem.actions.FindAction("Back");
@@ -92,18 +97,20 @@ namespace PFGame.Player
 
         bool IsTargetValid(PFCharacter targetCharacter)
         {
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_params.ActionGuid);
+
             EffectContext conditionContext = new EffectContext
             {
                 Source = _params.SourceCharacter,
                 Target = new PFTarget(targetCharacter)
             };
 
-            if(_actionData.TargetCondition != null && !_actionData.TargetCondition.Evaluate(conditionContext))
+            if(actionData.TargetCondition != null && !actionData.TargetCondition.Evaluate(conditionContext))
             {
                 return false;
             }
 
-            int actionRange = ActionHelpers.GetRangeForAction(_params.SourceCharacter, _actionData);
+            int actionRange = ActionHelpers.GetRangeForAction(_params.SourceCharacter, actionData);
             float maxRealDist = NavigationHelpers.ConvertPFDistanceToRangeDistance(actionRange);
             if (targetCharacter.transform.position.GetXZDist(_params.SourceCharacter.transform.position) >= maxRealDist)
             {
@@ -120,7 +127,7 @@ namespace PFGame.Player
 
         public override int GetDisplayedActionCost()
         {
-            return _actionData.ActionCost;
+            return _displayedActionCost;
         }
     }
 }

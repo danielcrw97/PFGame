@@ -1,20 +1,13 @@
 using Data;
-using Library;
-using NUnit.Framework;
-using Pathfinding;
 using PFGame.Animation;
 using PFGame.Combat;
-using PFGame.Data;
 using PFGame.Health;
-using PFGame.Player;
 using PFGame.Status;
 using PFGame.VFX;
 using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using static Pathfinding.BlockManager;
 
 namespace PFGame.Character
 {
@@ -177,11 +170,24 @@ namespace PFGame.Character
 
         public sbyte GetCurrentSpeed()
         {
-            return _characterData.Speed;
+            const int minSpeed = 5;
+            const int maxSpeed = 100;
+
+            ModifierBlock speedModifierBlock = new ModifierBlock();
+            ModifierValidityFlags validityFlags = ModifierValidityFlags.Speed;
+            _statusComponent.AddStatusModifiers(ref speedModifierBlock, validityFlags);
+
+            sbyte finalSpeed = speedModifierBlock.GetResultFromModifiers(_characterData.Speed);
+            return (sbyte)Mathf.Clamp(finalSpeed, minSpeed, maxSpeed);
         }
 
         public sbyte GetCurrentAC()
         {
+            ModifierBlock acModifierBlock = new ModifierBlock();
+            ModifierValidityFlags validityFlags = ModifierValidityFlags.AC;
+            _statusComponent.AddStatusModifiers(ref acModifierBlock, validityFlags);
+
+            sbyte finalAC = acModifierBlock.GetResultFromModifiers(_characterData.ArmorClass);
             return _characterData.ArmorClass;
         }
 

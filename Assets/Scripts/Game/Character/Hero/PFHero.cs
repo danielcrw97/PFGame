@@ -3,6 +3,7 @@ using Data;
 using Library;
 using NUnit.Framework;
 using PFGame.Data;
+using PFGame.Debug;
 using PFGame.Weapon;
 using System;
 using System.Collections.Generic;
@@ -185,6 +186,7 @@ namespace PFGame.Character
                 case PFProficiency.Nature:
                 case PFProficiency.Survival:
                 case PFProficiency.Will:
+                case PFProficiency.Perception:
                     return PFAttribute.Wisdom;
 
                 case PFProficiency.Deception:
@@ -194,6 +196,7 @@ namespace PFGame.Character
                     return PFAttribute.Charisma;
 
                 default:
+                    GameLogger.LogWarning("PFHero::GetAttributeForProficiency - Could not find attribute for given proficiency");
                     return PFAttribute.Intelligence;
             }
         }

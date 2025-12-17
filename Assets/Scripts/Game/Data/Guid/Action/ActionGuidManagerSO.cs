@@ -14,5 +14,10 @@ namespace PFGame.Data
         {
             return "ActionSO";
         }
+
+        protected override BaseGuidObjectManager GetGuidObjectManager()
+        {
+            return GuidManagerMap.ActionManager;
+        }
     }
 }

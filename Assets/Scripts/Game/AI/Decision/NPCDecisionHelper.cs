@@ -71,15 +71,15 @@ namespace PFGame.AI
 
             foreach (Guid guid in _source.GetAvailableActions())
             {
-                ActionData actionData;
-                if (!GuidManagerMap.ActionManager.TryGetGuidObject(guid, out actionData))
+                GuidManagerMap.ActionManager.TryGetGuidObject(guid, out bool found);
+                if (!found)
                     continue;
 
-                byte baseActionCost = actionData.ActionCost;
+                byte baseActionCost = GetBaseActionCost(guid);
                 if (baseActionCost > _actionsRemaining)
                     continue;
 
-                CalculateValidTargetsForAction(actionData);
+                CalculateValidTargetsForAction(guid);
 
                 foreach(PFTarget target in _actionTargets)
                 {
@@ -88,9 +88,7 @@ namespace PFGame.AI
                         Character = _source
                     };
 
-                    int range = actionData.RangeExpression != null ?
-                        actionData.RangeExpression.Evaluate(expressionContext) : actionData.RangeConstant;
-
+                    int range = GetActionRange(expressionContext, guid);
                     
                     float worldRange = NavigationHelpers.ConvertPFDistanceToRangeDistance(range);
 
@@ -109,7 +107,7 @@ namespace PFGame.AI
                     if (totalActionCost > _actionsRemaining)
                         continue;
 
-                    float newActionScore = ScoreActionForTarget(target, navPath, totalActionCost, actionData);
+                    float newActionScore = ScoreActionForTarget(target, navPath, totalActionCost, guid);
                     if (newActionScore > highestScore)
                     {
                         _decisionOutput = new NPCDecisionOutput
@@ -135,7 +133,7 @@ namespace PFGame.AI
             return _decisionOutput;
         }
 
-        public float ScoreActionForTarget(PFTarget target, ABPath path, byte totalCost, in ActionData actionData)
+        public float ScoreActionForTarget(PFTarget target, ABPath path, byte totalCost, Guid actionGuid)
         {
             ActionScoreParams actionScoreParams = new ActionScoreParams();
             actionScoreParams.Source = _source;
@@ -143,14 +141,19 @@ namespace PFGame.AI
             actionScoreParams.PathForAction = path;
             actionScoreParams.TotalCost = totalCost;
 
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(actionGuid);
             return actionData.ActionScorer ? actionData.ActionScorer.ScoreActionForTarget(actionScoreParams) : 0.0f;
         }
 
-        void CalculateValidTargetsForAction(in ActionData actionData)
+        void CalculateValidTargetsForAction(Guid actionGuid)
         {
             _actionTargets.Clear();
 
-            switch(actionData.SelectionType)
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(actionGuid, out bool found);
+            if (!found)
+                return;
+
+            switch (actionData.SelectionType)
             {
                 case SelectionType.SingleTarget:
                     CalculateValidTargets_SingleTarget(actionData);
@@ -184,6 +187,18 @@ namespace PFGame.AI
 
                 _actionTargets.Add(new PFTarget(potentialCharacter));
             }
+        }
+
+        byte GetBaseActionCost(Guid actionGuid)
+        {
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(actionGuid);
+            return actionData.ActionCost;
+        }
+
+        int GetActionRange(PFExpressionContext context, Guid actionGuid)
+        {
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(actionGuid);
+            return actionData.RangeExpression != null ? actionData.RangeExpression.Evaluate(context) : actionData.RangeConstant;
         }
     }
 }

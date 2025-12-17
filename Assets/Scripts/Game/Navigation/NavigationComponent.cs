@@ -3,6 +3,7 @@ using HighlightPlus;
 using NUnit.Framework;
 using Pathfinding;
 using PFGame.Combat;
+using PFGame.Debug;
 using PFGame.Navigation;
 using PFGame.Serialization;
 using System;
@@ -274,7 +275,7 @@ namespace PFGame.Character
             }
             else
             {
-                Debug.LogError("NavigationComponent::SnapToCombatGrid - Could not find node to snap the character to! Need backup for this.");
+                GameLogger.LogError("NavigationComponent::SnapToCombatGrid - Could not find node to snap the character to! Need backup for this.");
             }
 
             _snappedToGrid = true;
@@ -334,7 +335,10 @@ namespace PFGame.Character
             }
 
             GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
-            gridVisualsManager.ClearMovableAreaVisuals();
+            if(gridVisualsManager != null)
+            {
+                gridVisualsManager.ClearMovableAreaVisuals();
+            }
 
             _reachableNodesPath = null;
         }
