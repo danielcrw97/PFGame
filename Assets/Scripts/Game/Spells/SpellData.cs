@@ -1,3 +1,4 @@
+using PFGame.Data;
 using System;
 
 
@@ -12,32 +13,28 @@ namespace PFGame.Spell
         Level4 = 4,
         Level5 = 5,
 
-        MAX = 3
+        MAX = 5
     }
 
-    public enum SpellType
+    [Flags]
+    public enum SpellTraditionFlags : byte
     {
-        Arcane,
-        Primal,
-        Occult,
-        Divine
+        None = 0,
+        Arcane = 1 << 0,
+        Primal = 1 << 1,
+        Occult = 1 << 2,
+        Divine = 1 << 3,
     }
 
     public struct KnownSpell : IEquatable<KnownSpell>
     {
-        public Guid SpellActionGuid;
+        public GuidObjectRef<SpellSO> SpellGuid;
         public SpellLevel Level;
 
         public bool Equals(KnownSpell other)
         {
-            return SpellActionGuid == other.SpellActionGuid &&
+            return SpellGuid.GetGuid() == other.SpellGuid.GetGuid() &&
                 Level == other.Level;
         }
-    }
-
-    public struct SpellData
-    {
-        public SpellLevel BaseLevel;
-        public SpellType SpellType;
     }
 }

@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using Data;
 using Library;
 using NUnit.Framework;
+using NUnit.Framework.Interfaces;
 using PFGame.Data;
 using PFGame.Debug;
 using PFGame.Weapon;
@@ -48,6 +49,8 @@ namespace PFGame.Character
             _heroData = HeroInitData.HeroData;
 
             base.Awake();
+
+            AddSpells();
 
             GenerateCharacterDataFromHeroData();
         }
@@ -150,7 +153,24 @@ namespace PFGame.Character
             return _heroData;
         }
 
-        // Generate things like AC, saves etc from our class
+        void AddSpells()
+        {
+            if(HeroInitData.InitialSpellbook != null && HeroInitData.InitialSpellbook.GetKnownSpells() != null)
+            {
+                foreach(var knownSpell in HeroInitData.InitialSpellbook.GetKnownSpells())
+                {
+                    ref readonly SpellData spellData = ref GuidManagerMap.SpellManager.TryGetGuidObject(knownSpell.SpellGuid.GetGuid(), out bool success);
+                    if(success)
+                    {
+                        _availableActions.Add(knownSpell.SpellGuid.GetGuid());
+                    }
+                }
+            }
+        }
+
+        // Generate things like AC, saves etc from our class, feats etc
+        // TODO dcrowe Right now we just load in straight from pre made data
+        // Eventually we need this to be automatic for character progression
         void GenerateCharacterDataFromHeroData()
         {
 

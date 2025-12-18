@@ -1,4 +1,5 @@
-﻿using PFGame.Character;
+﻿using Data;
+using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Debug;
 using PFGame.Dice;
@@ -105,6 +106,11 @@ namespace PFGame.Data
                     }
                 }
             }
+
+            if (effectsToApply == null || effectsToApply.Count == 0)
+            {
+                HandleNoEffects(in context);
+            }
         }
 
         sbyte CalculateCheckModifier(in PFActionContext context, in ActionData actionData)
@@ -119,7 +125,7 @@ namespace PFGame.Data
 
             sbyte profBonus = _params.ForceProfModifier ? _params.ForcedProfModifier : checkCharacter.CalculateProficiencyBonus(_check.CheckProficiency, PFAttribute.INVALID);
 
-            return CalculateResultWithModifiers(profBonus, checkCharacter, in actionData);
+            return CalculateResultWithModifiers(profBonus, checkCharacter, in actionData, false);
         }
 
         sbyte CalculateCheckDC(in PFActionContext context, in ActionData actionData)
@@ -133,13 +139,13 @@ namespace PFGame.Data
 
             sbyte checkDC = dcCharacter.CalculateProficiencyDC(_check.DCProficiency);
 
-            return CalculateResultWithModifiers(checkDC, dcCharacter, in actionData);
+            return CalculateResultWithModifiers(checkDC, dcCharacter, in actionData, true);
         }
 
-        sbyte CalculateResultWithModifiers(sbyte checkValue, PFCharacter checkCharacter, in ActionData actionData)
+        sbyte CalculateResultWithModifiers(sbyte checkValue, PFCharacter checkCharacter, in ActionData actionData, bool isDC)
         {
-            ModifierValidityFlags validityFlags = ModifierValidityFlags.None;
-            PFModifier.AddValidityFlagsFromProficiency(_check.CheckProficiency, ref validityFlags);
+            ModifierValidityFlags validityFlags = isDC ? ModifierValidityFlags.DC : ModifierValidityFlags.Check;
+            PFModifier.AddValidityFlagsFromProficiency(isDC ? _check.DCProficiency : _check.CheckProficiency, ref validityFlags);
             PFModifier.AddValidityFlagsFromActionTraits(actionData.Traits, ref validityFlags);
 
             // Add modifiers that are valid from statuses, MAP etc
@@ -175,6 +181,15 @@ namespace PFGame.Data
                     return _check.Effects.CritFailureEffects.IsNullOrEmpty() ? _check.Effects.FailureEffects : _check.Effects.CritFailureEffects;
                 default:
                     return null;
+            }
+        }
+
+        void HandleNoEffects(in PFActionContext context)
+        {
+            if(ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) && context.MainTarget.CharacterTarget)
+            {
+                GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+                globalPopups.InfoText.Spawn(context.MainTarget.CharacterTarget.GetPosAtTopOfCharacter(), "Saved", context.MainTarget.CharacterTarget.transform);
             }
         }
     }

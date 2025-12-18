@@ -29,6 +29,8 @@ namespace PFGame
         Will = 1 << 5,
         WeaponAttack = 1 << 6,
         Speed = 1 << 6,
+        Check = 1 << 7,
+        DC = 1 << 8,
 
         All = 0xFFFFFFFF
     }

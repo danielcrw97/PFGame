@@ -10,13 +10,17 @@ namespace PFGame.Data
         None = 0,
         IsRanked = 1 << 1,
         ReduceRankOnEndOfTurn = 1 << 2,
+        ImmunityToActionsFromSource = 1 << 3,
+        RemoveOnModifierApplied = 1 << 4,
+        Invisible = 1 << 5,
     }
 
     public struct StatusData
     {
         public LocalizedString Name;
         public StatusFlags Flags;
-        public List<PFModifier> Modifiers;
-        public List<Guid> AddedActions;
+        public PFModifier[] Modifiers;
+        public Guid[] AddedActions;
+        public GuidObjectRef<ActionSO> ActionImmunity;
     }
 }

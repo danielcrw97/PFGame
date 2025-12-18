@@ -172,3 +172,73 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: InitialSpellbook
+      Entry: 7
+      Data: 3|PFGame.Spell.SpontaneousSpellbook, Assembly-CSharp
+    - Name: KnownSpells
+      Entry: 7
+      Data: 4|System.Collections.Generic.List`1[[PFGame.Spell.KnownSpell, Assembly-CSharp]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: PFGame.Spell.KnownSpell, Assembly-CSharp
+    - Name: SpellGuid
+      Entry: 7
+      Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.SpellSO, Assembly-CSharp]],
+        Assembly-CSharp
+    - Name: SysGuid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: fd98e8078cd04807b25f7312e11a8556
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Level
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: _spellLevelCaps
+      Entry: 7
+      Data: 5|System.Collections.Generic.Dictionary`2[[PFGame.Spell.SpellLevel, Assembly-CSharp],[System.SByte,
+        mscorlib]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 6|System.Collections.Generic.EnumEqualityComparer`1[[PFGame.Spell.SpellLevel,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 

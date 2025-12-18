@@ -14,11 +14,14 @@ namespace PFGame.Health
         short _maxHealth;
         short _tempHP;
 
+        bool _isDead;
+
         public void Init(PFCharacterData characterData)
         {
             _currentHealth = characterData.BaseHP;
             _maxHealth = characterData.BaseHP;
             _tempHP = 0;
+            _isDead = false;
         }
 
         public void DealDamage(short damage, DamageType damageType, DamageFlags flags)
@@ -35,6 +38,11 @@ namespace PFGame.Health
                 return;
 
             _currentHealth += health;
+        }
+
+        public bool IsDead()
+        {
+            return _isDead;
         }
 
         public float GetNormalizedHealth()

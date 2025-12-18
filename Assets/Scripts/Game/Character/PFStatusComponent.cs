@@ -28,6 +28,8 @@ namespace PFGame.Status
         PFCharacter _character;
         PFCombatComponent _combatComponent;
 
+        static List<Guid> _statusesToRemove = new List<Guid>();
+
         void Awake()
         {
             _character = GetComponent<PFCharacter>();
@@ -44,29 +46,44 @@ namespace PFGame.Status
             }
         }
 
+        public bool IsImmuneToActionFromSource(Guid action, PFCharacter source)
+        {
+            foreach(Status status in _statuses)
+            {
+                ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.GetGuidObject(status.StatusGuid);
+                if(statusData.ActionImmunity.GetGuid() == action)
+                {
+                    if(!statusData.Flags.HasFlag(StatusFlags.ImmunityToActionsFromSource) || status.Source == source)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         public void RemoveStatus(Guid statusGuid)
         {
             if (!_existingStatuses.Contains(statusGuid))
                 return;
 
             int removeIndex = -1;
-            int currentIndex = 0;
-            foreach(Status status in _statuses)
-            {              
+            for(int i = 0; i < _statuses.Count; ++i)
+            {
+                Status status = _statuses[i];
+
                 if(status.StatusGuid == statusGuid)
                 {
-                    removeIndex = currentIndex;
+                    removeIndex = i;
                     break;
                 }
-
-                currentIndex++;
             }
 
             if(removeIndex >= 0)
             {
-                _statuses.RemoveAt(removeIndex);
+                RemoveStatusAtIndex(removeIndex, statusGuid);
             }
-            _existingStatuses.Remove(statusGuid);
         }
 
         public void AddStatus(Guid statusGuid, PFCharacter source, PFDuration duration, byte rank = 1)
@@ -142,7 +159,12 @@ namespace PFGame.Status
                 {
                     modifierBlock.TryAddModifierToBlock(modifier, statusData.Name, modifierValidityFLags);
                 }
+
+                if (statusData.Flags.HasFlag(StatusFlags.RemoveOnModifierApplied))
+                    _statusesToRemove.Add(status.StatusGuid);
             }
+
+            RemoveMarkedStatuses();
         }
 
         void OnTurnEnded()
@@ -188,6 +210,24 @@ namespace PFGame.Status
             }
 
             return statusData.Name.GetLocalizedString();
+        }
+
+        void RemoveStatusAtIndex(int removeIndex, Guid statusGuid)
+        {
+            _statuses.RemoveAt(removeIndex);
+            _existingStatuses.Remove(statusGuid);
+        }
+
+        void RemoveMarkedStatuses()
+        {
+            // TODO dcrowe - Maybe need to remove the O^2 complexity here?
+            // Though in practice we probably won't have more than one or two statues to remove at most
+            foreach(Guid guid in _statusesToRemove)
+            {
+                RemoveStatus(guid);
+            }
+
+            _statusesToRemove.Clear();
         }
     }
 }

@@ -5,6 +5,8 @@ namespace PFGame.Data
     {
         EndOfTurn,
         Rounds,
+        EncounterEnd,
+        Hour,
         UntilRest,
         Indefinite,
     }
