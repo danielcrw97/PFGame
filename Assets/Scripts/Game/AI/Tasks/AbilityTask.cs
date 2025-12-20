@@ -55,7 +55,7 @@ namespace PFGame.AI
 
             _checkMaker.MakeCheck(_actionContext);
 
-            if(_abilityParams.AbilityAnim != null)
+            if(_abilityParams.AbilityAnim != null && _abilityParams.AbilityAnim.IsValid())
             {
                 _animLoad = _abilityParams.AbilityAnim.LoadAssetAsync();
             }

@@ -198,7 +198,7 @@ namespace PFGame.AI
         int GetActionRange(PFExpressionContext context, Guid actionGuid)
         {
             ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(actionGuid);
-            return actionData.RangeExpression != null ? actionData.RangeExpression.Evaluate(context) : actionData.RangeConstant;
+            return ActionHelpers.GetRangeForAction(_source, in actionData);
         }
     }
 }

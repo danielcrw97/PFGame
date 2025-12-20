@@ -213,7 +213,7 @@ MonoBehaviour:
       Data: 5|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
         UnityEngine.AnimationModule]], Unity.Addressables
     - Name: m_AssetGUID
-      Entry: 6
+      Entry: 1
       Data: 
     - Name: m_SubObjectName
       Entry: 6

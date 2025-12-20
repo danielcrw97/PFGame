@@ -54,7 +54,7 @@ public class GuidObjectManager<T> : BaseGuidObjectManager
             return ref _guidObjectArray[guidObjIndex];
         }
 
-        GameLogger.LogWarning(string.Format("GuidObjectManager::TryGetGuidObject - {0} is not a valid guid for this manager {1}", guid.ToString(), GetType().Name));
+        GameLogger.LogWarning(string.Format("GuidObjectManager::TryGetGuidObject - {0} is not a valid guid for this manager {1}", guid.ToString(), _defaultValue.GetType().Name));
         return ref _defaultValue;
     }
 

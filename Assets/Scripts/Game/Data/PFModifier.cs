@@ -123,24 +123,24 @@ namespace PFGame
             return finalResult;
         }
 
-        public void TryAddModifierToBlock(PFModifier modifier, LocalizedString reason, ModifierValidityFlags validityFlags)
+        public bool TryAddModifierToBlock(PFModifier modifier, LocalizedString reason, ModifierValidityFlags validityFlags)
         {
             if(modifier.ModifierAmount == 0)
             {
                 GameLogger.LogWarning(string.Format("ModifierBlock::AddModifierToBlock - Modifier with reason {0} has no modifier amount, data needs adjusting."
                     , reason != null ? reason.GetLocalizedString() : ""));
 
-                return;
+                return false;
             }
 
             // Modifier not valid!
             if((modifier.ValidityFlags & validityFlags) == 0)
             {
-                return;
+                return false;
             }
 
             bool isBonus = modifier.ModifierAmount > 0;
-
+            bool addedModifier = false;
             switch(modifier.ModifierType)
             {
                 case ModifierType.Untyped:
@@ -149,38 +149,39 @@ namespace PFGame
 
                     ModifierInfo modifierInfo = new ModifierInfo(modifier.ModifierAmount, reason);
                     UntypedModifiers.Add(modifierInfo);
+                    addedModifier = true;
                     break;
 
                 case ModifierType.Item:
                     if(isBonus)
                     {
-                        AddModifierIfBigger(ref ItemBonus, modifier, reason);
+                        addedModifier = AddModifierIfBigger(ref ItemBonus, modifier, reason);
                     }
                     else
                     {
-                        AddModifierIfBigger(ref ItemPenalty, modifier, reason);
+                        addedModifier = AddModifierIfBigger(ref ItemPenalty, modifier, reason);
                     }
                     break;
 
                 case ModifierType.Status:
                     if(isBonus)
                     {
-                        AddModifierIfBigger(ref StatusBonus, modifier, reason);
+                        addedModifier = AddModifierIfBigger(ref StatusBonus, modifier, reason);
                     }
                     else
                     {
-                        AddModifierIfBigger(ref StatusPenalty, modifier, reason);
+                        addedModifier = AddModifierIfBigger(ref StatusPenalty, modifier, reason);
                     }
                     break;
 
                 case ModifierType.Circumstance:
                     if(isBonus)
                     {
-                        AddModifierIfBigger(ref CircumstanceBonus, modifier, reason);
+                        addedModifier = AddModifierIfBigger(ref CircumstanceBonus, modifier, reason);
                     }
                     else
                     {
-                        AddModifierIfBigger(ref CircumstancePenalty, modifier, reason);
+                        addedModifier = AddModifierIfBigger(ref CircumstancePenalty, modifier, reason);
 
                     }
                     break;
@@ -188,15 +189,21 @@ namespace PFGame
                 default:
                     break;
             }
+
+            return addedModifier;
         }
 
-        void AddModifierIfBigger(ref ModifierInfo modifierInfo, PFModifier modifier, LocalizedString reason)
+        bool AddModifierIfBigger(ref ModifierInfo modifierInfo, PFModifier modifier, LocalizedString reason)
         {
             if(MathF.Abs(modifier.ModifierAmount) > MathF.Abs(modifierInfo.Modifier))
             {
                 modifierInfo.Modifier = modifier.ModifierAmount;
                 modifierInfo.ReasonString = reason;
+
+                return true;
             }
+
+            return false;
         }
     }
 }

@@ -35,7 +35,7 @@ namespace PFGame.Data
             if (!relationshipComponent)
                 return false;
 
-            return relationshipComponent.GetPartyRelationship() == PartyRelationship.Enemy;
+            return relationshipComponent.GetPartyRelationship() == Relationship.Enemy;
         }
     }
 }

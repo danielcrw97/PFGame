@@ -22,6 +22,10 @@ MonoBehaviour:
     m_Localized: Frightened
     m_Metadata:
       m_Items: []
+  - m_Id: 2833902447091712
+    m_Localized: Guidance
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -122,16 +122,10 @@ namespace PFGame.Status
                     existingStatus.Duration = duration;
                 }
 
-                GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-                globalPopups.InfoText.Spawn(_character.GetPosAtTopOfCharacter(), CalculateStatusString(statusData, existingStatus.StatusRank), transform);
-
                 _statuses[existingStatusIndex] = existingStatus;
             }
             else
             {
-                GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-                globalPopups.InfoText.Spawn(_character.GetPosAtTopOfCharacter(), CalculateStatusString(statusData, rank), transform);
-
                 _statuses.Add(new Status
                 {
                     StatusGuid = statusGuid,
@@ -142,6 +136,8 @@ namespace PFGame.Status
 
                 _existingStatuses.Add(statusGuid);
             }
+
+            TrySpawnStatusText(in statusData, rank);
         }
 
         public void AddStatusModifiers(ref ModifierBlock modifierBlock, ModifierValidityFlags modifierValidityFLags)
@@ -157,11 +153,12 @@ namespace PFGame.Status
 
                 foreach(PFModifier modifier in statusData.Modifiers)
                 {
-                    modifierBlock.TryAddModifierToBlock(modifier, statusData.Name, modifierValidityFLags);
+                    if(modifierBlock.TryAddModifierToBlock(modifier, statusData.Name, modifierValidityFLags))
+                    {
+                        if (statusData.Flags.HasFlag(StatusFlags.RemoveOnModifierApplied))
+                            _statusesToRemove.Add(status.StatusGuid);
+                    }
                 }
-
-                if (statusData.Flags.HasFlag(StatusFlags.RemoveOnModifierApplied))
-                    _statusesToRemove.Add(status.StatusGuid);
             }
 
             RemoveMarkedStatuses();
@@ -228,6 +225,18 @@ namespace PFGame.Status
             }
 
             _statusesToRemove.Clear();
+        }
+
+        void TrySpawnStatusText(in StatusData statusData, byte rank)
+        {
+            if (statusData.Name == null)
+                return;
+
+            if (statusData.Flags.HasFlag(StatusFlags.Invisible))
+                return;
+
+            GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+            globalPopups.InfoText.Spawn(_character.GetPosAtTopOfCharacter(), CalculateStatusString(statusData, rank), transform);
         }
     }
 }

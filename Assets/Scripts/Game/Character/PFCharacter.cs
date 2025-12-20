@@ -90,7 +90,7 @@ namespace PFGame.Character
 
         protected PFCharacterData _characterData;
 
-        protected HashSet<Guid> _actionSet = new HashSet<Guid>();
+        protected Dictionary<Guid, int> _actionRefCount = new Dictionary<Guid, int>();
         protected List<Guid> _availableActions = new List<Guid>();
 
         List<ICharacterComponent> _characterComponents = new List<ICharacterComponent>(8);
@@ -199,10 +199,15 @@ namespace PFGame.Character
 
         protected void AddAction(Guid action)
         {
-            if (_actionSet.Contains(action))
-                return;
+            if(_actionRefCount.TryGetValue(action, out int currentAmount))
+            {
+                _actionRefCount[action] = currentAmount + 1;
+            }
+            else
+            {
+                _actionRefCount.Add(action, 1);
+            }
 
-            _actionSet.Add(action);
             _availableActions.Add(action);
         }
 

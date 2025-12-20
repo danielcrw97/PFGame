@@ -19,6 +19,10 @@ MonoBehaviour:
     m_Key: Frightened
     m_Metadata:
       m_Items: []
+  - m_Id: 2833902447091712
+    m_Key: Guidance
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
