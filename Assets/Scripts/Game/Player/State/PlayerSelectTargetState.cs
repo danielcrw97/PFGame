@@ -99,25 +99,7 @@ namespace PFGame.Player
         {
             ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_params.ActionGuid);
 
-            EffectContext conditionContext = new EffectContext
-            {
-                Source = _params.SourceCharacter,
-                Target = new PFTarget(targetCharacter)
-            };
-
-            if(actionData.TargetCondition != null && !actionData.TargetCondition.Evaluate(conditionContext))
-            {
-                return false;
-            }
-
-            int actionRange = ActionHelpers.GetRangeForAction(_params.SourceCharacter, actionData);
-            float maxRealDist = NavigationHelpers.ConvertPFDistanceToRangeDistance(actionRange);
-            if (targetCharacter.transform.position.GetXZDist(_params.SourceCharacter.transform.position) >= maxRealDist)
-            {
-                return false;
-            }
-
-            return true;
+            return ActionHelpers.IsCharacterValidActionTarget(_params.SourceCharacter, targetCharacter, in actionData, ActionHelperFlags.None);
         }
 
         public override bool ShouldHideHUD()

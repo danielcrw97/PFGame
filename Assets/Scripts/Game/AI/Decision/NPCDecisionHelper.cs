@@ -88,8 +88,7 @@ namespace PFGame.AI
                         Character = _source
                     };
 
-                    int range = GetActionRange(expressionContext, guid);
-                    
+                    int range = GetActionRange(expressionContext, guid);                  
                     float worldRange = NavigationHelpers.ConvertPFDistanceToRangeDistance(range);
 
                     byte totalActionCost = baseActionCost;
@@ -172,20 +171,14 @@ namespace PFGame.AI
 
             foreach(var encounterParticipant in participants)
             {
-                PFCharacter potentialCharacter = encounterParticipant.Character;
-                if (!potentialCharacter)
+                if (!encounterParticipant.Character)
                     continue;
 
-                EffectContext conditionContext = new EffectContext
-                {
-                    Source = _source,
-                    Target = new PFTarget(potentialCharacter),
-                };
-
-                if (actionData.TargetCondition != null && !actionData.TargetCondition.Evaluate(conditionContext))
+                // Check if we can actually use this action on the target - ignoring the range as we will check if we can move into range
+                if (!ActionHelpers.IsTargetValidForNPCDecisionAction(_source, encounterParticipant.Character, in actionData, ActionHelperFlags.IgnoreRange))
                     continue;
 
-                _actionTargets.Add(new PFTarget(potentialCharacter));
+                _actionTargets.Add(new PFTarget(encounterParticipant.Character));
             }
         }
 
