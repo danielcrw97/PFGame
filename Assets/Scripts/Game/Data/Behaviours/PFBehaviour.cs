@@ -92,6 +92,8 @@ namespace PFGame.Data
     {
         public PFCheck Check;
         public AssetReferenceT<AnimationClip> AnimClip;
+        public AbilityAnimationType AnimationType;
+        public AssetReferenceGameObject VFXPrefab;
 
         public override BaseTask CreateTaskFromBehaviour(in PFActionContext context, Guid actionGuid)
         {
@@ -99,7 +101,9 @@ namespace PFGame.Data
             {
                 ActionGuid = actionGuid,
                 AbilityCheck = Check,
-                AbilityAnim = AnimClip
+                AbilityAnimType = AnimationType,
+                AbilityAnim = AnimClip,
+                VFXPrefab = VFXPrefab,
             };
 
             return new AbilityTask(context.Source, abilityParams, context);

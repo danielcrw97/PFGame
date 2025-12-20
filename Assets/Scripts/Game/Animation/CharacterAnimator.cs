@@ -29,6 +29,8 @@ namespace PFGame.Animation
         static readonly int _rhAttackHash = Animator.StringToHash("RHAttack");
         static readonly int _triggerAbilityHash = Animator.StringToHash("TriggerAbility");
 
+        int _lowerBodyMovementLayerIndex;
+
         void Awake()
         {
             _animator = GetComponent<Animator>();
@@ -40,6 +42,8 @@ namespace PFGame.Animation
                 _overrides = new AnimatorOverrideController(_animator.runtimeAnimatorController);
                 _animator.runtimeAnimatorController = _overrides;
             }
+
+            _lowerBodyMovementLayerIndex = _animator.GetLayerIndex("LowerBody_Movement");
         }
 
         public void SetAnimatorOverrides(AnimatorOverrideController overrides)
@@ -52,6 +56,10 @@ namespace PFGame.Animation
         {
             float currentSpeed = _navComponent.GetCurrentSpeed();
             _animator.SetFloat(_speedHash, currentSpeed);
+
+            const float movementLayerWeightThreshold = 1.0f;
+            float movementWeight = Mathf.Clamp(currentSpeed / movementLayerWeightThreshold, 0.0f, 1.0f);
+            _animator.SetLayerWeight(_lowerBodyMovementLayerIndex, movementWeight);
         }
 
         public void SetInCombat(bool inCombat)
