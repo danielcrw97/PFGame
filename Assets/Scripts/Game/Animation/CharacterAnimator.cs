@@ -18,7 +18,6 @@ namespace PFGame.Animation
 
         AnimatorOverrideController _overrides;
 
-        public event Action HitTargetAnimEvent;
         public event Action AbilityEffectsAnimEvent;
 
         public event Action AttackFinishedAnimEvent;
@@ -48,8 +47,13 @@ namespace PFGame.Animation
 
         public void SetAnimatorOverrides(AnimatorOverrideController overrides)
         {
+            // Not sure if we need to cleanup the existing controller first or if Unity handles that for us?
+            //RuntimeAnimatorController existingController = _animator.runtimeAnimatorController;
+
             _overrides = overrides;
             _animator.runtimeAnimatorController = overrides;
+
+            //Destroy(existingController);
         }
 
         public void Process()
@@ -80,14 +84,6 @@ namespace PFGame.Animation
         public void SetAbilityOverride(AnimationClip abilityClip)
         {
             _overrides["UseAbility"] = abilityClip;
-        }
-
-        public void Hit()
-        {
-            if (HitTargetAnimEvent != null)
-            {
-                HitTargetAnimEvent.Invoke();
-            }
         }
 
         public void ApplyEffects()
