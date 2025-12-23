@@ -66,12 +66,12 @@ namespace PFGame.AI
 
             _checkMaker.MakeCheck(_actionContext);
 
-            if(_abilityParams.AbilityAnim != null)
+            if(_abilityParams.AbilityAnim != null && !string.IsNullOrEmpty(_abilityParams.AbilityAnim.AssetGUID))
             {
                 _animLoad = _abilityParams.AbilityAnim.LoadAssetAsync();
             }
 
-            if(_abilityParams.VFXPrefab != null)
+            if(_abilityParams.VFXPrefab != null && !string.IsNullOrEmpty(_abilityParams.VFXPrefab.AssetGUID))
             {
                 _vfxLoad = _abilityParams.VFXPrefab.LoadAssetAsync();
             }

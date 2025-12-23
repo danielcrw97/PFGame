@@ -88,28 +88,41 @@ namespace PFGame.Data
 
         public void ApplyEffects(in PFActionContext context)
         {
-            List<ConditionalEffect> effectsToApply = GetEffectsToApplyFromResult(_result);
-
-            if(effectsToApply != null)
+            // Perform common effects
+            if(_check.Effects.CommonEffects != null)
             {
-                foreach(ConditionalEffect effect in effectsToApply)
-                {
-                    EffectContext checkContext = new EffectContext
-                    {
-                        Source = context.Source,
-                        Target = context.MainTarget
-                    };
-
-                    if(effect.Condition == null || effect.Condition.Evaluate(checkContext))
-                    {
-                        effect.Effect.ApplyEffect(ref checkContext);
-                    }
-                }
+                PerformListOfEffects(in context, _check.Effects.CommonEffects);
             }
 
-            if (effectsToApply == null || effectsToApply.Count == 0)
+            // Perform effects for result
+            List<ConditionalEffect> resultEffects = GetEffectsToApplyFromResult(_result);
+            if(resultEffects != null)
+            {
+                PerformListOfEffects(in context, resultEffects);
+            }
+
+            // NOTE: We ignore common effects here as they often count things like applying immunities
+            // In those cases we still want to make sure to show the 'Saved' text
+            if (resultEffects == null || resultEffects.Count == 0)
             {
                 HandleNoEffects(in context);
+            }
+        }
+
+        void PerformListOfEffects(in PFActionContext context, List<ConditionalEffect> effectList)
+        {
+            foreach (ConditionalEffect effect in effectList)
+            {
+                EffectContext checkContext = new EffectContext
+                {
+                    Source = context.Source,
+                    Target = context.MainTarget
+                };
+
+                if (effect.Condition == null || effect.Condition.Evaluate(checkContext))
+                {
+                    effect.Effect.ApplyEffect(ref checkContext);
+                }
             }
         }
 
@@ -200,5 +213,7 @@ namespace PFGame.Data
         public List<ConditionalEffect> SuccessEffects;
         public List<ConditionalEffect> FailureEffects;
         public List<ConditionalEffect> CritFailureEffects;
+
+        public List<ConditionalEffect> CommonEffects;
     }
 }
