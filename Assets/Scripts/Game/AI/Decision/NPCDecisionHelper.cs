@@ -155,7 +155,7 @@ namespace PFGame.AI
             switch (actionData.SelectionType)
             {
                 case SelectionType.SingleTarget:
-                    CalculateValidTargets_SingleTarget(actionData);
+                    CalculateValidTargets_SingleTarget(actionGuid, actionData);
                     return;
 
                 default:
@@ -164,7 +164,7 @@ namespace PFGame.AI
             }
         }
 
-        void CalculateValidTargets_SingleTarget(in ActionData actionData)
+        void CalculateValidTargets_SingleTarget(Guid actionGuid, in ActionData actionData)
         {
             GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
             List<EncounterParticipant> participants = encounterManager.GetParticipants();
@@ -175,7 +175,7 @@ namespace PFGame.AI
                     continue;
 
                 // Check if we can actually use this action on the target - ignoring the range as we will check if we can move into range
-                if (!ActionHelpers.IsTargetValidForNPCDecisionAction(_source, encounterParticipant.Character, in actionData, ActionHelperFlags.IgnoreRange))
+                if (!ActionHelpers.IsTargetValidForNPCDecisionAction(_source, encounterParticipant.Character, actionGuid, in actionData, ActionHelperFlags.IgnoreRange))
                     continue;
 
                 _actionTargets.Add(new PFTarget(encounterParticipant.Character));

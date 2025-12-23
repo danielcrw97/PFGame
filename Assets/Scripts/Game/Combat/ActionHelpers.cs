@@ -22,12 +22,18 @@ namespace PFGame.Combat
             return actionData.RangeExpression != null ? actionData.RangeExpression.Evaluate(expressionContext) : actionData.RangeConstant;
         }
 
-        public static bool IsCharacterValidActionTarget(PFCharacter source, PFCharacter target, in ActionData actionData, ActionHelperFlags flags)
+        public static bool IsCharacterValidActionTarget(PFCharacter source, PFCharacter target, Guid actionGuid, in ActionData actionData, ActionHelperFlags flags)
         {
-            return IsTargetValidActionTarget(source, new PFTarget(target), in actionData, flags);
+            // Check if the target is immune to the action
+            if (target.StatusComponent && target.StatusComponent.IsImmuneToActionFromSource(actionGuid, source))
+            {
+                return false;
+            }
+
+            return IsTargetValidActionTarget(source, new PFTarget(target), actionGuid, in actionData, flags);
         }
 
-        public static bool IsTargetValidActionTarget(PFCharacter source, PFTarget target, in ActionData actionData, ActionHelperFlags flags)
+        public static bool IsTargetValidActionTarget(PFCharacter source, PFTarget target, Guid actionGuid, in ActionData actionData, ActionHelperFlags flags)
         {
             int actionRange = ActionHelpers.GetRangeForAction(source, in actionData);
             float maxRealDist = NavigationHelpers.ConvertPFDistanceToRangeDistance(actionRange);
@@ -48,14 +54,14 @@ namespace PFGame.Combat
             return true;
         }
 
-        public static bool IsTargetValidForNPCDecisionAction(PFCharacter source, PFCharacter target, in ActionData actionData, ActionHelperFlags flags)
+        public static bool IsTargetValidForNPCDecisionAction(PFCharacter source, PFCharacter target, Guid actionGuid, in ActionData actionData, ActionHelperFlags flags)
         {
             RelationshipComponent relationshipComp = source.RelationshipComponent;
             Relationship targetRelationship = relationshipComp.GetRelationshipToCharacter(target);
             if (actionData.Traits.HasFlag(ActionTraits.Hostile) && targetRelationship != Relationship.Enemy)
                 return false;
 
-            return IsCharacterValidActionTarget(source, target, in actionData, flags);
+            return IsCharacterValidActionTarget(source, target, actionGuid, in actionData, flags);
         }
     }
 }
