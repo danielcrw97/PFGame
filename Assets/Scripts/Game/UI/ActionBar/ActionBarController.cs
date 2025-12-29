@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using PFGame.Character;
 using PFGame.Combat;
+using PFGame.Data;
 using PFGame.Party;
 using PFGame.Player;
 using PFGame.UI.View;
@@ -60,7 +61,7 @@ namespace PFGame.UI.Controller
             _barView.DisableView();
         }
 
-        void SlotClicked(Guid actionGuid)
+        void SlotClicked(CharacterAction action)
         {
             if (!_currentHero)
                 return;
@@ -68,7 +69,7 @@ namespace PFGame.UI.Controller
             GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
 
             SelectTargetParams selectTargetParams = new SelectTargetParams();
-            selectTargetParams.ActionGuid = actionGuid;
+            selectTargetParams.CharacterAction = action;
             selectTargetParams.SourceCharacter = _currentHero;
 
             PlayerSelectTargetState selectTargetState = new PlayerSelectTargetState(selectTargetParams);

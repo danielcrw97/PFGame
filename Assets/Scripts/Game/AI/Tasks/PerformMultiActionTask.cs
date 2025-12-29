@@ -12,7 +12,7 @@ namespace PFGame.AI
     public struct MultiActionTaskParams
     {
         public PFActionContext ActionContext;
-        public List<Guid> ActionsToPerform;
+        public List<CharacterAction> ActionsToPerform;
         public byte TotalActionCost;
     }
 
@@ -52,11 +52,11 @@ namespace PFGame.AI
             {
                 if (_childState == null)
                 {
-                    Guid nextAction = _taskParams.ActionsToPerform[0];
+                    CharacterAction nextAction = _taskParams.ActionsToPerform[0];
 
                     ActionTaskParams actionTaskParams = new ActionTaskParams
                     {
-                        ActionGuid = nextAction,
+                        CharacterAction = nextAction,
                         ActionContext = _taskParams.ActionContext,
                         MakeActionFree = true
                     };

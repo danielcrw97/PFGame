@@ -144,7 +144,10 @@ namespace PFGame.Player
                     byte actionCost = NavigationHelpers.ConvertPathLengthToActionCost(pathLength, activeCharacter.GetCurrentSpeed());
 
                     ActionTaskParams strideTaskParams = new ActionTaskParams();
-                    strideTaskParams.ActionGuid = PFConstants.s_StrideGuid;
+                    strideTaskParams.CharacterAction = new CharacterAction
+                    {
+                        ActionGuid = PFConstants.s_StrideGuid
+                    };
                     strideTaskParams.ActionContext.Source = activeCharacter;
                     strideTaskParams.ActionContext.MainTarget = new Data.PFTarget(hoveredPos);
                     strideTaskParams.ActionContext.CalculatedPath = _currentPath;

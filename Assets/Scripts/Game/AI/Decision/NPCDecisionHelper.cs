@@ -12,7 +12,7 @@ namespace PFGame.AI
 {
     public struct NPCDecisionOutput
     {
-        public Guid BestAction;
+        public CharacterAction BestAction;
         public PFTarget BestTarget;
         public byte ActionCost;
         public ABPath ActionPath;
@@ -47,7 +47,7 @@ namespace PFGame.AI
 
             _source.TryGetComponent<NavigationComponent>(out _navComponent);
 
-            _decisionOutput.BestAction = Guid.Empty;
+            _decisionOutput.BestAction = new CharacterAction(Guid.Empty);
             _decisionOutput.BestTarget.Reset();
             _decisionOutput.ActionCost = 0;
             _decisionOutput.ActionPath = null;
@@ -69,8 +69,12 @@ namespace PFGame.AI
 
             GraphNode nearestNode = AstarPath.active.GetNearest(_source.transform.position).node;
 
-            foreach (Guid guid in _source.GetAvailableActions())
+            foreach (CharacterAction charAction in _source.GetAvailableActions())
             {
+                Guid guid = charAction.ActionGuid;
+                if (guid == Guid.Empty)
+                    continue;
+
                 GuidManagerMap.ActionManager.TryGetGuidObject(guid, out bool found);
                 if (!found)
                     continue;
@@ -111,7 +115,7 @@ namespace PFGame.AI
                     {
                         _decisionOutput = new NPCDecisionOutput
                         {
-                            BestAction = guid,
+                            BestAction = charAction,
                             BestTarget = target,
                             ActionCost = totalActionCost,
                             ActionPath = navPath

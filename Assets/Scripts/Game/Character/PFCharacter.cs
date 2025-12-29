@@ -1,7 +1,9 @@
 using Data;
 using PFGame.Animation;
 using PFGame.Combat;
+using PFGame.Data;
 using PFGame.Health;
+using PFGame.Spell;
 using PFGame.Status;
 using PFGame.VFX;
 using Sirenix.OdinInspector;
@@ -91,7 +93,7 @@ namespace PFGame.Character
         protected PFCharacterData _characterData;
 
         protected Dictionary<Guid, int> _actionRefCount = new Dictionary<Guid, int>();
-        protected List<Guid> _availableActions = new List<Guid>();
+        protected List<CharacterAction> _availableActions = new List<CharacterAction>();
 
         List<ICharacterComponent> _characterComponents = new List<ICharacterComponent>(8);
 
@@ -158,7 +160,7 @@ namespace PFGame.Character
 
         }
 
-        public List<Guid> GetAvailableActions()
+        public List<CharacterAction> GetAvailableActions()
         {
             return _availableActions;
         }
@@ -197,7 +199,7 @@ namespace PFGame.Character
             healthComponent.Init(_characterData);
         }
 
-        protected void AddAction(Guid action)
+        protected void AddAction(Guid action, PFSpellbook spellbookSource = null)
         {
             if(_actionRefCount.TryGetValue(action, out int currentAmount))
             {
@@ -208,7 +210,13 @@ namespace PFGame.Character
                 _actionRefCount.Add(action, 1);
             }
 
-            _availableActions.Add(action);
+            CharacterAction characterAction = new CharacterAction
+            {
+                ActionGuid = action,
+                SpellbookSource = spellbookSource
+            };
+
+            _availableActions.Add(characterAction);
         }
 
         void OnValidate()

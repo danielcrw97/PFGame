@@ -14,7 +14,7 @@ namespace PFGame.Player
     public struct SelectTargetParams
     {
         public PFCharacter SourceCharacter;
-        public Guid ActionGuid;
+        public CharacterAction CharacterAction;
     }
 
     public class PlayerSelectTargetState : PlayerState
@@ -35,10 +35,10 @@ namespace PFGame.Player
         {
             base.OnEnter();
 
-            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(_params.ActionGuid, out bool found);
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(_params.CharacterAction.ActionGuid, out bool found);
             if (!found)
             {
-                GameLogger.LogError(string.Format("PlayerSelectTargetParams::OnEnter - No action data for action with guid {0}", _params.ActionGuid.ToString()));
+                GameLogger.LogError(string.Format("PlayerSelectTargetParams::OnEnter - No action data for action with guid {0}", _params.CharacterAction.ActionGuid.ToString()));
                 ReturnToDefaultState();
                 return;
             }
@@ -83,7 +83,7 @@ namespace PFGame.Player
 
                     ActionTaskParams taskParams = new ActionTaskParams
                     {
-                        ActionGuid = _params.ActionGuid,
+                        CharacterAction = _params.CharacterAction,
                         ActionContext = actionContext,
                     };
 
@@ -97,9 +97,9 @@ namespace PFGame.Player
 
         bool IsTargetValid(PFCharacter targetCharacter)
         {
-            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_params.ActionGuid);
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_params.CharacterAction.ActionGuid);
 
-            return ActionHelpers.IsCharacterValidActionTarget(_params.SourceCharacter, targetCharacter, _params.ActionGuid, in actionData, ActionHelperFlags.None);
+            return ActionHelpers.IsCharacterValidActionTarget(_params.SourceCharacter, targetCharacter, _params.CharacterAction.ActionGuid, in actionData, ActionHelperFlags.None);
         }
 
         public override bool ShouldHideHUD()

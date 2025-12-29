@@ -12,7 +12,7 @@ namespace PFGame.AI
 {
     public struct ActionTaskParams
     {
-        public Guid ActionGuid;
+        public CharacterAction CharacterAction;
         public PFActionContext ActionContext;
         public byte ActionCostOverride;
         public bool MakeActionFree;
@@ -42,10 +42,10 @@ namespace PFGame.AI
         {
             base.OnEnter();
 
-            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(_taskParams.ActionGuid, out bool sucesss);
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(_taskParams.CharacterAction.ActionGuid, out bool sucesss);
             if(!sucesss)
             {
-                GameLogger.LogError(string.Format("PerformActionTask::OnEnter - Action data not found for guid {0}", _taskParams.ActionGuid.ToString()));
+                GameLogger.LogError(string.Format("PerformActionTask::OnEnter - Action data not found for guid {0}", _taskParams.CharacterAction.ToString()));
                 QuitState();
                 return;
             }
@@ -110,7 +110,7 @@ namespace PFGame.AI
         {
             base.OnExit();
 
-            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_taskParams.ActionGuid);
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_taskParams.CharacterAction.ActionGuid);
 
             if (_combatComponent)
             {
@@ -128,7 +128,7 @@ namespace PFGame.AI
             for(int i = behaviours.Count - 1; i >= 0; --i)
             {
                 PFBehaviour behaviour = behaviours[i];
-                BaseTask taskToQueue = behaviour.CreateTaskFromBehaviour(_taskParams.ActionContext, _taskParams.ActionGuid);
+                BaseTask taskToQueue = behaviour.CreateTaskFromBehaviour(_taskParams.ActionContext, _taskParams.CharacterAction.ActionGuid);
                 if(taskToQueue != null)
                 {
                     _baseTaskQueue.Add(taskToQueue);

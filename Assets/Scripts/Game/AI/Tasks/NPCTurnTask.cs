@@ -62,7 +62,8 @@ namespace PFGame.AI
                 _calculatingBestAction = false;
 
                 NPCDecisionOutput decisionOutput = _decisionHelper.GetDecisionOutput();
-                Guid bestActionGuid = decisionOutput.BestAction;
+                CharacterAction bestAction = decisionOutput.BestAction;
+                Guid bestActionGuid = bestAction.ActionGuid; ;
 
                 if(bestActionGuid == Guid.Empty)
                 {
@@ -80,9 +81,9 @@ namespace PFGame.AI
                 if (decisionOutput.ActionPath != null)
                 {
                     // Perform two actions, striding first to a already calculated position
-                    // TODO not sure about allocating here - guess it's not the end of the world
-                    List<Guid> actionsToPerform = new List<Guid>(2);
-                    actionsToPerform.Add(PFConstants.s_StrideGuid);
+                    // TODO not sure about allocating here - fine for now
+                    List<CharacterAction> actionsToPerform = new List<CharacterAction>(2);
+                    actionsToPerform.Add(new CharacterAction(PFConstants.s_StrideGuid));
                     actionsToPerform.Add(decisionOutput.BestAction);
 
                     SetChildState(new PerformMultiActionTask(_npcCharacter, new MultiActionTaskParams
@@ -96,7 +97,7 @@ namespace PFGame.AI
                 {
                     SetChildState(new PerformActionTask(_npcCharacter, new ActionTaskParams
                     {
-                        ActionGuid = bestActionGuid,
+                        CharacterAction = bestAction,
                         ActionContext = actionContext,
                         ActionCostOverride = decisionOutput.ActionCost
                     }));

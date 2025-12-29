@@ -39,7 +39,7 @@ namespace PFGame.Character
 
         PFHeroData _heroData;
 
-        List<Guid> _actionBarList = new List<Guid>(10);
+        List<CharacterAction> _actionBarList = new List<CharacterAction>(10);
 
         protected override void Awake()
         {
@@ -62,16 +62,16 @@ namespace PFGame.Character
             // TODO Right now just adding all actions to the action bar list
             // Should probably add class specific actions on free slots gained on level up
             const int actionBarListCap = 10;
-            foreach (Guid guid in _availableActions)
+            foreach (CharacterAction characterAction in _availableActions)
             {
-                _actionBarList.Add(guid);
+                _actionBarList.Add(characterAction);
 
                 if (_actionBarList.Count >= actionBarListCap)
                     break;
             }
         }
 
-        public List<Guid> GetActionBarList()
+        public List<CharacterAction> GetActionBarList()
         {
             return _actionBarList;
         }
@@ -162,7 +162,7 @@ namespace PFGame.Character
                     ref readonly SpellData spellData = ref GuidManagerMap.SpellManager.TryGetGuidObject(knownSpell.SpellGuid.GetGuid(), out bool success);
                     if(success)
                     {
-                        AddAction(spellData.SpellAction.GetGuid());
+                        AddAction(spellData.SpellAction.GetGuid(), HeroInitData.InitialSpellbook);
                     }
                 }
             }
