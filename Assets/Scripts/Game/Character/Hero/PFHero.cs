@@ -162,9 +162,11 @@ namespace PFGame.Character
                     ref readonly SpellData spellData = ref GuidManagerMap.SpellManager.TryGetGuidObject(knownSpell.SpellGuid.GetGuid(), out bool success);
                     if(success)
                     {
-                        AddAction(spellData.SpellAction.GetGuid(), HeroInitData.InitialSpellbook);
+                        AddAction(spellData.SpellAction.GetGuid(), HeroInitData.InitialSpellbook, knownSpell.SpellGuid.GetGuid());
                     }
                 }
+
+                HeroInitData.InitialSpellbook.Recharge();
             }
         }
 

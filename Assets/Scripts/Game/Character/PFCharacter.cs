@@ -199,7 +199,7 @@ namespace PFGame.Character
             healthComponent.Init(_characterData);
         }
 
-        protected void AddAction(Guid action, PFSpellbook spellbookSource = null)
+        protected void AddAction(Guid action, PFSpellbook spellbookSource = null, Guid spellGuid = default)
         {
             if(_actionRefCount.TryGetValue(action, out int currentAmount))
             {
@@ -213,7 +213,8 @@ namespace PFGame.Character
             CharacterAction characterAction = new CharacterAction
             {
                 ActionGuid = action,
-                SpellbookSource = spellbookSource
+                SpellbookSource = spellbookSource,
+                SpellGuid = spellGuid
             };
 
             _availableActions.Add(characterAction);

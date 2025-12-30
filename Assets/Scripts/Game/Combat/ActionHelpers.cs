@@ -2,6 +2,7 @@
 using PFGame.Character;
 using PFGame.Data;
 using PFGame.Navigation;
+using PFGame.Spell;
 using System;
 
 namespace PFGame.Combat
@@ -22,19 +23,36 @@ namespace PFGame.Combat
             return actionData.RangeExpression != null ? actionData.RangeExpression.Evaluate(expressionContext) : actionData.RangeConstant;
         }
 
-        public static bool IsCharacterValidActionTarget(PFCharacter source, PFCharacter target, Guid actionGuid, in ActionData actionData, ActionHelperFlags flags)
+        public static bool IsCharacterValidActionTarget(PFCharacter source, PFCharacter target, CharacterAction characterAction, in ActionData actionData, ActionHelperFlags flags)
         {
             // Check if the target is immune to the action
-            if (target.StatusComponent && target.StatusComponent.IsImmuneToActionFromSource(actionGuid, source))
+            if (target.StatusComponent && target.StatusComponent.IsImmuneToActionFromSource(characterAction.ActionGuid, source))
             {
                 return false;
             }
 
-            return IsTargetValidActionTarget(source, new PFTarget(target), actionGuid, in actionData, flags);
+            return IsTargetValidActionTarget(source, new PFTarget(target), characterAction, in actionData, flags);
         }
 
-        public static bool IsTargetValidActionTarget(PFCharacter source, PFTarget target, Guid actionGuid, in ActionData actionData, ActionHelperFlags flags)
+        public static bool IsTargetValidActionTarget(PFCharacter source, PFTarget target, CharacterAction characterAction, in ActionData actionData, ActionHelperFlags flags)
         {
+            if(characterAction.SpellbookSource != null)
+            {
+                ref readonly SpellData spellData = ref GuidManagerMap.SpellManager.TryGetGuidObject(characterAction.SpellGuid, out bool success);
+
+                if (success)
+                {
+                    Spell.KnownSpell knownSpell = new Spell.KnownSpell
+                    {
+                        SpellGuid = new GuidObjectRef<SpellSO>(characterAction.SpellGuid),
+                        Level = spellData.BaseLevel
+                    };
+
+                    if (!characterAction.SpellbookSource.CanCastSpell(knownSpell))
+                        return false;
+                }
+            }
+
             int actionRange = ActionHelpers.GetRangeForAction(source, in actionData);
             float maxRealDist = NavigationHelpers.ConvertPFDistanceToRangeDistance(actionRange);
             if (!flags.HasFlag(ActionHelperFlags.IgnoreRange) && (target.GetPosition().GetXZDist(source.transform.position) >= maxRealDist))
@@ -54,14 +72,14 @@ namespace PFGame.Combat
             return true;
         }
 
-        public static bool IsTargetValidForNPCDecisionAction(PFCharacter source, PFCharacter target, Guid actionGuid, in ActionData actionData, ActionHelperFlags flags)
+        public static bool IsTargetValidForNPCDecisionAction(PFCharacter source, PFCharacter target, CharacterAction characterAction, in ActionData actionData, ActionHelperFlags flags)
         {
             RelationshipComponent relationshipComp = source.RelationshipComponent;
             Relationship targetRelationship = relationshipComp.GetRelationshipToCharacter(target);
             if (actionData.Traits.HasFlag(ActionTraits.Hostile) && targetRelationship != Relationship.Enemy)
                 return false;
 
-            return IsCharacterValidActionTarget(source, target, actionGuid, in actionData, flags);
+            return IsCharacterValidActionTarget(source, target, characterAction, in actionData, flags);
         }
     }
 }

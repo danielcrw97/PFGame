@@ -99,7 +99,7 @@ namespace PFGame.Player
         {
             ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_params.CharacterAction.ActionGuid);
 
-            return ActionHelpers.IsCharacterValidActionTarget(_params.SourceCharacter, targetCharacter, _params.CharacterAction.ActionGuid, in actionData, ActionHelperFlags.None);
+            return ActionHelpers.IsCharacterValidActionTarget(_params.SourceCharacter, targetCharacter, _params.CharacterAction, in actionData, ActionHelperFlags.None);
         }
 
         public override bool ShouldHideHUD()

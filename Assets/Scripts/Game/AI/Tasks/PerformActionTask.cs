@@ -121,6 +121,19 @@ namespace PFGame.AI
 
                 _combatComponent.OnFinishedAction(actionData);
             }
+
+            if(_taskParams.CharacterAction.SpellbookSource != null)
+            {
+                ref readonly SpellData spellData = ref GuidManagerMap.SpellManager.TryGetGuidObject(_taskParams.CharacterAction.SpellGuid, out bool success);
+                if(success)
+                {
+                    _taskParams.CharacterAction.SpellbookSource.OnCastSpell(new Spell.KnownSpell
+                    {
+                        SpellGuid = new GuidObjectRef<SpellSO>(_taskParams.CharacterAction.SpellGuid),
+                        Level = spellData.BaseLevel
+                    });
+                }
+            }
         }
 
         void SetupTaskQueue(List<PFBehaviour> behaviours)

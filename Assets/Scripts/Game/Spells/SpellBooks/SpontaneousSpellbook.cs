@@ -37,6 +37,10 @@ namespace PFGame.Spell
 
         public override void Recharge()
         {
+            if (_spellSlotsRemaining == null)
+                _spellSlotsRemaining = new Dictionary<SpellLevel, sbyte>();
+
+
             for (int i = 0; i < (int)SpellLevel.MAX; ++i)
             {
                 SpellLevel spellLevel = (SpellLevel)i;
