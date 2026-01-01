@@ -1,3 +1,4 @@
+using PFGame.Combat;
 using PFGame.Data;
 using Sirenix.OdinInspector;
 using System;
@@ -40,7 +41,8 @@ namespace PFGame.UI.View
             return _slotList;
         }
 
-        public void UpdateActionBarWithActions(List<CharacterAction> actionList, byte numActionsRemaining)
+        // TODO dcrowe this uses gameplay code, stick this in ActionBarController
+        public void UpdateActionBarWithActions(Character.PFHero hero, List<CharacterAction> actionList)
         {
             // Release sprites
             foreach(var spriteHandle in _loadedSprites)
@@ -83,7 +85,7 @@ namespace PFGame.UI.View
                         _loadedSprites.Add(spriteLoadOp);
                     }
 
-                    canUseAction = actionData.ActionCost <= numActionsRemaining;
+                    canUseAction = ActionHelpers.CanCharacterUseAction(hero, action, actionData);
                 }
                 else
                 {

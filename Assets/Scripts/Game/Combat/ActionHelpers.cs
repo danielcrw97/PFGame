@@ -15,6 +15,35 @@ namespace PFGame.Combat
 
     public static class ActionHelpers
     {
+        public static bool CanCharacterUseAction(PFCharacter source, CharacterAction characterAction, in ActionData actionData)
+        {
+            if (!source.CombatComponent)
+                return false;
+
+            byte baseActionCost = actionData.ActionCost;
+            if (baseActionCost > source.CombatComponent.GetRemainingActions())
+                return false;
+
+            if (characterAction.SpellbookSource != null)
+            {
+                ref readonly SpellData spellData = ref GuidManagerMap.SpellManager.TryGetGuidObject(characterAction.SpellGuid, out bool success);
+
+                if (success)
+                {
+                    Spell.KnownSpell knownSpell = new Spell.KnownSpell
+                    {
+                        SpellGuid = new GuidObjectRef<SpellSO>(characterAction.SpellGuid),
+                        Level = spellData.BaseLevel
+                    };
+
+                    if (!characterAction.SpellbookSource.CanCastSpell(knownSpell))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
         public static int GetRangeForAction(PFCharacter character, in ActionData actionData)
         {
             PFExpressionContext expressionContext = new PFExpressionContext();

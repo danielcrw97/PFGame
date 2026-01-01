@@ -180,8 +180,23 @@ namespace PFGame.Character
             }
             else
             {
-                ABPath.Construct(_followerEntity.position, destination, OnFindPath);
+                var path = ABPath.Construct(_followerEntity.position, destination, OnFindPath);
+                AstarPath.StartPath(path);
             }
+        }
+
+        public void CalculatePathSyncronously(Pathfinding.Path path)
+        {
+            if(_snappedToGrid)
+            {
+                _gridSeeker.StartPath(path);
+            }
+            else
+            {
+                AstarPath.StartPath(path);
+            }
+
+            path.BlockUntilCalculated();
         }
 
         public void Teleport(Vector3 destination)

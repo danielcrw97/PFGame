@@ -41,7 +41,7 @@ namespace PFGame.Spell
                 _spellSlotsRemaining = new Dictionary<SpellLevel, sbyte>();
 
 
-            for (int i = 0; i < (int)SpellLevel.MAX; ++i)
+            for (int i = (int)SpellLevel.Level1; i < (int)SpellLevel.MAX; ++i)
             {
                 SpellLevel spellLevel = (SpellLevel)i;
 

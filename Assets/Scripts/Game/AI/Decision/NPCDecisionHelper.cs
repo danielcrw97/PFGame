@@ -79,13 +79,14 @@ namespace PFGame.AI
                 if (!found)
                     continue;
 
-                byte baseActionCost = GetBaseActionCost(guid);
-                if (baseActionCost > _actionsRemaining)
+                if (!CanUseAction(charAction))
                     continue;
 
                 CalculateValidTargetsForAction(charAction);
 
-                foreach(PFTarget target in _actionTargets)
+                byte baseActionCost = GetBaseActionCost(guid);
+
+                foreach (PFTarget target in _actionTargets)
                 {
                     PFExpressionContext expressionContext = new PFExpressionContext
                     {
@@ -186,6 +187,11 @@ namespace PFGame.AI
             }
         }
 
+        bool CanUseAction(CharacterAction charAction)
+        {
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(charAction.ActionGuid);
+            return ActionHelpers.CanCharacterUseAction(_source, charAction, in actionData);
+        }
         byte GetBaseActionCost(Guid actionGuid)
         {
             ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(actionGuid);

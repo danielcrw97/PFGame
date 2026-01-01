@@ -53,7 +53,7 @@ namespace PFGame.UI.Controller
             PFCombatComponent combatComp = hero.CombatComponent;
             byte actionsRemaining = combatComp ? combatComp.GetRemainingActions() : (byte)0;
 
-            _barView.UpdateActionBarWithActions(hero.GetActionBarList(), actionsRemaining);
+            _barView.UpdateActionBarWithActions(hero, hero.GetActionBarList());
         }
 
         public void HideBar()
