@@ -5,7 +5,16 @@ using UnityEngine;
 
 namespace PFGame.Player
 {
-    public class PlayerState : FSMState
+    public enum PlayerStateType
+    {
+        Default,
+        Encounter,
+        SelectTarget,
+        WaitForAction,
+        WaitForTurn
+    }
+
+    public abstract class PlayerState : FSMState
     {
         public virtual bool ShouldHideHUD()
         {
@@ -16,6 +25,8 @@ namespace PFGame.Player
         {
             return 0;
         }
+
+        public abstract PlayerStateType GetStateType();
 
         protected void ReturnToDefaultState()
         {

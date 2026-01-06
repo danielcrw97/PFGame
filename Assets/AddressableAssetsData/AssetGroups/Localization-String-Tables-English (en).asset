@@ -21,8 +21,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1b49d416726b58f438719682a95531f9
+    m_Address: Monsters_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7a1b3ee31d838d640887a7ef40f776f5
     m_Address: Statuses_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e06c7a270d9295448a35961e68540e42
+    m_Address: Characters_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

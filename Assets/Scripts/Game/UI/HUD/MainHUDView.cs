@@ -14,6 +14,8 @@ namespace PFGame.UI.View
         public HealthBarGroupView HealthBarGroupView;
         public EndTurnButtonView EndTurnButton;
 
+        public TargetInfoView TargetInfoView;
+
         protected override void Awake()
         {
             base.Awake();

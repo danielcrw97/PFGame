@@ -293,7 +293,7 @@ AnimatorStateMachine:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: LowerBody_Movement
+  m_Name: Movement_Override
   m_ChildStates:
   - serializedVersion: 1
     m_State: {fileID: 5109704227542200030}
@@ -355,7 +355,7 @@ AnimatorController:
     m_SyncedLayerAffectsTiming: 0
     m_Controller: {fileID: 9100000}
   - serializedVersion: 5
-    m_Name: LowerBody_Movement
+    m_Name: Movement_Override
     m_StateMachine: {fileID: -771763007791074965}
     m_Mask: {fileID: 31900000, guid: 7d5b442f9cd14334b908e83470e5a1df, type: 2}
     m_Motions: []

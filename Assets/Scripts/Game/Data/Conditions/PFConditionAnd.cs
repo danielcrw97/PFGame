@@ -1,9 +1,6 @@
-﻿using System;
+﻿using PFGame.Combat;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
 
 namespace PFGame.Data
 {
@@ -11,15 +8,20 @@ namespace PFGame.Data
     {
         public List<PFCondition> Conditions;
 
-        public override bool Evaluate(EffectContext context)
+        protected override bool EvaluateInternal(EffectContext context, ref ConditionOutput conditionOutput)
         {
             foreach (PFCondition condition in Conditions)
             {
-                if (!condition.Evaluate(context))
+                if (!condition.Evaluate(context, ref conditionOutput))
                     return false;
             }
 
             return true;
+        }
+
+        protected override InvalidTargetReason GetInvalidReason()
+        {
+            return InvalidTargetReason.None;
         }
     }
 }

@@ -15,15 +15,19 @@ using UnityEngine.AddressableAssets;
 
 namespace PFGame.Data
 {
-    public struct PFBehaviourContext
+    public enum PFBehaviourType
     {
-        
+        MoveToTarget,
+        WeaponAttack,
+        PerformAbility
     }
 
     // Data driven behaviour for a PFCharacter
     public abstract class PFBehaviour
     {
         public abstract BaseTask CreateTaskFromBehaviour(in PFActionContext context, Guid actionGuid);
+
+        public abstract PFBehaviourType GetBehaviourType();
     }
 
     public class PFBehaviourMoveToTarget : PFBehaviour
@@ -57,6 +61,11 @@ namespace PFGame.Data
 
             return null;
         }
+
+        public override PFBehaviourType GetBehaviourType()
+        {
+            return PFBehaviourType.MoveToTarget;
+        }
     }
 
     public class PFBehaviourPerformWeaponAttack : PFBehaviour
@@ -86,6 +95,11 @@ namespace PFGame.Data
 
             return null;
         }
+
+        public override PFBehaviourType GetBehaviourType()
+        {
+            return PFBehaviourType.WeaponAttack;
+        }
     }
 
     public class PFBehaviourAbilityTask : PFBehaviour
@@ -107,6 +121,11 @@ namespace PFGame.Data
             };
 
             return new AbilityTask(context.Source, abilityParams, context);
+        }
+
+        public override PFBehaviourType GetBehaviourType()
+        {
+            return PFBehaviourType.PerformAbility;
         }
     }
 }

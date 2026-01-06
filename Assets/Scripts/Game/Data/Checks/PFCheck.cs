@@ -79,8 +79,8 @@ namespace PFGame.Data
 
             ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_actionGuid);
 
-            sbyte finalBonus = CalculateCheckModifier(in context, actionData);
-            sbyte finalDC = CalculateCheckDC(in context, actionData);
+            sbyte finalBonus = CheckHelpers.CalculateCheckModifier(in _check, in context, actionData, in _params);
+            sbyte finalDC = CheckHelpers.CalculateCheckDC(in _check, in context, actionData, in _params);
 
             GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
             _result = diceManager.RollCheck(finalBonus, finalDC);
@@ -126,60 +126,6 @@ namespace PFGame.Data
             }
         }
 
-        sbyte CalculateCheckModifier(in PFActionContext context, in ActionData actionData)
-        {
-            // TODO have all targets make check for say AOE spell
-            PFCharacter checkCharacter = _check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.Source : context.MainTarget.CharacterTarget;
-            if (!checkCharacter)
-            {
-                GameLogger.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null source");
-                return 0;
-            }
-
-            sbyte profBonus = _params.ForceProfModifier ? _params.ForcedProfModifier : checkCharacter.CalculateProficiencyBonus(_check.CheckProficiency, PFAttribute.INVALID);
-
-            return CalculateResultWithModifiers(profBonus, checkCharacter, in actionData, false);
-        }
-
-        sbyte CalculateCheckDC(in PFActionContext context, in ActionData actionData)
-        {
-            PFCharacter dcCharacter = _check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.MainTarget.CharacterTarget : context.Source;
-            if (!dcCharacter)
-            {
-                GameLogger.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null target");
-                return 0;
-            }
-
-            sbyte checkDC = dcCharacter.CalculateProficiencyDC(_check.DCProficiency);
-
-            return CalculateResultWithModifiers(checkDC, dcCharacter, in actionData, true);
-        }
-
-        sbyte CalculateResultWithModifiers(sbyte checkValue, PFCharacter checkCharacter, in ActionData actionData, bool isDC)
-        {
-            ModifierValidityFlags validityFlags = isDC ? ModifierValidityFlags.DC : ModifierValidityFlags.Check;
-            PFModifier.AddValidityFlagsFromProficiency(isDC ? _check.DCProficiency : _check.CheckProficiency, ref validityFlags);
-            PFModifier.AddValidityFlagsFromActionTraits(actionData.Traits, ref validityFlags);
-
-            // Add modifiers that are valid from statuses, MAP etc
-            ModifierBlock checkModifierBlock = new ModifierBlock();
-
-            // Statuses
-            checkCharacter.StatusComponent.AddStatusModifiers(ref checkModifierBlock, validityFlags);
-
-            // MAP
-            PFModifier mapModifier = CombatHelpers.GetModifierForMAP(checkCharacter.CombatComponent.GetMapLevel(), _params.WeaponTraits.HasFlag(WeaponTraits.Agile));
-            if(mapModifier.ModifierAmount != 0)
-            {
-                checkModifierBlock.TryAddModifierToBlock(mapModifier, null, validityFlags);
-            }
-
-            // Apply inventory item modifiers!
-
-            sbyte finalBonus = checkModifierBlock.GetResultFromModifiers(checkValue);
-            return finalBonus;
-        }
-
         List<ConditionalEffect> GetEffectsToApplyFromResult(CheckResult checkResult)
         {
             switch(checkResult)
@@ -203,6 +149,11 @@ namespace PFGame.Data
             {
                 GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
                 globalPopups.InfoText.Spawn(context.MainTarget.CharacterTarget.GetPosAtTopOfCharacter(), "Saved", context.MainTarget.CharacterTarget.transform);
+            }
+            else if(ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency) && _result <= CheckResult.Failure)
+            {
+                GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+                globalPopups.InfoText.Spawn(context.Source.GetPosAtTopOfCharacter(), "Failure", context.Source.transform);
             }
         }
     }

@@ -16,11 +16,17 @@ namespace PFGame.UI.View
 
         public void EnableView()
         {
+            if (_canvas.enabled)
+                return;
+
             _canvas.enabled = true;
         }
 
         public void DisableView()
         {
+            if (!_canvas.enabled)
+                return;
+
             _canvas.enabled = false;
         }
 

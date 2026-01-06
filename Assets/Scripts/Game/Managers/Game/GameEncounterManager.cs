@@ -30,8 +30,6 @@ namespace PFGame.Combat
         public event Action EncounterStartedEvent;
         public event Action EncounterStoppedEvent;
 
-        HashSet<uint> _blockedNodesForPlacement = new HashSet<uint>();
-
         public override void PostLoad()
         {
             base.PostLoad();
@@ -130,11 +128,6 @@ namespace PFGame.Combat
             return _orderedParticipants;
         }
 
-        public HashSet<uint> GetBlockedNodesForPlacement()
-        {
-            return _blockedNodesForPlacement;
-        }
-
         public void EndCurrentTurn()
         {
             if (!_activeEncounter)
@@ -164,7 +157,6 @@ namespace PFGame.Combat
             _activeParticipantIndex = 0;
             _participants.Clear();
             _orderedParticipants.Clear();
-            _blockedNodesForPlacement.Clear();
         }
 
         public bool IsInEncounter(PFCharacter character)

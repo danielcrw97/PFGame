@@ -1,4 +1,5 @@
 ﻿using PFGame.Character;
+using PFGame.Combat;
 using UnityEngine;
 
 namespace PFGame.Data
@@ -7,26 +8,38 @@ namespace PFGame.Data
     {
         public PFCondition Condition;
 
-        public override bool Evaluate(EffectContext context)
+        protected override bool EvaluateInternal(EffectContext context, ref ConditionOutput output)
         {
             if (Condition == null)
                 return false;
 
+            output.Inverse = !output.Inverse;
+
             return !Condition.Evaluate(context);
+        }
+
+        protected override InvalidTargetReason GetInvalidReason()
+        {
+            return InvalidTargetReason.None;
         }
     }
 
     public class PFConditionIsSelf : PFCondition
     {
-        public override bool Evaluate(EffectContext context)
+        protected override bool EvaluateInternal(EffectContext context, ref ConditionOutput output)
         {
             return context.Target.CharacterTarget != null && (context.Target.CharacterTarget == context.Source);
+        }
+
+        protected override InvalidTargetReason GetInvalidReason()
+        {
+            return InvalidTargetReason.IsSelf;
         }
     }
 
     public class PFConditionIsEnemy : PFCondition
     {
-        public override bool Evaluate(EffectContext context)
+        protected override bool EvaluateInternal(EffectContext context, ref ConditionOutput output)
         {
             if (!context.Target.CharacterTarget)
                 return false;
@@ -36,6 +49,11 @@ namespace PFGame.Data
                 return false;
 
             return relationshipComponent.GetPartyRelationship() == Relationship.Enemy;
+        }
+
+        protected override InvalidTargetReason GetInvalidReason()
+        {
+            return InvalidTargetReason.IsEnemy;
         }
     }
 }

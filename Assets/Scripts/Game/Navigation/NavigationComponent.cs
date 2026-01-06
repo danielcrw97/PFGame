@@ -233,7 +233,7 @@ namespace PFGame.Character
             return abPath;
         }
 
-        public void SnapToCombatGrid(HashSet<uint> _blockedNodes)
+        public void SnapToCombatGrid()
         {
             AstarPath graph = AstarPath.active;
             Unity.Assertions.Assert.IsNotNull(graph);
@@ -243,7 +243,8 @@ namespace PFGame.Character
 
             Unity.Assertions.Assert.IsNotNull(currentNode, "NavigationComponent::SnapToCombatGrid - Could not find current node for character!");
 
-            if(!_blockedNodes.Contains(currentNode.NodeIndex))
+            GameNavigationManager navManager = GameManagerMap.GetManager<GameNavigationManager>();
+            if(!navManager.IsNodeBlockedByAnyAgent(currentNode))
             {
                 desiredNode = currentNode;
             }
@@ -255,7 +256,7 @@ namespace PFGame.Character
 
                 foreach(GraphNode foundNode in foundNodes)
                 {
-                    if (_blockedNodes.Contains(foundNode.NodeIndex))
+                    if (navManager.IsNodeBlockedByAnyAgent(foundNode))
                         continue;
 
                     desiredNode = foundNode;
@@ -265,7 +266,7 @@ namespace PFGame.Character
                 if (desiredNode == null)
                 {
                     const int extendedNodeSearchLength = 10;
-                    foundNodes = PathUtilities.BFS(currentNode, extendedNodeSearchLength, -1, node => !_blockedNodes.Contains(node.NodeIndex));
+                    foundNodes = PathUtilities.BFS(currentNode, extendedNodeSearchLength, -1);
 
                     // TODO - We should only really sort the initial ones, sorting the whole list is a not needed performance cost
                     foundNodes.Sort((GraphNode a, GraphNode b) => (int)Mathf.Sign(Vector3.SqrMagnitude((Vector3)a.position - transform.position) - Vector3.SqrMagnitude((Vector3)b.position - transform.position)));
@@ -273,7 +274,7 @@ namespace PFGame.Character
 
                     foreach (GraphNode foundNode in foundNodes)
                     {
-                        if (_blockedNodes.Contains(foundNode.NodeIndex))
+                        if (navManager.IsNodeBlockedByAnyAgent(foundNode))
                             continue;
 
                         desiredNode = foundNode;
@@ -284,13 +285,18 @@ namespace PFGame.Character
 
             if(desiredNode != null)
             {
-                _blockedNodes.Add(desiredNode.NodeIndex);
                 Vector3 desiredPos = (Vector3)currentNode.position;
                 _followerEntity.Teleport(desiredPos);
             }
             else
             {
                 GameLogger.LogError("NavigationComponent::SnapToCombatGrid - Could not find node to snap the character to! Need backup for this.");
+            }
+
+            SingleNodeBlocker blocker = GetMainNodeBlocker();
+            if (blocker)
+            {
+                blocker.BlockAtCurrentPosition();
             }
 
             _snappedToGrid = true;
@@ -361,7 +367,7 @@ namespace PFGame.Character
         void OnEnterEncounter()
         {
             GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
-            SnapToCombatGrid(encounterManager.GetBlockedNodesForPlacement());
+            SnapToCombatGrid();
 
             _followerEntity.enabled = false;
             _gridPath.enabled = true;

@@ -72,7 +72,7 @@ namespace PFGame.UI.Controller
             selectTargetParams.CharacterAction = action;
             selectTargetParams.SourceCharacter = _currentHero;
 
-            PlayerSelectTargetState selectTargetState = new PlayerSelectTargetState(selectTargetParams);
+            PlayerSelectSingleTargetState selectTargetState = new PlayerSelectSingleTargetState(selectTargetParams);
             playerManager.SetPlayerState(selectTargetState);
         }
     }

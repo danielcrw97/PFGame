@@ -17,16 +17,14 @@ namespace PFGame.Player
         public CharacterAction CharacterAction;
     }
 
-    public class PlayerSelectTargetState : PlayerState
+    public class PlayerSelectSingleTargetState : PlayerTargetSelectionState
     {
         InputAction _selectAction;
         InputAction _backAction;
 
         SelectTargetParams _params;
 
-        int _displayedActionCost;
-
-        public PlayerSelectTargetState(SelectTargetParams selectTargetParams)
+        public PlayerSelectSingleTargetState(SelectTargetParams selectTargetParams)
         {
             _params = selectTargetParams;
         }
@@ -42,8 +40,6 @@ namespace PFGame.Player
                 ReturnToDefaultState();
                 return;
             }
-
-            _displayedActionCost = actionData.ActionCost;
 
             _selectAction = InputSystem.actions.FindAction("Select");
             _backAction = InputSystem.actions.FindAction("Back");
@@ -65,10 +61,13 @@ namespace PFGame.Player
             if (!selectionHit.collider)
                 return;
 
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_params.CharacterAction.ActionGuid);
+
             bool validTargetForSelection = false;
+            InvalidActionOutput invalidOutput = new InvalidActionOutput();
             if(selectionHit.collider.TryGetComponent<PFCharacter>(out PFCharacter targetCharacter))
             {
-                validTargetForSelection = IsTargetValid(targetCharacter);
+                validTargetForSelection = ActionHelpers.IsCharacterValidActionTarget(_params.SourceCharacter, targetCharacter, _params.CharacterAction, in actionData, ActionHelperFlags.None, out invalidOutput);
             }
 
             if (validTargetForSelection && _selectAction.WasPressedThisFrame())
@@ -93,23 +92,36 @@ namespace PFGame.Player
                     return;
                 }
             }
+
+            if(targetCharacter)
+            {
+                int successPercentage = 0;
+                if(validTargetForSelection)
+                {
+                    successPercentage = Mathf.RoundToInt(ActionHelpers.EstimateActionSuccessChance(in actionData, _params.SourceCharacter, targetCharacter) * 100.0f);
+                }
+
+                TargetSelectionDisplayParams displayParams = new TargetSelectionDisplayParams
+                {
+                    CurrentTarget = targetCharacter,
+                    IsValidTarget = validTargetForSelection,
+                    SuccessPercentage = successPercentage,
+                    InvalidTargetReason = ActionHelpers.GetInvalidTargetReasonString(invalidOutput.Reason, invalidOutput.Inverse),
+                    TotalActionCost = actionData.ActionCost
+                };
+
+                _displayTargets.Add(displayParams);
+            }
         }
 
-        bool IsTargetValid(PFCharacter targetCharacter)
+        public override PlayerStateType GetStateType()
         {
-            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_params.CharacterAction.ActionGuid);
-
-            return ActionHelpers.IsCharacterValidActionTarget(_params.SourceCharacter, targetCharacter, _params.CharacterAction, in actionData, ActionHelperFlags.None);
+            return PlayerStateType.SelectTarget;
         }
 
         public override bool ShouldHideHUD()
         {
             return true;
-        }
-
-        public override int GetDisplayedActionCost()
-        {
-            return _displayedActionCost;
         }
     }
 }
