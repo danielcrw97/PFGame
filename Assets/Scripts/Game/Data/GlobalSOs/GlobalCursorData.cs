@@ -7,7 +7,6 @@ using UnityEngine;
 
 namespace PFGame.Data
 {
-    [Serializable]
     public struct CursorInfo
     {
         public Texture2D CursorSprite;
@@ -18,5 +17,7 @@ namespace PFGame.Data
     public class GlobalCursorData : GlobalScriptableObject
     {
         public CursorInfo DefaultCursor;
+        public CursorInfo SelectTargetCursor;
+        public CursorInfo InvalidTargetCursor;
     }
 }

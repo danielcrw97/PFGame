@@ -12,7 +12,79 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d2a8ad27216e0904799947f4219e98c1, type: 3}
   m_Name: GlobalCursorData
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects:
+    - {fileID: 2800000, guid: 223adfc11bf0c08479699fa2acfe0ed7, type: 3}
+    - {fileID: 2800000, guid: e78434d3c7d798e4b81e601206e47031, type: 3}
+    - {fileID: 2800000, guid: e5d765ec67a736f4ca709ba1665c1051, type: 3}
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: DefaultCursor
+      Entry: 7
+      Data: PFGame.Data.CursorInfo, Assembly-CSharp
+    - Name: CursorSprite
+      Entry: 10
+      Data: 0
+    - Name: CursorHotspot
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: SelectTargetCursor
+      Entry: 7
+      Data: PFGame.Data.CursorInfo, Assembly-CSharp
+    - Name: CursorSprite
+      Entry: 10
+      Data: 1
+    - Name: CursorHotspot
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: InvalidTargetCursor
+      Entry: 7
+      Data: PFGame.Data.CursorInfo, Assembly-CSharp
+    - Name: CursorSprite
+      Entry: 10
+      Data: 2
+    - Name: CursorHotspot
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
   Name: 
-  DefaultCursor:
-    CursorSprite: {fileID: 2800000, guid: 3b1e951f179d34342b1aca960ba77e4a, type: 3}
-    CursorHotspot: {x: 0, y: 0}

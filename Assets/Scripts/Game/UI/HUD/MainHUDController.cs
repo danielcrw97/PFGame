@@ -70,7 +70,6 @@ namespace PFGame.UI.Controller
             // Process controllers
             _cursorViewsController.Process();
             _barController.Process();
-            _targetInfoController.Process();
 
             GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
             if(encounterManager.IsEncounterActive())
@@ -83,6 +82,7 @@ namespace PFGame.UI.Controller
 
         public void LateProcess()
         {
+            _targetInfoController.LateProcess();
             _cursorViewsController.LateProcess();
         }
 

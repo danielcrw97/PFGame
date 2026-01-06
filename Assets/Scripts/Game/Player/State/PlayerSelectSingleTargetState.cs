@@ -58,6 +58,8 @@ namespace PFGame.Player
             GameSelectionManager selectionManager = GameManagerMap.GetManager<GameSelectionManager>();
             RaycastHit selectionHit = selectionManager.GetSelectionHit();
 
+            _hasInvalidTarget = false;
+
             if (!selectionHit.collider)
                 return;
 
@@ -68,11 +70,30 @@ namespace PFGame.Player
             if(selectionHit.collider.TryGetComponent<PFCharacter>(out PFCharacter targetCharacter))
             {
                 validTargetForSelection = ActionHelpers.IsCharacterValidActionTarget(_params.SourceCharacter, targetCharacter, _params.CharacterAction, in actionData, ActionHelperFlags.None, out invalidOutput);
+
+                _hasInvalidTarget = !validTargetForSelection;
+
+                int successPercentage = 0;
+                if (validTargetForSelection)
+                {
+                    successPercentage = Mathf.RoundToInt(ActionHelpers.EstimateActionSuccessChance(in actionData, _params.SourceCharacter, targetCharacter) * 100.0f);
+                }
+
+                TargetSelectionDisplayParams displayParams = new TargetSelectionDisplayParams
+                {
+                    CurrentTarget = targetCharacter,
+                    IsValidTarget = validTargetForSelection,
+                    SuccessPercentage = successPercentage,
+                    InvalidTargetReason = ActionHelpers.GetInvalidTargetReasonString(invalidOutput.Reason, invalidOutput.Inverse),
+                    TotalActionCost = actionData.ActionCost
+                };
+
+                _displayTargets.Add(displayParams);
             }
 
             if (validTargetForSelection && _selectAction.WasPressedThisFrame())
             {
-                if(_params.SourceCharacter.TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComponent))
+                if (_params.SourceCharacter.TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComponent))
                 {
                     PFActionContext actionContext = new PFActionContext
                     {
@@ -91,26 +112,6 @@ namespace PFGame.Player
                     SwitchToState(new PlayerWaitForActionState(_params.SourceCharacter));
                     return;
                 }
-            }
-
-            if(targetCharacter)
-            {
-                int successPercentage = 0;
-                if(validTargetForSelection)
-                {
-                    successPercentage = Mathf.RoundToInt(ActionHelpers.EstimateActionSuccessChance(in actionData, _params.SourceCharacter, targetCharacter) * 100.0f);
-                }
-
-                TargetSelectionDisplayParams displayParams = new TargetSelectionDisplayParams
-                {
-                    CurrentTarget = targetCharacter,
-                    IsValidTarget = validTargetForSelection,
-                    SuccessPercentage = successPercentage,
-                    InvalidTargetReason = ActionHelpers.GetInvalidTargetReasonString(invalidOutput.Reason, invalidOutput.Inverse),
-                    TotalActionCost = actionData.ActionCost
-                };
-
-                _displayTargets.Add(displayParams);
             }
         }
 

@@ -16,11 +16,17 @@ namespace PFGame.Player
 
     public abstract class PlayerTargetSelectionState : PlayerState
     {
+        protected bool _hasInvalidTarget = false;
         protected List<TargetSelectionDisplayParams> _displayTargets = new List<TargetSelectionDisplayParams>();
 
         public List<TargetSelectionDisplayParams> GetSelectedTargetDisplayParams()
         {
             return _displayTargets;
+        }
+
+        public bool HasInvalidTarget()
+        {
+            return _hasInvalidTarget;
         }
 
         public override void Process()

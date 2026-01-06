@@ -19,12 +19,8 @@ namespace PFGame.Combat
                 return 0;
             }
 
-            if(checkParams.WeaponTraits.HasFlag(WeaponTraits.Finesse))
-            {
-                PFAttribute forcedAttribute = PFAttribute.INVALID;
-            }
-
-            sbyte profBonus = checkParams.ForceProfModifier ? checkParams.ForcedProfModifier : checkCharacter.CalculateProficiencyBonus(check.CheckProficiency, PFAttribute.INVALID);
+            PFAttribute forcedAttribute = CalculateForcedAttribute(checkCharacter, in checkParams);
+            sbyte profBonus = checkParams.ForceProfModifier ? checkParams.ForcedProfModifier : checkCharacter.CalculateProficiencyBonus(check.CheckProficiency, forcedAttribute);
 
             return CalculateResultWithModifiers(in check, profBonus, checkCharacter, in actionData, false, in checkParams);
         }
@@ -77,7 +73,7 @@ namespace PFGame.Combat
             return finalBonus;
         }
 
-        public static PFAttribute CalculateForcedAttribute(PFCharacter character, CheckParams checkParams)
+        static PFAttribute CalculateForcedAttribute(PFCharacter character, in CheckParams checkParams)
         {
             if(checkParams.WeaponTraits.HasFlag(WeaponTraits.Finesse) && character.IsHero())
             {
