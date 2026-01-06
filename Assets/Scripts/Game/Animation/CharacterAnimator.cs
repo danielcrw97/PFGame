@@ -28,6 +28,7 @@ namespace PFGame.Animation
         static readonly int _inCombatHash = Animator.StringToHash("InCombat");
         static readonly int _rhAttackHash = Animator.StringToHash("RHAttack");
         static readonly int _triggerAbilityHash = Animator.StringToHash("TriggerAbility");
+        private static readonly int _killedTriggerHash = Animator.StringToHash("IsKilled");
 
         void Awake()
         {
@@ -72,6 +73,11 @@ namespace PFGame.Animation
         public void SetAbilityOverride(AnimationClip abilityClip)
         {
             _overrides["UseAbility"] = abilityClip;
+        }
+
+        public void TriggerDeath()
+        {
+            _animator.SetTrigger(_killedTriggerHash);
         }
 
         public void Hit()

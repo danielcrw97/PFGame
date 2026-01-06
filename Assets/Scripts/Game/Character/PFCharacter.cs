@@ -103,6 +103,7 @@ namespace PFGame.Character
         {
             GetComponents<ICharacterComponent>(_characterComponents);
             PopulateActions();
+            _healthComponent.E_HealthDepleted += OnDeath;
         }
 
         public void UpdateCharacter()
@@ -172,7 +173,7 @@ namespace PFGame.Character
 
         protected void InitComponentsFromCharacterData()
         {
-            HealthComponent healthComponent = gameObject.AddComponent<HealthComponent>();
+            HealthComponent healthComponent = gameObject.GetComponent<HealthComponent>();
             healthComponent.Init(_characterData);
         }
 
@@ -183,6 +184,20 @@ namespace PFGame.Character
 
             _actionSet.Add(action);
             _availableActions.Add(action);
+        }
+
+        protected virtual void OnDeath()
+        {
+            Debug.Log("OnDeath was called");
+            if (TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComponent))
+            {
+                var deathTask = new PFGame.AI.DeathTask(GetComponent<PFCharacter>());
+                taskComponent.SetNewTask(deathTask);
+            }
+            
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            encounterManager.RemoveParticipant(this);
+           
         }
 
         void OnValidate()
