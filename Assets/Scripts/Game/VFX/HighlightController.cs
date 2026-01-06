@@ -120,7 +120,7 @@ namespace PFGame.VFX
             }
         }
 
-        public void SetSettingsForPartyRelationship(PartyRelationship _relationship)
+        public void SetSettingsForPartyRelationship(Relationship _relationship)
         {
             GlobalHighlightSettings highlightSettings = GlobalSOManager.GetGlobalSO<GlobalHighlightSettings>();
 
@@ -129,13 +129,13 @@ namespace PFGame.VFX
 
             switch (_relationship)
             {
-                case PartyRelationship.Member:
+                case Relationship.Member:
                     _hoverHighlightEffect.ProfileLoad(highlightSettings.PartyHoverHighlight);
                     _selectedHighlightEffect.ProfileLoad(highlightSettings.PartySelectedRing);
                     _destinationHighlightEffect.ProfileLoad(highlightSettings.PartyDestinationDecal);
                     _gridOutlineEffect.ProfileLoad(highlightSettings.PartyGridOutline);
                     break;
-                case PartyRelationship.Ally:
+                case Relationship.Ally:
                     _hoverHighlightEffect.ProfileLoad(highlightSettings.PartyHoverHighlight);
                     _gridOutlineEffect.ProfileLoad(highlightSettings.AllyGridOutline);
                     break;

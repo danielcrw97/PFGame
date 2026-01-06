@@ -12,5 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e34a19ce66a51da459ca8d56c7c2dc82, type: 3}
   m_Name: StatusManager
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 0
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   SerializableObjects:
+  - {fileID: 11400000, guid: 4e59cc23c9e80394e942a0c5c7180e5b, type: 2}
   - {fileID: 11400000, guid: 2021e386e6ae5404d9cdca9bb25a8944, type: 2}
+  - {fileID: 11400000, guid: 1c52767a49eef6541899f9aa70521954, type: 2}
+  - {fileID: 11400000, guid: c20aad163d5fb2540863db90a61aa3b8, type: 2}

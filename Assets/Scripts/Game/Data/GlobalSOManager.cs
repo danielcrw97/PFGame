@@ -1,3 +1,4 @@
+using PFGame.Debug;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace Data
             {
                 if (!_globalSOMap.TryAdd(obj.GetType(), obj))
                 {
-                    Debug.LogError(string.Format("Could not add object {0} - Two instances of the same GlobalScriptableObject exist", obj.name));
+                    GameLogger.LogError(string.Format("Could not add object {0} - Two instances of the same GlobalScriptableObject exist", obj.name));
                 }
             }
         }
@@ -27,7 +28,7 @@ namespace Data
                 return (T)globalSO;
             }
 
-            Debug.LogWarning(string.Format("GlobalSOManager::GetGlobalSO - No instance of Global SO {0}, must be added to GlobalSOContainer", typeof(T).Name));
+            GameLogger.LogWarning(string.Format("GlobalSOManager::GetGlobalSO - No instance of Global SO {0}, must be added to GlobalSOContainer", typeof(T).Name));
             return null;
         }
     }

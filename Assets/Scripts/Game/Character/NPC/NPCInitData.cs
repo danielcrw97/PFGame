@@ -13,7 +13,7 @@ namespace PFGame.Character
     public class NPCInitData : SerializedScriptableObject
     {
         public PFCharacterData CharacterData;
-        public PartyRelationship InitialPartyAttitude;
+        public Relationship InitialPartyAttitude;
 
         // TODO NPC specific fields
         public List<GuidObjectRef<ActionSO>> Actions;

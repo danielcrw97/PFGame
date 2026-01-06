@@ -11,6 +11,11 @@ namespace PFGame.Data
         [SerializeField, HideInInspector]
         private SGuid SysGuid;
 
+        public GuidObjectRef(Guid guid)
+        {
+            SysGuid = new SGuid(guid);
+        }
+
         public SGuid GetSGuid()
         {
             return SysGuid;

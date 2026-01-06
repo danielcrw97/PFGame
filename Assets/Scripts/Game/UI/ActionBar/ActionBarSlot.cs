@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using Library;
+using PFGame.Data;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,9 +12,12 @@ namespace PFGame.UI.View
         public Image ActionImage;
         public Button ActionButton;
 
-        public event Action<Guid> BarSlotClicked;
+        public event Action<CharacterAction> BarSlotClicked;
 
-        Guid _actionGuid = Guid.Empty;
+        CharacterAction _action = new CharacterAction
+        {
+            ActionGuid = Guid.Empty
+        };
 
         void Awake()
         {
@@ -25,21 +29,16 @@ namespace PFGame.UI.View
             ActionButton.onClick.AddListener(OnSlotClicked);
         }
 
-        public void SetAction(Guid actionGuid, bool canUseAction)
+        public void SetAction(CharacterAction action, bool canUseAction)
         {
-            _actionGuid = actionGuid;
+            _action = action;
 
             ActionButton.interactable = canUseAction;
         }
 
-        public Guid GetAction()
-        {
-            return _actionGuid;
-        }
-
         void OnSlotClicked()
         {
-            BarSlotClicked.Invoke(_actionGuid);
+            BarSlotClicked.Invoke(_action);
         }
     }
 }

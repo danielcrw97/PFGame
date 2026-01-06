@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PFGame.Data
 {
-    [CreateAssetMenu(fileName = "ActionGuidManager", menuName = "Scriptable Objects/Actions/ActionGuidManager")]
+    [CreateAssetMenu(fileName = "ActionGuidManagerSO", menuName = "Scriptable Objects/Actions/ActionGuidManager")]
     public class ActionGuidManagerSO : GuidObjectManagerSO<ActionSO>
     {
         protected override void AddToManager(ActionSO GuidObjectSO)
@@ -13,6 +13,11 @@ namespace PFGame.Data
         protected override string GetTypeSearchString()
         {
             return "ActionSO";
+        }
+
+        protected override BaseGuidObjectManager GetGuidObjectManager()
+        {
+            return GuidManagerMap.ActionManager;
         }
     }
 }

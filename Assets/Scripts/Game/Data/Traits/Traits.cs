@@ -31,6 +31,7 @@ namespace PFGame.Data
         Emotion = 1 << 5,
         Fear = 1 << 6,
         Mental = 1 << 7,
+        Hostile = 1 << 8,
     }
 
     [System.Flags]

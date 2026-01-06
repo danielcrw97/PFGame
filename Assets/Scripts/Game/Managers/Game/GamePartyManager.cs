@@ -2,6 +2,7 @@ using Cysharp.Threading.Tasks;
 using Data;
 using NUnit.Framework;
 using PFGame.Character;
+using PFGame.Debug;
 using PFGame.Serialization;
 using System;
 using System.Collections.Generic;
@@ -124,7 +125,7 @@ namespace PFGame.Party
                 }
                 else
                 {
-                    Debug.LogError(string.Format("GamePartyManager::SelectCharacter - Tried to select character {0} that does not have party member component", character.GetData().Name));
+                    GameLogger.LogError(string.Format("GamePartyManager::SelectCharacter - Tried to select character {0} that does not have party member component", character.GetData().Name));
                 }
             }
 

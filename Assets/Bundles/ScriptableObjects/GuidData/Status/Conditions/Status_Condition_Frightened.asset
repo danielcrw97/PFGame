@@ -84,23 +84,22 @@ MonoBehaviour:
       Data: 6
     - Name: Modifiers
       Entry: 7
-      Data: 2|System.Collections.Generic.List`1[[PFGame.PFModifier, Assembly-CSharp]],
-        mscorlib
+      Data: 2|PFGame.PFModifier[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
       Data: PFGame.PFModifier, Assembly-CSharp
-    - Name: BonusAmount
+    - Name: ModifierAmount
       Entry: 3
       Data: -1
-    - Name: BonusType
+    - Name: ModifierType
       Entry: 3
       Data: 2
     - Name: ValidityFlags
       Entry: 3
-      Data: 1
+      Data: 4294967295
     - Name: 
       Entry: 8
       Data: 
@@ -112,6 +111,22 @@ MonoBehaviour:
       Data: 
     - Name: AddedActions
       Entry: 6
+      Data: 
+    - Name: ActionImmunity
+      Entry: 7
+      Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.ActionSO, Assembly-CSharp]],
+        Assembly-CSharp
+    - Name: SysGuid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: 00000000000000000000000000000000
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: 
       Entry: 8

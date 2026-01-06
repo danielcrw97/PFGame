@@ -1,22 +1,19 @@
 using Data;
-using Library;
-using NUnit.Framework;
-using Pathfinding;
 using PFGame.Animation;
 using PFGame.Combat;
 using PFGame.Data;
 using PFGame.Health;
-using PFGame.Player;
+using PFGame.Spell;
+using PFGame.Status;
 using PFGame.VFX;
 using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using static Pathfinding.BlockManager;
 
 namespace PFGame.Character
 {
+    // NOTE : If you add to this list, please add corresponding attribute in GetAttributeForProficiency
     public enum PFProficiency : sbyte
     {
         None,
@@ -42,7 +39,10 @@ namespace PFGame.Character
         Society,
         Stealth,
         Survival,
-        Thievery
+        Thievery,
+        AC,
+        Perception
+
     }
 
     public class PFCharacter : MonoBehaviour
@@ -71,6 +71,9 @@ namespace PFGame.Character
         [SerializeField, HideInPlayMode]
         HealthComponent _healthComponent;
 
+        [SerializeField, HideInPlayMode]
+        PFStatusComponent _statusComponent;
+
         public PFCombatComponent CombatComponent { get { return _combatComponent; }}
         public NavigationComponent NavigationComponent { get { return _navigationComponent; }}
         public PFTaskComponent TaskComponent { get {return _taskComponent; }}
@@ -83,12 +86,14 @@ namespace PFGame.Character
 
         public HealthComponent HealthComponent {  get { return _healthComponent; } }
 
+        public PFStatusComponent StatusComponent {  get { return _statusComponent; } }
+
         bool _isHero;
 
         protected PFCharacterData _characterData;
 
-        protected HashSet<Guid> _actionSet = new HashSet<Guid>();
-        protected List<Guid> _availableActions = new List<Guid>();
+        protected Dictionary<Guid, int> _actionRefCount = new Dictionary<Guid, int>();
+        protected List<CharacterAction> _availableActions = new List<CharacterAction>();
 
         List<ICharacterComponent> _characterComponents = new List<ICharacterComponent>(8);
 
@@ -117,14 +122,19 @@ namespace PFGame.Character
         // NPCs and PCs calculate profiencies differently
         // PCs use proficiency ranks (e.g. trained) and ability bonus (e.g. strength)
         // NPCs use ranks supplied in data
-        public virtual sbyte CalculateProficiencyBonus(PFProficiency proficiency)
+        public virtual sbyte CalculateProficiencyBonus(PFProficiency proficiency, PFAttribute forcedAttribute)
         {
             return 0;
         }
 
         public sbyte CalculateProficiencyDC(PFProficiency proficiency)
         {
-            return (sbyte)(10 + CalculateProficiencyBonus(proficiency));
+            if(proficiency == PFProficiency.AC)
+            {
+                return GetCurrentAC();
+            }
+
+            return (sbyte)(10 + CalculateProficiencyBonus(proficiency, PFAttribute.INVALID));
         }
 
         public bool IsHero()
@@ -151,7 +161,7 @@ namespace PFGame.Character
 
         }
 
-        public List<Guid> GetAvailableActions()
+        public List<CharacterAction> GetAvailableActions()
         {
             return _availableActions;
         }
@@ -163,11 +173,24 @@ namespace PFGame.Character
 
         public sbyte GetCurrentSpeed()
         {
-            return _characterData.Speed;
+            const int minSpeed = 5;
+            const int maxSpeed = 100;
+
+            ModifierBlock speedModifierBlock = new ModifierBlock();
+            ModifierValidityFlags validityFlags = ModifierValidityFlags.Speed;
+            _statusComponent.AddStatusModifiers(ref speedModifierBlock, validityFlags);
+
+            sbyte finalSpeed = speedModifierBlock.GetResultFromModifiers(_characterData.Speed);
+            return (sbyte)Mathf.Clamp(finalSpeed, minSpeed, maxSpeed);
         }
 
         public sbyte GetCurrentAC()
         {
+            ModifierBlock acModifierBlock = new ModifierBlock();
+            ModifierValidityFlags validityFlags = ModifierValidityFlags.AC;
+            _statusComponent.AddStatusModifiers(ref acModifierBlock, validityFlags);
+
+            sbyte finalAC = acModifierBlock.GetResultFromModifiers(_characterData.ArmorClass);
             return _characterData.ArmorClass;
         }
 
@@ -177,13 +200,25 @@ namespace PFGame.Character
             healthComponent.Init(_characterData);
         }
 
-        protected void AddAction(Guid action)
+        protected void AddAction(Guid action, PFSpellbook spellbookSource = null, Guid spellGuid = default)
         {
-            if (_actionSet.Contains(action))
-                return;
+            if(_actionRefCount.TryGetValue(action, out int currentAmount))
+            {
+                _actionRefCount[action] = currentAmount + 1;
+            }
+            else
+            {
+                _actionRefCount.Add(action, 1);
+            }
 
-            _actionSet.Add(action);
-            _availableActions.Add(action);
+            CharacterAction characterAction = new CharacterAction
+            {
+                ActionGuid = action,
+                SpellbookSource = spellbookSource,
+                SpellGuid = spellGuid
+            };
+
+            _availableActions.Add(characterAction);
         }
 
         protected virtual void OnDeath()
@@ -212,6 +247,7 @@ namespace PFGame.Character
             TryGetComponent<CharacterAnimator>(out _characterAnimator);
             TryGetComponent<CapsuleCollider>(out _capsuleCollider);
             TryGetComponent<HealthComponent>(out _healthComponent);
+            TryGetComponent<PFStatusComponent>(out _statusComponent);
         }
     }
 }

@@ -2,6 +2,7 @@ using HighlightPlus;
 using Pathfinding;
 using PFGame.AI;
 using PFGame.Character;
+using PFGame.Debug;
 using PFGame.Party;
 using System;
 using System.Collections.Generic;
@@ -67,7 +68,7 @@ namespace PFGame.Combat
             }
             else
             {
-                Debug.LogError("GameEncounterManager::AddParticipant - Tried to add character without combat component to encounter.");
+                GameLogger.LogError("GameEncounterManager::AddParticipant - Tried to add character without combat component to encounter.");
             }
 
             EncounterParticipant encounterParticipant = new EncounterParticipant

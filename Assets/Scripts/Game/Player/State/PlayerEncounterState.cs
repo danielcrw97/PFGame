@@ -1,3 +1,4 @@
+using Pathfinding;
 using PFGame.AI;
 using PFGame.Character;
 using PFGame.Combat;
@@ -18,6 +19,7 @@ namespace PFGame.Player
         LayerMask _navigatableLayer;
 
         Pathfinding.Path _currentPath;
+        Pathfinding.GraphNode _currentHighlightedNode;
 
         PFCharacter _activeCharacter = null;
 
@@ -130,9 +132,18 @@ namespace PFGame.Player
             GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
             gridVisualsManager.SetMoveTargetNode(nearestNode.node);
 
-            // TODO dcrowe might need to do this syncrounously for visuals/to aovid input lag
-            // Also only do this when we change selected node!
-            navComponent.CalculatePathToDestination(hoveredPos, OnFoundPath);
+            if(_currentHighlightedNode != nearestNode.node)
+            {
+                _currentHighlightedNode = nearestNode.node;
+
+                if (_currentPath != null)
+                    _currentPath.Release(this);
+
+                _currentPath = ABPath.Construct(_activeCharacter.transform.position, hoveredPos);
+                _currentPath.Claim(this);
+
+                navComponent.CalculatePathSyncronously(_currentPath);
+            }
 
             if (_selectAction.WasPressedThisFrame())
             {
@@ -144,7 +155,10 @@ namespace PFGame.Player
                     byte actionCost = NavigationHelpers.ConvertPathLengthToActionCost(pathLength, activeCharacter.GetCurrentSpeed());
 
                     ActionTaskParams strideTaskParams = new ActionTaskParams();
-                    strideTaskParams.ActionGuid = PFConstants.s_StrideGuid;
+                    strideTaskParams.CharacterAction = new CharacterAction
+                    {
+                        ActionGuid = PFConstants.s_StrideGuid
+                    };
                     strideTaskParams.ActionContext.Source = activeCharacter;
                     strideTaskParams.ActionContext.MainTarget = new Data.PFTarget(hoveredPos);
                     strideTaskParams.ActionContext.CalculatedPath = _currentPath;
@@ -160,15 +174,14 @@ namespace PFGame.Player
 
         void ClearCurrentPath()
         {
+            if(_currentPath != null)
+                _currentPath.Release(this);
+
             _currentPath = null;
+            _currentHighlightedNode = null;
 
             GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
             gridVisualsManager.ClearMoveTarget();
-        }
-
-        void OnFoundPath(Pathfinding.Path foundPath)
-        {
-            _currentPath = foundPath;
         }
 
         bool TryGetDestinationForNavigationHit(Pathfinding.NNInfo nearestNode, out Vector3 position)

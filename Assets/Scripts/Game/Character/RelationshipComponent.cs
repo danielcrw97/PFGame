@@ -1,11 +1,12 @@
 using PFGame.Serialization;
 using PFGame.VFX;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace PFGame.Character
 {
     // In order from best -> worst
-    public enum PartyRelationship
+    public enum Relationship : byte
     {
         Enemy,
         Neutral,
@@ -16,21 +17,21 @@ namespace PFGame.Character
     public class RelationshipComponent : MonoBehaviour, IDynamicallyLoadedCharacter
     {
         HighlightController _highlightController;
-        PartyRelationship _relationship;
+        Relationship _partyRelationship;
 
-        public PartyRelationship GetPartyRelationship()
+        public Relationship GetPartyRelationship()
         {
-            return _relationship;
+            return _partyRelationship;
         }
 
-        public void SetRelationship(PartyRelationship relationship)
+        public void SetRelationshipToParty(Relationship relationship)
         {
             if(_highlightController)
             {
                 _highlightController.SetSettingsForPartyRelationship(relationship);
             }
 
-            _relationship = relationship;
+            _partyRelationship = relationship;
         }
 
         public void OnFinishedLoad()
@@ -39,12 +40,42 @@ namespace PFGame.Character
 
             if (TryGetComponent<PFHero>(out PFHero hero))
             {
-                SetRelationship(PartyRelationship.Member);
+                SetRelationshipToParty(Relationship.Member);
             }
             else
             {
-                SetRelationship(PartyRelationship.Enemy);
+                SetRelationshipToParty(Relationship.Enemy);
             }
+        }
+
+        // TODO dcrowe We could make this more interesting with faction type data
+        // This means you could have two neutral/enemy factions fighting each other who have the same opinion on the player
+        public Relationship GetRelationshipToCharacter(PFCharacter target)
+        {
+            Relationship targetPartyRelationship = target.RelationshipComponent.GetPartyRelationship();
+            Relationship partyRelationship = GetPartyRelationship();
+            return GetRelationshipFromPartyRelationships(partyRelationship, targetPartyRelationship);
+            
+        }
+
+        Relationship GetRelationshipFromPartyRelationships(Relationship partyRelationship1, Relationship partyRelationship2)
+        {
+            if((partyRelationship1 == Relationship.Enemy && partyRelationship2 >= Relationship.Ally) || 
+                (partyRelationship2 == Relationship.Enemy && partyRelationship1 >= Relationship.Ally))
+            {
+                return Relationship.Enemy;
+            }
+
+            if(partyRelationship1 == partyRelationship2)
+            {
+                if (partyRelationship1 == Relationship.Ally)
+                    return Relationship.Ally;
+
+                if (partyRelationship1 == Relationship.Member)
+                    return Relationship.Member;
+            }
+
+            return Relationship.Neutral;
         }
     }
 }

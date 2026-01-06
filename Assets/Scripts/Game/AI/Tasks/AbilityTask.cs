@@ -9,11 +9,20 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace PFGame.AI
 {
+    public enum AbilityAnimationType
+    {
+        Ability,
+        CastSpell,
+        CastSpellProjectile,
+    }
+
     public struct AbilityParams
     {
         public Guid ActionGuid;
         public PFCheck AbilityCheck;
+        public AbilityAnimationType AbilityAnimType;
         public AssetReferenceT<AnimationClip> AbilityAnim;
+        public AssetReferenceGameObject VFXPrefab;
     }
 
     // Task used to perform most generic spells/actions
@@ -30,6 +39,8 @@ namespace PFGame.AI
         bool _appliedOutcome = false;
 
         AsyncOperationHandle<AnimationClip> _animLoad;
+        AsyncOperationHandle<GameObject> _vfxLoad;
+
         bool _triggeredAnims;
 
         const float _abilityTimeout = 7.5f;
@@ -41,7 +52,7 @@ namespace PFGame.AI
             _abilityParams = abilityParams;
             _triggeredAnims = false;
 
-            _checkMaker = new PFCheckMaker(_abilityParams.AbilityCheck);
+            _checkMaker = new PFCheckMaker(_abilityParams.AbilityCheck, new CheckParams(), _abilityParams.ActionGuid);
         }
 
         public override PFTaskType GetTaskType()
@@ -55,9 +66,14 @@ namespace PFGame.AI
 
             _checkMaker.MakeCheck(_actionContext);
 
-            if(_abilityParams.AbilityAnim != null)
+            if(_abilityParams.AbilityAnim != null && !string.IsNullOrEmpty(_abilityParams.AbilityAnim.AssetGUID))
             {
                 _animLoad = _abilityParams.AbilityAnim.LoadAssetAsync();
+            }
+
+            if(_abilityParams.VFXPrefab != null && !string.IsNullOrEmpty(_abilityParams.VFXPrefab.AssetGUID))
+            {
+                _vfxLoad = _abilityParams.VFXPrefab.LoadAssetAsync();
             }
 
             _characterAnimator = GetCharacter().CharacterAnimator;
@@ -86,6 +102,9 @@ namespace PFGame.AI
             }
 
             if (_animLoad.IsValid() && !_animLoad.IsDone)
+                return;
+
+            if (_vfxLoad.IsValid() && !_vfxLoad.IsDone)
                 return;
 
             if(!_triggeredAnims)
@@ -131,8 +150,14 @@ namespace PFGame.AI
                 _animLoad.Release();
             }
 
+            if(_vfxLoad.IsValid())
+            {
+                _vfxLoad.Release();
+            }
+
             if (_characterAnimator)
             {
+                _characterAnimator.AbilityEffectsAnimEvent -= ApplyOutcome;
                 _characterAnimator.AbilityFinishedAnimEvent -= AbilityAnimFinished;
             }
         }
@@ -144,6 +169,13 @@ namespace PFGame.AI
 
         void ApplyOutcome()
         {
+            _appliedOutcome = true;
+
+            if(_vfxLoad.IsValid() && _vfxLoad.IsDone)
+            {
+                GameObject.Instantiate(_vfxLoad.Result, _actionContext.MainTarget.GetPosition(), Quaternion.identity);
+            }
+
             _checkMaker.ApplyEffects(_actionContext);
         }
     }

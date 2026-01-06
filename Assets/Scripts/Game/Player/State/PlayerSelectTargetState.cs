@@ -3,6 +3,7 @@ using PFGame.AI;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
+using PFGame.Debug;
 using PFGame.Navigation;
 using System;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace PFGame.Player
     public struct SelectTargetParams
     {
         public PFCharacter SourceCharacter;
-        public Guid ActionGuid;
+        public CharacterAction CharacterAction;
     }
 
     public class PlayerSelectTargetState : PlayerState
@@ -22,7 +23,8 @@ namespace PFGame.Player
         InputAction _backAction;
 
         SelectTargetParams _params;
-        ActionData _actionData;
+
+        int _displayedActionCost;
 
         public PlayerSelectTargetState(SelectTargetParams selectTargetParams)
         {
@@ -33,12 +35,15 @@ namespace PFGame.Player
         {
             base.OnEnter();
 
-            if(!GuidManagerMap.ActionManager.TryGetGuidObject(_params.ActionGuid, out _actionData))
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(_params.CharacterAction.ActionGuid, out bool found);
+            if (!found)
             {
-                Debug.LogError(string.Format("PlayerSelectTargetParams::OnEnter - No action data for action with guid {0}", _params.ActionGuid.ToString()));
+                GameLogger.LogError(string.Format("PlayerSelectTargetParams::OnEnter - No action data for action with guid {0}", _params.CharacterAction.ActionGuid.ToString()));
                 ReturnToDefaultState();
                 return;
             }
+
+            _displayedActionCost = actionData.ActionCost;
 
             _selectAction = InputSystem.actions.FindAction("Select");
             _backAction = InputSystem.actions.FindAction("Back");
@@ -78,7 +83,7 @@ namespace PFGame.Player
 
                     ActionTaskParams taskParams = new ActionTaskParams
                     {
-                        ActionGuid = _params.ActionGuid,
+                        CharacterAction = _params.CharacterAction,
                         ActionContext = actionContext,
                     };
 
@@ -92,25 +97,9 @@ namespace PFGame.Player
 
         bool IsTargetValid(PFCharacter targetCharacter)
         {
-            EffectContext conditionContext = new EffectContext
-            {
-                Source = _params.SourceCharacter,
-                Target = new PFTarget(targetCharacter)
-            };
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_params.CharacterAction.ActionGuid);
 
-            if(_actionData.TargetCondition != null && !_actionData.TargetCondition.Evaluate(conditionContext))
-            {
-                return false;
-            }
-
-            int actionRange = ActionHelpers.GetRangeForAction(_params.SourceCharacter, _actionData);
-            float maxRealDist = NavigationHelpers.ConvertPFDistanceToRangeDistance(actionRange);
-            if (targetCharacter.transform.position.GetXZDist(_params.SourceCharacter.transform.position) >= maxRealDist)
-            {
-                return false;
-            }
-
-            return true;
+            return ActionHelpers.IsCharacterValidActionTarget(_params.SourceCharacter, targetCharacter, _params.CharacterAction, in actionData, ActionHelperFlags.None);
         }
 
         public override bool ShouldHideHUD()
@@ -120,7 +109,7 @@ namespace PFGame.Player
 
         public override int GetDisplayedActionCost()
         {
-            return _actionData.ActionCost;
+            return _displayedActionCost;
         }
     }
 }

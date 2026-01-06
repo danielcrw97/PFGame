@@ -10,6 +10,7 @@ using PFGame.Serialization;
 using PFGame;
 using PFGame.Combat;
 using PFGame.Dice;
+using PFGame.Debug;
 
 public static class GameManagerMap
 {
@@ -22,7 +23,7 @@ public static class GameManagerMap
             return (T)manager;
         }
 
-        UnityEngine.Assertions.Assert.IsTrue(false, string.Format("Game Manager of type {0} not initialised", typeof(T).Name));
+        GameLogger.LogWarning(string.Format("Game Manager of type {0} not initialised", typeof(T).Name));
         return null;
     }
 

@@ -1,4 +1,5 @@
 using PFGame.Character;
+using PFGame.Spell;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -7,4 +8,5 @@ public class PFHeroInitData : SerializedScriptableObject
 {
     public PFCharacterData CharacterData;
     public PFHeroData HeroData;
+    public PFSpellbook InitialSpellbook;
 }

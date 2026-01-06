@@ -18,7 +18,6 @@ namespace PFGame.Animation
 
         AnimatorOverrideController _overrides;
 
-        public event Action HitTargetAnimEvent;
         public event Action AbilityEffectsAnimEvent;
 
         public event Action AttackFinishedAnimEvent;
@@ -29,6 +28,8 @@ namespace PFGame.Animation
         static readonly int _rhAttackHash = Animator.StringToHash("RHAttack");
         static readonly int _triggerAbilityHash = Animator.StringToHash("TriggerAbility");
         private static readonly int _killedTriggerHash = Animator.StringToHash("IsKilled");
+
+        int _lowerBodyMovementLayerIndex;
 
         void Awake()
         {
@@ -41,18 +42,29 @@ namespace PFGame.Animation
                 _overrides = new AnimatorOverrideController(_animator.runtimeAnimatorController);
                 _animator.runtimeAnimatorController = _overrides;
             }
+
+            _lowerBodyMovementLayerIndex = _animator.GetLayerIndex("LowerBody_Movement");
         }
 
         public void SetAnimatorOverrides(AnimatorOverrideController overrides)
         {
+            // Not sure if we need to cleanup the existing controller first or if Unity handles that for us?
+            //RuntimeAnimatorController existingController = _animator.runtimeAnimatorController;
+
             _overrides = overrides;
             _animator.runtimeAnimatorController = overrides;
+
+            //Destroy(existingController);
         }
 
         public void Process()
         {
             float currentSpeed = _navComponent.GetCurrentSpeed();
             _animator.SetFloat(_speedHash, currentSpeed);
+
+            const float movementLayerWeightThreshold = 1.0f;
+            float movementWeight = Mathf.Clamp(currentSpeed / movementLayerWeightThreshold, 0.0f, 1.0f);
+            _animator.SetLayerWeight(_lowerBodyMovementLayerIndex, movementWeight);
         }
 
         public void SetInCombat(bool inCombat)

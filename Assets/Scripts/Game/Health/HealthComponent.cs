@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using PFGame.AI;
 using UnityEngine;
 
 namespace PFGame.Health
@@ -16,6 +15,8 @@ namespace PFGame.Health
         short _maxHealth;
         short _tempHP;
 
+        bool _isDead;
+
         public event Action E_HealthDepleted;
         
         public void Init(PFCharacterData characterData)
@@ -23,6 +24,7 @@ namespace PFGame.Health
             _currentHealth = characterData.BaseHP;
             _maxHealth = characterData.BaseHP;
             _tempHP = 0;
+            _isDead = false;
         }
 
         public void DealDamage(short damage, DamageType damageType, DamageFlags flags)
@@ -49,6 +51,11 @@ namespace PFGame.Health
                 return;
 
             _currentHealth += health;
+        }
+
+        public bool IsDead()
+        {
+            return _isDead;
         }
 
         public float GetNormalizedHealth()

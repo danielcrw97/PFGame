@@ -4,7 +4,10 @@ namespace PFGame.Data
     public enum DurationType : byte
     {
         EndOfTurn,
-        Rounds,
+        RoundStart,
+        RoundEnd,
+        EncounterEnd,
+        Hour,
         UntilRest,
         Indefinite,
     }

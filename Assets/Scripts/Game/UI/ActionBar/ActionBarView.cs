@@ -1,3 +1,4 @@
+using PFGame.Combat;
 using PFGame.Data;
 using Sirenix.OdinInspector;
 using System;
@@ -40,7 +41,8 @@ namespace PFGame.UI.View
             return _slotList;
         }
 
-        public void UpdateActionBarWithActions(List<Guid> actionGuidList, byte numActionsRemaining)
+        // TODO dcrowe this uses gameplay code, stick this in ActionBarController
+        public void UpdateActionBarWithActions(Character.PFHero hero, List<CharacterAction> actionList)
         {
             // Release sprites
             foreach(var spriteHandle in _loadedSprites)
@@ -53,11 +55,18 @@ namespace PFGame.UI.View
             {
                 ActionBarSlot barSlot = _slotList[i];
 
-                bool canUseAction = false;
+                CharacterAction action = actionList.Count > i ? actionList[i] : new CharacterAction(Guid.Empty);
+                Guid actionGuid = actionList.Count > i ? action.ActionGuid : Guid.Empty;
 
-                Guid actionGuid = actionGuidList.Count > i ? actionGuidList[i] : Guid.Empty;
-                GuidObjectManager<ActionData> actionManager = GuidManagerMap.ActionManager;
-                if(actionGuid != Guid.Empty && actionManager.TryGetGuidObject(actionGuid, out ActionData actionData))
+                if (actionGuid == Guid.Empty)
+                {
+                    barSlot.SetAction(action, false);
+                    continue;
+                }
+
+                bool canUseAction = false;
+                ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(actionGuid, out bool success);
+                if (success)
                 {
                     // TODO make async?
                     if(actionData.ActionImage.IsValid())
@@ -76,7 +85,7 @@ namespace PFGame.UI.View
                         _loadedSprites.Add(spriteLoadOp);
                     }
 
-                    canUseAction = actionData.ActionCost <= numActionsRemaining;
+                    canUseAction = ActionHelpers.CanCharacterUseAction(hero, action, actionData);
                 }
                 else
                 {
@@ -84,7 +93,7 @@ namespace PFGame.UI.View
                     barSlot.ActionImage.enabled = false;
                 }
 
-                barSlot.SetAction(actionGuid, canUseAction);
+                barSlot.SetAction(action, canUseAction);
             }
         }
     }

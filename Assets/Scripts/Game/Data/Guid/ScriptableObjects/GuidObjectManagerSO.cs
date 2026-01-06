@@ -26,6 +26,8 @@ public abstract class GuidObjectManagerSO<T> : GuidObjectManagerBase, ISerializa
     {
         if(Application.isPlaying)
         {
+            GetGuidObjectManager().InitGuidArray(SerializableObjects.Count);
+
             foreach (T guidObject in SerializableObjects)
             {
                 AddToManager(guidObject);
@@ -54,4 +56,6 @@ public abstract class GuidObjectManagerSO<T> : GuidObjectManagerBase, ISerializa
     protected abstract string GetTypeSearchString();
 
     protected abstract void AddToManager(T GuidObjectSO);
+
+    protected abstract BaseGuidObjectManager GetGuidObjectManager();
 }

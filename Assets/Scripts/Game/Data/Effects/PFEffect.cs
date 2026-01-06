@@ -1,4 +1,6 @@
-﻿using PFGame.Character;
+﻿using Data;
+using PFGame.Character;
+using PFGame.Debug;
 using PFGame.Dice;
 using PFGame.Health;
 using PFGame.Status;
@@ -40,8 +42,17 @@ namespace PFGame.Data
             }
             else
             {
-                Debug.LogWarning("PFEffectDealDamage::ApplyEffect - No character found for deal damage effect.");
+                GameLogger.LogWarning("PFEffectDealDamage::ApplyEffect - No character found for deal damage effect.");
             }
+
+            DisplayDamagePopup(effectCharacter, diceResult);
+        }
+
+        void DisplayDamagePopup(PFCharacter character, int damage)
+        {
+            // TODO - Maybe put this somewhere else
+            GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+            globalPopups.DamageResult.Spawn(character.GetPosAtTopOfCharacter(), damage, character.transform);
         }
     }
 

@@ -1,6 +1,10 @@
+using NUnit.Framework;
 using PFGame.Animation;
+using PFGame.Character;
 using PFGame.Data;
 using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 namespace PFGame.Combat
@@ -27,7 +31,14 @@ namespace PFGame.Combat
         byte _actionsRemaining;
         MAPLevel _mapLevel;
 
+        PFCharacter _characterComp;
+
         public static readonly byte DefaultNumActions = 3;
+
+        void Awake()
+        {
+            _characterComp = GetComponent<PFCharacter>();
+        }
 
         public void OnAddedToEncounter()
         {
@@ -126,6 +137,37 @@ namespace PFGame.Combat
         public void StartTurn()
         {
             CalculateInitialActions();
+        }
+
+        public PFCharacter GetClosestEncounterEnemy()
+        {
+            PFCharacter closestEnemy = null;
+            float minDistToEnemySq = float.MaxValue;
+
+            if (_inEncounter)
+            {
+                GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+                List<EncounterParticipant> participants = encounterManager.GetParticipants();
+
+                foreach(EncounterParticipant participant in participants)
+                {
+                    if (!participant.Character)
+                        continue;
+
+                    Relationship participantRelationship = participant.Character.RelationshipComponent.GetRelationshipToCharacter(_characterComp);
+                    if (participantRelationship == Relationship.Enemy)
+                    {
+                        float sqrDist = (transform.position - participant.Character.transform.position).sqrMagnitude;
+                        if(sqrDist < minDistToEnemySq)
+                        {
+                            closestEnemy = participant.Character;
+                            minDistToEnemySq = sqrDist;
+                        }
+                    }
+                }
+            }
+
+            return closestEnemy;
         }
 
         void OnDestroy()

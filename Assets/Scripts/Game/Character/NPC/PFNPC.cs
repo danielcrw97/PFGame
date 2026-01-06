@@ -8,6 +8,12 @@ public class PFNPC : PFCharacter
     [AssetsOnly]
     public NPCInitData NPCInitData;
 
+    public override sbyte CalculateProficiencyBonus(PFProficiency proficiency, PFAttribute forcedAttribute)
+    {
+        //TODO dcrowe - Add proficiencies to NPCs
+        return base.CalculateProficiencyBonus (proficiency, forcedAttribute);
+    }
+
     protected override void Awake()
     {
         Unity.Assertions.Assert.IsNotNull(NPCInitData, string.Format("PFNPC::Awake - NPC {0} has null init data!", gameObject.name));

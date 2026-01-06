@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using Pathfinding;
+using PFGame.Debug;
 
 public class BlockerPathTest : MonoBehaviour
 {
@@ -30,11 +31,11 @@ public class BlockerPathTest : MonoBehaviour
 
         if (path.error)
         {
-            Debug.Log("No path was found");
+            GameLogger.Log("No path was found");
         }
         else
         {
-            Debug.Log("A path was found with " + path.vectorPath.Count + " nodes");
+            GameLogger.Log("A path was found with " + path.vectorPath.Count + " nodes");
 
             // Draw the path in the scene view
             for (int i = 0; i < path.vectorPath.Count - 1; i++)

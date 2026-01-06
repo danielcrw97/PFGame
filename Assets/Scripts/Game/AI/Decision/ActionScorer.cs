@@ -2,6 +2,7 @@ using Pathfinding;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
+using PFGame.Debug;
 using Sirenix.OdinInspector;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,7 +19,7 @@ public class ActionScorer : SerializedScriptableObject
         int numConsiderations = Considerations.Count;
         if (numConsiderations == 0)
         {
-            Debug.LogWarning(string.Format("ActionScorer::ScoreActionForTarget - Scorer %s has no considerations", this.name));
+            GameLogger.LogWarning(string.Format("ActionScorer::ScoreActionForTarget - Scorer %s has no considerations", this.name));
             return 0.0f;
         }
 
