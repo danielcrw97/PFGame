@@ -223,7 +223,6 @@ namespace PFGame.Character
 
         protected virtual void OnDeath()
         {
-            Debug.Log("OnDeath was called");
             if (TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComponent))
             {
                 var deathTask = new PFGame.AI.DeathTask(GetComponent<PFCharacter>());

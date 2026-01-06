@@ -15,7 +15,7 @@ namespace PFGame.AI
         
         public override PFTaskType GetTaskType()
         {
-            return PFTaskType.MoveToPosition;
+            return PFTaskType.Death;
         }
 
         public override void OnEnter()

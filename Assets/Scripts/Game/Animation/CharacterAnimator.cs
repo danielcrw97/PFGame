@@ -91,14 +91,7 @@ namespace PFGame.Animation
         {
             _animator.SetTrigger(_killedTriggerHash);
         }
-
-        public void Hit()
-        {
-            if (HitTargetAnimEvent != null)
-            {
-                HitTargetAnimEvent.Invoke();
-            }
-        }
+        
 
         public void ApplyEffects()
         {
