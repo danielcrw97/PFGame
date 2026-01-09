@@ -20,7 +20,7 @@ namespace PFGame.Player
 
         LayerMask _navigatableLayer;
 
-        List<PFHero> _orderedPartyMemebers = new List<PFHero>(4);
+        static List<PFHero> _orderedPartyMemebers = new List<PFHero>(4);
 
         public override void OnEnter()
         {
@@ -65,6 +65,11 @@ namespace PFGame.Player
                     MoveParty(selectionHit);
                 }
             }
+        }
+
+        public override PlayerStateType GetStateType()
+        {
+            return PlayerStateType.Default;
         }
 
         void MoveParty(RaycastHit selectionHit)

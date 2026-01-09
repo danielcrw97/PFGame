@@ -20,6 +20,7 @@ namespace PFGame.UI.Controller
         ActionBarController _barController;
         CursorViewsController _cursorViewsController;
         HealthBarController _healthBarController;
+        TargetInfoController _targetInfoController;
 
         List<PFHero> _cachedSelectionList = new List<PFHero>();
 
@@ -33,6 +34,7 @@ namespace PFGame.UI.Controller
             _barController = new ActionBarController(_hudView.ActionBarView);
             _healthBarController = new HealthBarController(_hudView.HealthBarGroupView);
             _cursorViewsController = new CursorViewsController(_hudView.ActionCostCursorView);
+            _targetInfoController = new TargetInfoController(_hudView.TargetInfoView);
         }
 
         public void Init()
@@ -40,6 +42,7 @@ namespace PFGame.UI.Controller
             ClearCharacterHUD();
 
             _barController.Init();
+
 
             _hudView.EndTurnButton.Button.onClick.AddListener(OnPressEndTurn);
 
@@ -79,6 +82,7 @@ namespace PFGame.UI.Controller
 
         public void LateProcess()
         {
+            _targetInfoController.LateProcess();
             _cursorViewsController.LateProcess();
         }
 

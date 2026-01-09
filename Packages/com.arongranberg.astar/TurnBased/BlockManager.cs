@@ -91,6 +91,11 @@ namespace Pathfinding {
 				throw new System.Exception("No AstarPath object in the scene");
 		}
 
+		public bool IsNodeBlocked(GraphNode node)
+		{
+			return blocked.ContainsKey(node);
+		}
+
 		/// <summary>True if the node contains any blocker which is included in the selector list</summary>
 		public bool NodeContainsAnyOf (GraphNode node, List<SingleNodeBlocker> selector) {
 			List<SingleNodeBlocker> blockersInNode;

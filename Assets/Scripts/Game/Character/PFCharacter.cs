@@ -111,6 +111,11 @@ namespace PFGame.Character
             _healthComponent.E_HealthDepleted += OnDeath;
         }
 
+        public string GetCharacterName()
+        {
+            return _characterData.Name != null ? _characterData.Name.GetLocalizedString() : "Nameless";
+        }
+
         public void UpdateCharacter()
         {
             foreach(ICharacterComponent characterComponent in _characterComponents)
@@ -131,7 +136,7 @@ namespace PFGame.Character
         {
             if(proficiency == PFProficiency.AC)
             {
-                return GetCurrentAC();
+                return _characterData.ArmorClass;
             }
 
             return (sbyte)(10 + CalculateProficiencyBonus(proficiency, PFAttribute.INVALID));
@@ -184,8 +189,9 @@ namespace PFGame.Character
             return (sbyte)Mathf.Clamp(finalSpeed, minSpeed, maxSpeed);
         }
 
-        public sbyte GetCurrentAC()
+        public sbyte GetACWithModifiers()
         {
+            // TODO dcrowe - Take into account item bonuses from equipment
             ModifierBlock acModifierBlock = new ModifierBlock();
             ModifierValidityFlags validityFlags = ModifierValidityFlags.AC;
             _statusComponent.AddStatusModifiers(ref acModifierBlock, validityFlags);

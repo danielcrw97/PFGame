@@ -43,5 +43,10 @@ namespace PFGame
         {
             return _blockManager;
         }
+
+        public bool IsNodeBlockedByAnyAgent(GraphNode node)
+        {
+            return _blockManager.IsNodeBlocked(node);
+        }
     }
 }

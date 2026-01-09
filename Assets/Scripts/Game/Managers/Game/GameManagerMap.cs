@@ -11,6 +11,7 @@ using PFGame;
 using PFGame.Combat;
 using PFGame.Dice;
 using PFGame.Debug;
+using PFGame.UI;
 
 public static class GameManagerMap
 {
@@ -75,5 +76,6 @@ public static class GameManagerMap
         _gameManagers[typeof(GamePlayerManager)] = new GamePlayerManager();
         _gameManagers[typeof(GameEncounterManager)] = new GameEncounterManager();
         _gameManagers[typeof(GameGridVisualsManager)] = new GameGridVisualsManager();
+        _gameManagers[typeof(GameUIManager)] = new GameUIManager();
     }
 }

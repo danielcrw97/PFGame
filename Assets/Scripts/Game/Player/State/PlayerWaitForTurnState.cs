@@ -17,6 +17,11 @@ namespace PFGame.Player
             }
         }
 
+        public override PlayerStateType GetStateType()
+        {
+            return PlayerStateType.WaitForTurn;
+        }
+
         public override void OnExit()
         {
             base.OnExit();

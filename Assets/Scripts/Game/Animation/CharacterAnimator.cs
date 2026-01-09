@@ -43,7 +43,7 @@ namespace PFGame.Animation
                 _animator.runtimeAnimatorController = _overrides;
             }
 
-            _lowerBodyMovementLayerIndex = _animator.GetLayerIndex("LowerBody_Movement");
+            _lowerBodyMovementLayerIndex = _animator.GetLayerIndex("Movement_Override");
         }
 
         public void SetAnimatorOverrides(AnimatorOverrideController overrides)
@@ -62,7 +62,7 @@ namespace PFGame.Animation
             float currentSpeed = _navComponent.GetCurrentSpeed();
             _animator.SetFloat(_speedHash, currentSpeed);
 
-            const float movementLayerWeightThreshold = 1.0f;
+            const float movementLayerWeightThreshold = 0.2f;
             float movementWeight = Mathf.Clamp(currentSpeed / movementLayerWeightThreshold, 0.0f, 1.0f);
             _animator.SetLayerWeight(_lowerBodyMovementLayerIndex, movementWeight);
         }

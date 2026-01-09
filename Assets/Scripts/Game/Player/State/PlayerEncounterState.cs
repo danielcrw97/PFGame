@@ -90,6 +90,11 @@ namespace PFGame.Player
             }
         }
 
+        public override PlayerStateType GetStateType()
+        {
+            return PlayerStateType.Encounter;
+        }
+
         void ProcessActiveCharacterMovement(PFCharacter activeCharacter, PFTaskComponent taskComponent, RaycastHit selectionHit)
         {
             NavigationComponent navComponent = activeCharacter.GetComponent<NavigationComponent>();

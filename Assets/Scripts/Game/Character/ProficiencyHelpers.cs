@@ -11,5 +11,10 @@ namespace PFGame.Character
             return proficiency == PFProficiency.Will || proficiency == PFProficiency.Reflex || proficiency == PFProficiency.Fortitude;
         }
 
+        public static bool IsSkillCheck(PFProficiency proficiency)
+        {
+            return proficiency >= PFProficiency.Acrobatics && proficiency <= PFProficiency.Thievery;
+        }
+
     }
 }

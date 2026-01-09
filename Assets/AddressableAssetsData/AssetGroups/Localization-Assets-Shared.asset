@@ -20,8 +20,18 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1038abc8eeb6b2b4fa13f75df0e47d35
+    m_Address: Assets/Localization/Monsters Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2292cdb4595a786489d04c4913d8d751
     m_Address: Assets/Localization/Statuses Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c8fe651d9581b44796d3aa9313c07f6
+    m_Address: Assets/Localization/Characters Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
