@@ -8,7 +8,7 @@ namespace PFGame.Data
     {
         public List<PFCondition> Conditions;
 
-        protected override bool EvaluateInternal(EffectContext context, ref ConditionOutput conditionOutput)
+        protected override bool EvaluateInternal(ConditionContext context, ref ConditionOutput conditionOutput)
         {
             foreach (PFCondition condition in Conditions)
             {

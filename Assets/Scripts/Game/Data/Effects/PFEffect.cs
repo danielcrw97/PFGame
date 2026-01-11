@@ -1,14 +1,24 @@
 ﻿using Data;
 using PFGame.Character;
+using PFGame.Combat;
 using PFGame.Debug;
 using PFGame.Dice;
 using PFGame.Health;
 using PFGame.Status;
 using System;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace PFGame.Data
 {
+    public struct EffectContext
+    {
+        public PFCharacter Source;
+        public PFTarget Target;
+        public int DamageDealt;
+    }
+
     public abstract class PFEffect
     {
         public ContextualCharacterEnum CharacterEnum;
@@ -63,6 +73,47 @@ namespace PFGame.Data
         public override void ApplyEffect(ref EffectContext context)
         {
 
+        }
+    }
+
+    public class PFEffectSpawnProjectile : PFEffect
+    {
+        public AssetReferenceGameObject ProjectileRef;
+        public PFEffect[] ProjectileEffects;
+
+        public override void ApplyEffect(ref EffectContext context)
+        {
+            bool applyEffectsImmediately = false;
+
+            AsyncOperationHandle<GameObject> asyncProjectileLoad = ProjectileRef.LoadAssetAsync();
+            GameObject projectilePrefab = asyncProjectileLoad.WaitForCompletion();
+            if(projectilePrefab != null)
+            {
+                GameObject projectileObject = GameObject.Instantiate(projectilePrefab);
+                if (projectileObject.TryGetComponent<PFProjectile>(out PFProjectile projectile))
+                {
+                    projectile.InitProjectile(ProjectileEffects, context.Source, context.Target);
+                }
+                else
+                {
+                    applyEffectsImmediately = true;
+                }
+            }
+            else
+            {
+                applyEffectsImmediately = true;
+            }
+
+            asyncProjectileLoad.Release();
+
+            if (applyEffectsImmediately && ProjectileEffects != null)
+            {
+                // Failsafe - Apply projectile effects if we can't load the projectile
+                foreach (PFEffect effect in ProjectileEffects)
+                {
+                    effect.ApplyEffect(ref context);
+                }
+            }
         }
     }
 

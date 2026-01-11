@@ -35,13 +35,6 @@ namespace PFGame.Data
         public EffectBlock Effects;
     }
 
-    public struct EffectContext
-    {
-        public PFCharacter Source;
-        public PFTarget Target;
-        public int DamageDealt;
-    }
-
     public struct CheckParams
     {
         public WeaponTraits WeaponTraits;
@@ -111,17 +104,23 @@ namespace PFGame.Data
 
         void PerformListOfEffects(in PFActionContext context, List<ConditionalEffect> effectList)
         {
+            ConditionContext conditionContext = new ConditionContext
+            {
+                Source = context.Source,
+                Target = context.MainTarget
+            };
+
+            EffectContext effectContext = new EffectContext
+            {
+                Source = context.Source,
+                Target = context.MainTarget,
+            };
+
             foreach (ConditionalEffect effect in effectList)
             {
-                EffectContext checkContext = new EffectContext
+                if (effect.Condition == null || effect.Condition.Evaluate(conditionContext))
                 {
-                    Source = context.Source,
-                    Target = context.MainTarget
-                };
-
-                if (effect.Condition == null || effect.Condition.Evaluate(checkContext))
-                {
-                    effect.Effect.ApplyEffect(ref checkContext);
+                    effect.Effect.ApplyEffect(ref effectContext);
                 }
             }
         }
@@ -145,15 +144,10 @@ namespace PFGame.Data
 
         void HandleNoEffects(in PFActionContext context)
         {
-            if(ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) && context.MainTarget.CharacterTarget)
+            if((ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) || ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency)) && context.MainTarget.CharacterTarget)
             {
                 GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
                 globalPopups.InfoText.Spawn(context.MainTarget.CharacterTarget.GetPosAtTopOfCharacter(), "Saved", context.MainTarget.CharacterTarget.transform);
-            }
-            else if(ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency) && _result <= CheckResult.Failure)
-            {
-                GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-                globalPopups.InfoText.Spawn(context.Source.GetPosAtTopOfCharacter(), "Failure", context.Source.transform);
             }
         }
     }

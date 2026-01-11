@@ -55,7 +55,7 @@ namespace PFGame.Combat
                 {
                     if (source.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
                     {
-                        Guid mainWeapon = equipmentComp.GetEquippedWeapon();
+                        Guid mainWeapon = equipmentComp.GetEquippedWeaponGuid();
                         ref readonly WeaponData weaponData = ref GuidManagerMap.WeaponManager.TryGetGuidObject(mainWeapon, out bool success);
 
                         if(success)
@@ -207,7 +207,7 @@ namespace PFGame.Combat
                 return false;
             }
 
-            EffectContext conditionContext = new EffectContext
+            ConditionContext conditionContext = new ConditionContext
             {
                 Source = source,
                 Target = target,

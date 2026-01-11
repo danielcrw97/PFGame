@@ -44,7 +44,7 @@ namespace PFGame.Data
                 PFHero hero = (PFHero)expressionContext.Character;
                 if (hero.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
                 {
-                    Guid equippedWeapon = equipmentComp.GetEquippedWeapon(UseOffhand);
+                    Guid equippedWeapon = equipmentComp.GetEquippedWeaponGuid(UseOffhand);
                     ref readonly WeaponData weaponData = ref GuidManagerMap.WeaponManager.TryGetGuidObject(equippedWeapon, out bool success);
                     if (success)
                     {

@@ -80,7 +80,7 @@ namespace PFGame.AI
             {
                 if (sourceChar.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
                 {
-                    Guid mainWeapon = equipmentComp.GetEquippedWeapon();
+                    Guid mainWeapon = equipmentComp.GetEquippedWeaponGuid();
                     ref readonly WeaponData weaponData = ref GuidManagerMap.WeaponManager.TryGetGuidObject(mainWeapon, out bool success);
                     if(success)
                     {
