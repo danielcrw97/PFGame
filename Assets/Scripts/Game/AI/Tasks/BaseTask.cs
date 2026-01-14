@@ -14,12 +14,13 @@ namespace PFGame.AI
         NPCTaskTurn,
         PerformMultiAction,
         Ability,
-        Death
+        Death,
+        Dying,
     }
 
     public abstract class BaseTask : FSMTimedState
     {
-        PFCharacter _character;
+        protected PFCharacter _character;
 
         public abstract PFTaskType GetTaskType();
 

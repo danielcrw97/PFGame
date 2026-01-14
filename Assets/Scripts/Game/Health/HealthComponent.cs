@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using PFGame.Data;
 using UnityEngine;
 
 namespace PFGame.Health
@@ -17,7 +18,7 @@ namespace PFGame.Health
 
         bool _isDead;
 
-        public event Action E_HealthDepleted;
+        public event Action<PFEffectDealDamage.DamageContext> E_HealthDepleted;
         
         public void Init(PFCharacterData characterData)
         {
@@ -27,16 +28,16 @@ namespace PFGame.Health
             _isDead = false;
         }
 
-        public void DealDamage(short damage, DamageType damageType, DamageFlags flags)
+        public void DealDamage(PFEffectDealDamage.DamageContext damageContext)
         {
-            if (damage < 0)
+            if (damageContext.DamageAmount < 0)
                 return;
             var previousHealth = _currentHealth;
-            _currentHealth -= damage;
+            _currentHealth -= (short)damageContext.DamageAmount;
             
             if (previousHealth > 0 && _currentHealth <= 0)
             {
-                E_HealthDepleted?.Invoke();
+                E_HealthDepleted?.Invoke(damageContext);
             }
             
             if (_currentHealth <= 0)

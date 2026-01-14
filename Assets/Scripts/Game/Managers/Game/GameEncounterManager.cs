@@ -174,6 +174,33 @@ namespace PFGame.Combat
             PFCharacter character = GetActiveCharacter();
             return character != null && character is PFHero;
         }
+        
+        public int GetActiveParticipantIndex()
+        {
+            return _activeParticipantIndex;
+        }
+
+        public void SetParticipantRoundIndex(int index, PFCharacter participant)
+        {
+            // update the active participant index after the move
+            int oldIndex = _orderedParticipants.FindIndex(x => x.Character == participant);
+            if (oldIndex > _activeParticipantIndex && index <= _activeParticipantIndex)
+            {
+                _activeParticipantIndex++;
+            }
+            else if (oldIndex < _activeParticipantIndex && index > _activeParticipantIndex)
+            {
+                _activeParticipantIndex--;
+            }
+            // place the participant at the given index in the ordered list
+            EncounterParticipant encounterParticipant = _orderedParticipants[oldIndex];
+            _orderedParticipants.Insert(index, encounterParticipant);
+            if (oldIndex >= index)
+            {
+                oldIndex++;
+            }
+            _orderedParticipants.RemoveAt(oldIndex);
+        }
 
         public PFCharacter GetActiveCharacter()
         {

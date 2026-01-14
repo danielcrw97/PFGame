@@ -23,6 +23,13 @@ namespace PFGame.Data
 
     public class PFEffectDealDamage : PFEffect
     {
+        public struct DamageContext
+        {
+            public DamageType DamageType;
+            public int DamageAmount;
+            public DamageFlags DamageFlags;
+        }
+        
         public DamageRoll DamageRoll;
         public DamageFlags DamageFlags;
 
@@ -38,14 +45,18 @@ namespace PFGame.Data
             if(effectCharacter)
             {
                 context.DamageDealt += diceResult;
-                effectCharacter.HealthComponent.DealDamage((short)diceResult, DamageRoll.DamageType, DamageFlags);
+                DamageContext damageContext = new DamageContext
+                    {   DamageType = DamageRoll.DamageType, 
+                        DamageAmount = context.DamageDealt, 
+                        DamageFlags = DamageFlags };
+                effectCharacter.HealthComponent.DealDamage(damageContext);
             }
             else
             {
                 GameLogger.LogWarning("PFEffectDealDamage::ApplyEffect - No character found for deal damage effect.");
             }
 
-            DisplayDamagePopup(effectCharacter, diceResult);
+            DisplayDamagePopup(effectCharacter, context.DamageDealt);
         }
 
         void DisplayDamagePopup(PFCharacter character, int damage)
