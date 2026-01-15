@@ -110,19 +110,20 @@ namespace PFGame.AI
                 }
             }
 
+            EffectBlock effectBlock = new EffectBlock
+            {
+                CritSuccessEffects = _critHitEffects,
+                SuccessEffects = _hitEffects
+            };
+
             PFCheck hitCheck = new PFCheck
             {
                 CheckProficiency = weaponProficiency,
                 DCProficiency = PFProficiency.AC,
                 CharacterToPerformCheck = ContextualCharacterEnum.Source,
-                Effects = new EffectBlock
-                {
-                    CritSuccessEffects = _critHitEffects,
-                    SuccessEffects = _hitEffects
-                }
             };
 
-            _checkMaker = new PFCheckMaker(hitCheck, new CheckParams
+            _checkMaker = new PFCheckMaker(hitCheck, in effectBlock, new CheckParams
             {
                 WeaponTraits = weaponTraits,
                 ForceProfModifier = !sourceChar.IsHero(),

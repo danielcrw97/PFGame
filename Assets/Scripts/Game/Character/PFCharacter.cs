@@ -152,6 +152,11 @@ namespace PFGame.Character
             return transform.position + (Vector3.up * _capsuleCollider.height);
         }
 
+        public Vector3 GetPosHalfwayUpCharacter()
+        {
+            return transform.position + (Vector3.up * _capsuleCollider.height * 0.5f);
+        }
+
         public virtual void PopulateActions()
         {
             GlobalDefaultActions defaultActions = GlobalSOManager.GetGlobalSO<GlobalDefaultActions>();

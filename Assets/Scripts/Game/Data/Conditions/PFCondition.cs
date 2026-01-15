@@ -19,6 +19,12 @@ namespace PFGame.Data
     {
         public PFCharacter Source;
         public PFTarget Target;
+
+        public ConditionContext(EffectContext effectContext)
+        {
+            Source = effectContext.Source;
+            Target = effectContext.Target;
+        }
     }
 
     public abstract class PFCondition

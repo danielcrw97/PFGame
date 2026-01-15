@@ -20,6 +20,7 @@ namespace PFGame.AI
     {
         public Guid ActionGuid;
         public PFCheck AbilityCheck;
+        public EffectBlock EffectBlock;
         public AbilityAnimationType AbilityAnimType;
         public AssetReferenceT<AnimationClip> AbilityAnim;
         public AssetReferenceGameObject VFXPrefab;
@@ -52,7 +53,7 @@ namespace PFGame.AI
             _abilityParams = abilityParams;
             _triggeredAnims = false;
 
-            _checkMaker = new PFCheckMaker(_abilityParams.AbilityCheck, new CheckParams(), _abilityParams.ActionGuid);
+            _checkMaker = new PFCheckMaker(in _abilityParams.AbilityCheck, in _abilityParams.EffectBlock, new CheckParams(), _abilityParams.ActionGuid);
         }
 
         public override PFTaskType GetTaskType()

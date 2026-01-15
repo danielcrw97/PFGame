@@ -32,7 +32,6 @@ namespace PFGame.Data
         public PFProficiency CheckProficiency;
         public PFProficiency DCProficiency;
         public ContextualCharacterEnum CharacterToPerformCheck;
-        public EffectBlock Effects;
     }
 
     public struct CheckParams
@@ -45,6 +44,7 @@ namespace PFGame.Data
     public struct PFCheckMaker
     {
         PFCheck _check;
+        EffectBlock _effectBlock;
         CheckParams _params;
         CheckResult _result;
         Guid _actionGuid;
@@ -53,9 +53,10 @@ namespace PFGame.Data
 
         // TODO dcrowe - Map of targets to results!
 
-        public PFCheckMaker(in PFCheck checkToMake, CheckParams checkParams, Guid actionGuid)
+        public PFCheckMaker(in PFCheck checkToMake, in EffectBlock effectBlock, CheckParams checkParams, Guid actionGuid)
         {
             _check = checkToMake;
+            _effectBlock = effectBlock;
             _params = checkParams;
             _result = CheckResult.Failure;
             _actionGuid = actionGuid;
@@ -79,30 +80,12 @@ namespace PFGame.Data
             _result = diceManager.RollCheck(finalBonus, finalDC);
         }
 
-        public void ApplyEffects(in PFActionContext context)
+        public void OverrideResult(CheckResult result)
         {
-            // Perform common effects
-            if(_check.Effects.CommonEffects != null)
-            {
-                PerformListOfEffects(in context, _check.Effects.CommonEffects);
-            }
-
-            // Perform effects for result
-            List<ConditionalEffect> resultEffects = GetEffectsToApplyFromResult(_result);
-            if(resultEffects != null)
-            {
-                PerformListOfEffects(in context, resultEffects);
-            }
-
-            // NOTE: We ignore common effects here as they often count things like applying immunities
-            // In those cases we still want to make sure to show the 'Saved' text
-            if (resultEffects == null || resultEffects.Count == 0)
-            {
-                HandleNoEffects(in context);
-            }
+            _result = result;
         }
 
-        void PerformListOfEffects(in PFActionContext context, List<ConditionalEffect> effectList)
+        public void ApplyEffects(in PFActionContext context)
         {
             ConditionContext conditionContext = new ConditionContext
             {
@@ -112,10 +95,42 @@ namespace PFGame.Data
 
             EffectContext effectContext = new EffectContext
             {
+                Check = _check,
                 Source = context.Source,
                 Target = context.MainTarget,
+                DamageDealt = 0,
+                CheckResult = _result,
+                ActionGuid = _actionGuid
             };
 
+            ApplyEffects(in conditionContext, ref effectContext);
+        }
+
+        public void ApplyEffects(in ConditionContext conditionContext, ref EffectContext effectContext)
+        {
+            // Perform common effects
+            if (_effectBlock.CommonEffects != null)
+            {
+                PerformListOfEffects(in conditionContext, ref effectContext, _effectBlock.CommonEffects);
+            }
+
+            // Perform effects for result
+            List<ConditionalEffect> resultEffects = CheckHelpers.GetEffectsToApplyFromResult(_effectBlock, _result);
+            if (resultEffects != null)
+            {
+                PerformListOfEffects(in conditionContext, ref effectContext, resultEffects);
+            }
+
+            // NOTE: We ignore common effects here as they often count things like applying immunities
+            // In those cases we still want to make sure to show the 'Saved' text
+            if (resultEffects == null || resultEffects.Count == 0)
+            {
+                HandleNoEffects(in effectContext);
+            }
+        }
+
+        void PerformListOfEffects(in ConditionContext conditionContext, ref EffectContext effectContext, List<ConditionalEffect> effectList)
+        {
             foreach (ConditionalEffect effect in effectList)
             {
                 if (effect.Condition == null || effect.Condition.Evaluate(conditionContext))
@@ -125,40 +140,16 @@ namespace PFGame.Data
             }
         }
 
-        List<ConditionalEffect> GetEffectsToApplyFromResult(CheckResult checkResult)
+        void HandleNoEffects(in EffectContext context)
         {
-            switch(checkResult)
-            {
-                case CheckResult.CriticalSuccess:
-                    return _check.Effects.CritSuccessEffects.IsNullOrEmpty() ? _check.Effects.SuccessEffects : _check.Effects.CritSuccessEffects;
-                case CheckResult.Success:
-                    return _check.Effects.SuccessEffects;
-                case CheckResult.Failure:
-                    return _check.Effects.FailureEffects;
-                case CheckResult.CriticalFailure:
-                    return _check.Effects.CritFailureEffects.IsNullOrEmpty() ? _check.Effects.FailureEffects : _check.Effects.CritFailureEffects;
-                default:
-                    return null;
-            }
-        }
+            if (!_effectBlock.HasNonCommonEffects())
+                return;
 
-        void HandleNoEffects(in PFActionContext context)
-        {
-            if((ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) || ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency)) && context.MainTarget.CharacterTarget)
+            if((ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) || ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency)) && context.Target.CharacterTarget)
             {
                 GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-                globalPopups.InfoText.Spawn(context.MainTarget.CharacterTarget.GetPosAtTopOfCharacter(), "Saved", context.MainTarget.CharacterTarget.transform);
+                globalPopups.InfoText.Spawn(context.Target.CharacterTarget.GetPosAtTopOfCharacter(), "Saved", context.Target.CharacterTarget.transform);
             }
         }
-    }
-
-    public struct EffectBlock
-    {
-        public List<ConditionalEffect> CritSuccessEffects;
-        public List<ConditionalEffect> SuccessEffects;
-        public List<ConditionalEffect> FailureEffects;
-        public List<ConditionalEffect> CritFailureEffects;
-
-        public List<ConditionalEffect> CommonEffects;
     }
 }

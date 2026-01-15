@@ -67,6 +67,7 @@ public static class GameManagerMap
     static void InstantiateManagers()
     {
         // TODO Automate this!
+        _gameManagers[typeof(GameLerpManager)] = new GameLerpManager();
         _gameManagers[typeof(GameDiceManager)] = new GameDiceManager();
         _gameManagers[typeof(GameCameraManager)] = new GameCameraManager();
         _gameManagers[typeof(GameNavigationManager)] = new GameNavigationManager();

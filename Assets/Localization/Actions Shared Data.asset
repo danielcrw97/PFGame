@@ -19,6 +19,14 @@ MonoBehaviour:
     m_Key: Strike
     m_Metadata:
       m_Items: []
+  - m_Id: 11651008487743488
+    m_Key: New Entry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11651074086658048
+    m_Key: ElectricArc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

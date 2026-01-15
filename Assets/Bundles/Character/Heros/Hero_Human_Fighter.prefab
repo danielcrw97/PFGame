@@ -944,6 +944,8 @@ SkinnedMeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -965,9 +967,11 @@ SkinnedMeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   serializedVersion: 2
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
@@ -1448,6 +1452,8 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1469,9 +1475,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &9204185233726872514
 GameObject:
@@ -1886,7 +1894,7 @@ PrefabInstance:
       objectReference: {fileID: 9103342345569872566}
     - target: {fileID: 7463397130467769696, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
       propertyPath: m_Name
-      value: Hero_Human_Male
+      value: Hero_Human_Fighter
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1897,10 +1905,33 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1348656596365823864, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9199807656859543452}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7463397130467769696, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8523493166223439827}
   m_SourcePrefab: {fileID: 100100000, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
 --- !u!4 &1592467582172655112 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1348656596365823864, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
   m_PrefabInstance: {fileID: 337471812233765232}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7151048765964934160 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7463397130467769696, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
+  m_PrefabInstance: {fileID: 337471812233765232}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8523493166223439827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7151048765964934160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57bf06a4bd574064fa03ae96b9d92b4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PFGame.Character.BoneHierarchy
+  BoneTransforms:
+  - {fileID: 9201686629454946268}
+  - {fileID: 9201796893128420230}

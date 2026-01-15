@@ -224,7 +224,7 @@ MonoBehaviour:
         mscorlib
     - Name: 
       Entry: 12
-      Data: 1
+      Data: 2
     - Name: 
       Entry: 7
       Data: PFGame.Spell.KnownSpell, Assembly-CSharp
@@ -246,7 +246,32 @@ MonoBehaviour:
       Data: 
     - Name: Level
       Entry: 3
-      Data: 1
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: PFGame.Spell.KnownSpell, Assembly-CSharp
+    - Name: SpellGuid
+      Entry: 7
+      Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.SpellSO, Assembly-CSharp]],
+        Assembly-CSharp
+    - Name: SysGuid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: a2d6a8d47f6d4f3286abf05bf8094f03
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Level
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 

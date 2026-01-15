@@ -79,6 +79,9 @@ MonoBehaviour:
     - Name: CharacterToPerformCheck
       Entry: 3
       Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: Effects
       Entry: 7
       Data: PFGame.Data.EffectBlock, Assembly-CSharp
@@ -204,9 +207,6 @@ MonoBehaviour:
       Data: 
     - Name: CommonEffects
       Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
       Data: 
     - Name: 
       Entry: 8

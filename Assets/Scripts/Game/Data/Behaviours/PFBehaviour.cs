@@ -105,6 +105,7 @@ namespace PFGame.Data
     public class PFBehaviourAbilityTask : PFBehaviour
     {
         public PFCheck Check;
+        public EffectBlock Effects;
         public AssetReferenceT<AnimationClip> AnimClip;
         public AbilityAnimationType AnimationType;
         public AssetReferenceGameObject VFXPrefab;
@@ -115,6 +116,7 @@ namespace PFGame.Data
             {
                 ActionGuid = actionGuid,
                 AbilityCheck = Check,
+                EffectBlock = Effects,
                 AbilityAnimType = AnimationType,
                 AbilityAnim = AnimClip,
                 VFXPrefab = VFXPrefab,

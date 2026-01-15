@@ -1,4 +1,6 @@
-﻿using Library.Math;
+﻿using Data;
+using HighlightPlus;
+using Library.Math;
 using PFGame.Character;
 using PFGame.Data;
 using PFGame.Debug;
@@ -6,8 +8,11 @@ using PFGame.Equipment;
 using PFGame.Navigation;
 using PFGame.Spell;
 using PFGame.Weapon;
+using Sirenix.Utilities;
 using System;
+using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor.Localization.Plugins.XLIFF.V12;
 using UnityEditor.Timeline.Actions;
 using UnityEngine;
 
@@ -47,6 +52,7 @@ namespace PFGame.Combat
 
             sbyte checkModifier = 0;
             sbyte dcModifier = 0;
+            bool flipChance = false;
             if(ActionHasWeaponAttack(actionData, out PFBehaviourPerformWeaponAttack weaponBehaviour))
             {
                 PFProficiency weaponProficiency = PFProficiency.MartialWeapons;
@@ -103,9 +109,12 @@ namespace PFGame.Combat
 
                 checkModifier = CheckHelpers.CalculateCheckModifier(in actionCheck, in context, in actionData, in checkParams);
                 dcModifier = CheckHelpers.CalculateCheckDC(in actionCheck, in context, in actionData, in checkParams);
+
+                flipChance = actionCheck.CharacterToPerformCheck == ContextualCharacterEnum.Target;
             }
 
-            return Mathf.Clamp(21 - (dcModifier - checkModifier), 1, 19) / 20.0f;
+            float checkSuccessChance = Mathf.Clamp(21 - (dcModifier - checkModifier), 1, 19) / 20.0f;
+            return flipChance ? 1.0f - checkSuccessChance : checkSuccessChance;
         }
 
         public static bool ActionHasWeaponAttack(in ActionData actionData, out PFBehaviourPerformWeaponAttack weaponAttackBehaviour)
@@ -222,6 +231,33 @@ namespace PFGame.Combat
             }
 
             return true;
+        }
+
+        public static void ApplyEffectsWithContext(List<ConditionalEffect> effectList, in ConditionContext conditionContext, ref EffectContext effectContext)
+        {
+            if(effectList != null)
+            {
+                foreach (ConditionalEffect effect in effectList)
+                {
+                    if (effect.Condition == null || effect.Condition.Evaluate(conditionContext))
+                    {
+                        effect.Effect.ApplyEffect(ref effectContext);
+                    }
+                }
+            }
+
+            if(effectList.IsNullOrEmpty())
+            {
+                ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(effectContext.ActionGuid);
+
+                /*
+                if ((ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) || ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency)) && context.MainTarget.CharacterTarget)
+                {
+                    GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+                    globalPopups.InfoText.Spawn(effectContext.Target.CharacterTarget.GetPosAtTopOfCharacter(), "Saved", context.MainTarget.CharacterTarget.transform);
+                }
+                */
+            }
         }
 
         public static bool IsCharacterValidTargetForNPCDecisionAction(PFCharacter source, PFCharacter target, CharacterAction characterAction, in ActionData actionData, ActionHelperFlags flags)

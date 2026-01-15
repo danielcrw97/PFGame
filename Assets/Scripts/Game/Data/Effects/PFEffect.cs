@@ -1,4 +1,6 @@
 ﻿using Data;
+using NUnit.Framework;
+using NUnit.Framework.Internal;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Debug;
@@ -6,6 +8,7 @@ using PFGame.Dice;
 using PFGame.Health;
 using PFGame.Status;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -14,9 +17,12 @@ namespace PFGame.Data
 {
     public struct EffectContext
     {
+        public PFCheck Check;
         public PFCharacter Source;
         public PFTarget Target;
         public int DamageDealt;
+        public CheckResult CheckResult;
+        public Guid ActionGuid;
     }
 
     public abstract class PFEffect
@@ -28,6 +34,31 @@ namespace PFGame.Data
         protected PFCharacter GetEffectCharacter(ref EffectContext context)
         {
             return CharacterEnum == ContextualCharacterEnum.Source ? context.Source : context.Target.CharacterTarget;
+        }
+    }
+
+    // Goes through a list of effects, and performs the first valid one
+    public class PFEffectSelector : PFEffect
+    {
+        public List<ConditionalEffect> SelectorEffects;
+
+        public override void ApplyEffect(ref EffectContext context)
+        {
+            foreach (var effect in SelectorEffects)
+            {
+                ConditionContext conditionContext = new ConditionContext
+                {
+                    Source = context.Source,
+                    Target = context.Target
+                };
+
+                if(effect.Condition.Evaluate(conditionContext))
+                {
+                    // Apply the first valid effect then quit
+                    effect.Effect.ApplyEffect(ref context);
+                    return;
+                }
+            }
         }
     }
 
@@ -79,7 +110,8 @@ namespace PFGame.Data
     public class PFEffectSpawnProjectile : PFEffect
     {
         public AssetReferenceGameObject ProjectileRef;
-        public PFEffect[] ProjectileEffects;
+        public EffectBlock ProjectileEffects;
+        public ProjectileFlags ProjectileFlags;
 
         public override void ApplyEffect(ref EffectContext context)
         {
@@ -92,10 +124,11 @@ namespace PFGame.Data
                 GameObject projectileObject = GameObject.Instantiate(projectilePrefab);
                 if (projectileObject.TryGetComponent<PFProjectile>(out PFProjectile projectile))
                 {
-                    projectile.InitProjectile(ProjectileEffects, context.Source, context.Target);
+                    projectile.InitProjectile(ProjectileEffects, context, context.Source, context.Target, ProjectileFlags);
                 }
                 else
                 {
+                    GameLogger.LogWarning(string.Format("PFEffectSpawnProjectile::ApplyEffect - Spawned object {0} has no projectile component", projectileObject.name));
                     applyEffectsImmediately = true;
                 }
             }
@@ -106,12 +139,18 @@ namespace PFGame.Data
 
             asyncProjectileLoad.Release();
 
-            if (applyEffectsImmediately && ProjectileEffects != null)
+            List<ConditionalEffect> effectsToApply = CheckHelpers.GetEffectsToApplyFromResult(ProjectileEffects, context.CheckResult);
+            if (applyEffectsImmediately && effectsToApply != null)
             {
+                ConditionContext conditionContext = new ConditionContext(context);
+
                 // Failsafe - Apply projectile effects if we can't load the projectile
-                foreach (PFEffect effect in ProjectileEffects)
+                foreach (var conditionalEffect in effectsToApply)
                 {
-                    effect.ApplyEffect(ref context);
+                    if(conditionalEffect.Condition != null || conditionalEffect.Condition.Evaluate(conditionContext))
+                    {
+                        conditionalEffect.Effect.ApplyEffect(ref context);
+                    }
                 }
             }
         }

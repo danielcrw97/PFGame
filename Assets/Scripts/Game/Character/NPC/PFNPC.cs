@@ -10,7 +10,21 @@ public class PFNPC : PFCharacter
 
     public override sbyte CalculateProficiencyBonus(PFProficiency proficiency, PFAttribute forcedAttribute)
     {
-        //TODO dcrowe - Add proficiencies to NPCs
+        // For saves use AC
+        switch(proficiency)
+        {
+            case PFProficiency.Fortitude:
+                return _characterData.FortSave;
+            case PFProficiency.Reflex:
+                return _characterData.ReflexSave;
+            case PFProficiency.Will:
+                return _characterData.WillSave;
+            default:
+                break;
+        }
+
+        //TODO dcrowe - Add skill proficiencies to NPCs
+
         return base.CalculateProficiencyBonus (proficiency, forcedAttribute);
     }
 
