@@ -11,7 +11,7 @@ namespace PFGame.Data
     {
         public PFCharacter Source;
         public PFTarget MainTarget;
-        public List<PFTarget> ExtraTargets;
+        public List<PFTarget> AllTargets;
 
         public Pathfinding.Path CalculatedPath;
     }

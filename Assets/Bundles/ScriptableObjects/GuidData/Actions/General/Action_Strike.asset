@@ -91,6 +91,9 @@ MonoBehaviour:
     - Name: SelectionType
       Entry: 3
       Data: 0
+    - Name: NumTargets
+      Entry: 3
+      Data: 0
     - Name: TargetCondition
       Entry: 7
       Data: 2|PFGame.Data.PFConditionIsEnemy, Assembly-CSharp

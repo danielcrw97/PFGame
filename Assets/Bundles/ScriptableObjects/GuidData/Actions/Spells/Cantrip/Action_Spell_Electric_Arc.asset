@@ -90,7 +90,10 @@ MonoBehaviour:
       Data: 0
     - Name: SelectionType
       Entry: 3
-      Data: 0
+      Data: 1
+    - Name: NumTargets
+      Entry: 3
+      Data: 2
     - Name: TargetCondition
       Entry: 6
       Data: 
@@ -189,52 +192,7 @@ MonoBehaviour:
         mscorlib
     - Name: 
       Entry: 12
-      Data: 1
-    - Name: 
-      Entry: 7
-      Data: PFGame.Data.ConditionalEffect, Assembly-CSharp
-    - Name: Condition
-      Entry: 6
-      Data: 
-    - Name: Effect
-      Entry: 7
-      Data: 8|PFGame.Data.PFEffectDealDamage, Assembly-CSharp
-    - Name: CharacterEnum
-      Entry: 3
-      Data: 1
-    - Name: DamageRoll
-      Entry: 7
-      Data: PFGame.Health.DamageRoll, Assembly-CSharp
-    - Name: DamageType
-      Entry: 3
       Data: 0
-    - Name: DiceRoll
-      Entry: 7
-      Data: PFGame.Dice.DiceRoll, Assembly-CSharp
-    - Name: DiceType
-      Entry: 3
-      Data: 8
-    - Name: NumDice
-      Entry: 3
-      Data: 1
-    - Name: Bonus
-      Entry: 3
-      Data: 0
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: DamageFlags
-      Entry: 3
-      Data: 1
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
     - Name: 
       Entry: 13
       Data: 
@@ -243,7 +201,7 @@ MonoBehaviour:
       Data: 
     - Name: SuccessEffects
       Entry: 7
-      Data: 9|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect, Assembly-CSharp]],
+      Data: 8|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect, Assembly-CSharp]],
         mscorlib
     - Name: 
       Entry: 12
@@ -256,7 +214,129 @@ MonoBehaviour:
       Data: 
     - Name: Effect
       Entry: 7
-      Data: 10|PFGame.Data.PFEffectDealDamage, Assembly-CSharp
+      Data: 9|PFGame.Data.PFEffectDealDamage, Assembly-CSharp
+    - Name: CharacterEnum
+      Entry: 3
+      Data: 1
+    - Name: DamageRoll
+      Entry: 7
+      Data: PFGame.Health.DamageRoll, Assembly-CSharp
+    - Name: DamageType
+      Entry: 3
+      Data: 0
+    - Name: DiceRoll
+      Entry: 7
+      Data: PFGame.Dice.DiceRoll, Assembly-CSharp
+    - Name: DiceType
+      Entry: 3
+      Data: 8
+    - Name: NumDice
+      Entry: 3
+      Data: 1
+    - Name: Bonus
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: DamageFlags
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: FailureEffects
+      Entry: 7
+      Data: 10|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.ConditionalEffect, Assembly-CSharp
+    - Name: Condition
+      Entry: 6
+      Data: 
+    - Name: Effect
+      Entry: 7
+      Data: 11|PFGame.Data.PFEffectDealDamage, Assembly-CSharp
+    - Name: CharacterEnum
+      Entry: 3
+      Data: 1
+    - Name: DamageRoll
+      Entry: 7
+      Data: PFGame.Health.DamageRoll, Assembly-CSharp
+    - Name: DamageType
+      Entry: 3
+      Data: 0
+    - Name: DiceRoll
+      Entry: 7
+      Data: PFGame.Dice.DiceRoll, Assembly-CSharp
+    - Name: DiceType
+      Entry: 3
+      Data: 8
+    - Name: NumDice
+      Entry: 3
+      Data: 1
+    - Name: Bonus
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: DamageFlags
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: CritFailureEffects
+      Entry: 7
+      Data: 12|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.ConditionalEffect, Assembly-CSharp
+    - Name: Condition
+      Entry: 6
+      Data: 
+    - Name: Effect
+      Entry: 7
+      Data: 13|PFGame.Data.PFEffectDealDamage, Assembly-CSharp
     - Name: CharacterEnum
       Entry: 3
       Data: 1
@@ -290,6 +370,126 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: CommonEffects
+      Entry: 7
+      Data: 14|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.ConditionalEffect, Assembly-CSharp
+    - Name: Condition
+      Entry: 6
+      Data: 
+    - Name: Effect
+      Entry: 7
+      Data: 15|PFGame.Data.PFEffectSpawnProjectile, Assembly-CSharp
+    - Name: CharacterEnum
+      Entry: 3
+      Data: 0
+    - Name: ProjectileRef
+      Entry: 7
+      Data: 16|UnityEngine.AddressableAssets.AssetReferenceGameObject, Unity.Addressables
+    - Name: m_AssetGUID
+      Entry: 1
+      Data: 4e835fb9fe27ca7468dbe03c65a10cb4
+    - Name: m_SubObjectName
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectType
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectGUID
+      Entry: 1
+      Data: 
+    - Name: m_EditorAssetChanged
+      Entry: 5
+      Data: true
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ProjectileEffects
+      Entry: 7
+      Data: PFGame.Data.EffectBlock, Assembly-CSharp
+    - Name: CritSuccessEffects
+      Entry: 7
+      Data: 17|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: SuccessEffects
+      Entry: 7
+      Data: 18|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.ConditionalEffect, Assembly-CSharp
+    - Name: Condition
+      Entry: 6
+      Data: 
+    - Name: Effect
+      Entry: 7
+      Data: 19|PFGame.Data.PFEffectDealDamage, Assembly-CSharp
+    - Name: CharacterEnum
+      Entry: 3
+      Data: 1
+    - Name: DamageRoll
+      Entry: 7
+      Data: PFGame.Health.DamageRoll, Assembly-CSharp
+    - Name: DamageType
+      Entry: 3
+      Data: 0
+    - Name: DiceRoll
+      Entry: 7
+      Data: PFGame.Dice.DiceRoll, Assembly-CSharp
+    - Name: DiceType
+      Entry: 3
+      Data: 8
+    - Name: NumDice
+      Entry: 3
+      Data: 1
+    - Name: Bonus
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: DamageFlags
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 2
     - Name: 
       Entry: 8
       Data: 
@@ -300,10 +500,126 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: FailureEffects
+      Entry: 7
+      Data: 20|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.ConditionalEffect, Assembly-CSharp
+    - Name: Condition
       Entry: 6
       Data: 
+    - Name: Effect
+      Entry: 7
+      Data: 21|PFGame.Data.PFEffectDealDamage, Assembly-CSharp
+    - Name: CharacterEnum
+      Entry: 3
+      Data: 1
+    - Name: DamageRoll
+      Entry: 7
+      Data: PFGame.Health.DamageRoll, Assembly-CSharp
+    - Name: DamageType
+      Entry: 3
+      Data: 0
+    - Name: DiceRoll
+      Entry: 7
+      Data: PFGame.Dice.DiceRoll, Assembly-CSharp
+    - Name: DiceType
+      Entry: 3
+      Data: 8
+    - Name: NumDice
+      Entry: 3
+      Data: 1
+    - Name: Bonus
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: DamageFlags
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: CritFailureEffects
+      Entry: 7
+      Data: 22|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.ConditionalEffect, Assembly-CSharp
+    - Name: Condition
       Entry: 6
+      Data: 
+    - Name: Effect
+      Entry: 7
+      Data: 23|PFGame.Data.PFEffectDealDamage, Assembly-CSharp
+    - Name: CharacterEnum
+      Entry: 3
+      Data: 1
+    - Name: DamageRoll
+      Entry: 7
+      Data: PFGame.Health.DamageRoll, Assembly-CSharp
+    - Name: DamageType
+      Entry: 3
+      Data: 0
+    - Name: DiceRoll
+      Entry: 7
+      Data: PFGame.Dice.DiceRoll, Assembly-CSharp
+    - Name: DiceType
+      Entry: 3
+      Data: 8
+    - Name: NumDice
+      Entry: 3
+      Data: 1
+    - Name: Bonus
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: DamageFlags
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: CommonEffects
       Entry: 6
@@ -317,6 +633,30 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ProjectileFlags
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 1
     - Name: 
       Entry: 8
       Data: 
@@ -331,10 +671,10 @@ MonoBehaviour:
       Data: 
     - Name: AnimClip
       Entry: 7
-      Data: 11|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
+      Data: 24|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
         UnityEngine.AnimationModule]], Unity.Addressables
     - Name: m_AssetGUID
-      Entry: 6
+      Entry: 1
       Data: 
     - Name: m_SubObjectName
       Entry: 6
@@ -356,7 +696,7 @@ MonoBehaviour:
       Data: 0
     - Name: VFXPrefab
       Entry: 7
-      Data: 12|UnityEngine.AddressableAssets.AssetReferenceGameObject, Unity.Addressables
+      Data: 25|UnityEngine.AddressableAssets.AssetReferenceGameObject, Unity.Addressables
     - Name: m_AssetGUID
       Entry: 6
       Data: 
@@ -389,7 +729,7 @@ MonoBehaviour:
       Data: 
     - Name: ActionImage
       Entry: 7
-      Data: 13|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+      Data: 26|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 1

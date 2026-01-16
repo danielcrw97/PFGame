@@ -48,6 +48,9 @@ MonoBehaviour:
     - Name: SelectionType
       Entry: 3
       Data: 0
+    - Name: NumTargets
+      Entry: 3
+      Data: 0
     - Name: TargetCondition
       Entry: 7
       Data: 0|PFGame.Data.PFConditionNot, Assembly-CSharp
@@ -147,6 +150,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -209,6 +215,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -277,6 +286,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 

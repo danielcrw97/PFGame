@@ -1,7 +1,13 @@
-﻿using PFGame.Character;
+﻿using PFGame.AI;
+using PFGame.Character;
+using PFGame.Combat;
+using PFGame.Data;
+using PFGame.Debug;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace PFGame.Player
 {
@@ -16,8 +22,22 @@ namespace PFGame.Player
 
     public abstract class PlayerTargetSelectionState : PlayerState
     {
+        protected PFCharacter _source;
+        protected CharacterAction _action;
+
+        InputAction _selectAction;
+        InputAction _backAction;
+
         protected bool _hasInvalidTarget = false;
         protected List<TargetSelectionDisplayParams> _displayTargets = new List<TargetSelectionDisplayParams>();
+
+        protected PFTaskComponent _taskComp;
+
+        protected PlayerTargetSelectionState(PFCharacter source, CharacterAction characterAction)
+        {
+            _source = source;
+            _action = characterAction;
+        }
 
         public List<TargetSelectionDisplayParams> GetSelectedTargetDisplayParams()
         {
@@ -29,11 +49,85 @@ namespace PFGame.Player
             return _hasInvalidTarget;
         }
 
+        public override void OnEnter()
+        {
+            base.OnEnter();
+
+            if (!_source)
+            {
+                ReturnToDefaultState();
+                return;
+            }
+
+            if (!_source.TryGetComponent<PFTaskComponent>(out _taskComp))
+            {
+                ReturnToDefaultState();
+                return;
+            }
+
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(_action.ActionGuid, out bool found);
+            if (!found)
+            {
+                GameLogger.LogError(string.Format("PlayerTargetSelectionState::OnEnter - No action data for action with guid {0}", _action.ActionGuid.ToString()));
+                ReturnToDefaultState();
+                return;
+            }
+
+            _selectAction = InputSystem.actions.FindAction("Select");
+            _backAction = InputSystem.actions.FindAction("Back");
+        }
+
         public override void Process()
         {
             base.Process();
 
             _displayTargets.Clear();
+
+            GameSelectionManager selectionManager = GameManagerMap.GetManager<GameSelectionManager>();
+            RaycastHit selectionHit = selectionManager.GetSelectionHit();
+
+            ref readonly ActionData actionData = ref GetActionData();
+
+            bool validTargetForSelection = false;
+            InvalidActionOutput invalidOutput = new InvalidActionOutput();
+            PFTarget currentTarget = default;
+            if (selectionHit.collider && selectionHit.collider.TryGetComponent<PFCharacter>(out PFCharacter targetCharacter))
+            {
+                currentTarget = new PFTarget(targetCharacter);
+
+                validTargetForSelection = ActionHelpers.IsCharacterValidActionTarget(_source, targetCharacter, _action, in actionData, ActionHelperFlags.None, out invalidOutput);
+
+                _hasInvalidTarget = !validTargetForSelection;
+
+                int successPercentage = 0;
+                if (validTargetForSelection)
+                {
+                    successPercentage = Mathf.RoundToInt(ActionHelpers.EstimateActionSuccessChance(in actionData, _source, targetCharacter) * 100.0f);
+                }
+
+                TargetSelectionDisplayParams displayParams = new TargetSelectionDisplayParams
+                {
+                    CurrentTarget = targetCharacter,
+                    IsValidTarget = validTargetForSelection,
+                    SuccessPercentage = successPercentage,
+                    InvalidTargetReason = ActionHelpers.GetInvalidTargetReasonString(invalidOutput.Reason, invalidOutput.Inverse),
+                    TotalActionCost = actionData.ActionCost
+                };
+
+                _displayTargets.Add(displayParams);
+            }
+
+            if (validTargetForSelection && _selectAction.WasPressedThisFrame())
+            {
+                OnSelectValidTarget(currentTarget);
+            }
         }
+
+        protected ref readonly ActionData GetActionData()
+        {
+            return ref GuidManagerMap.ActionManager.GetGuidObject(_action.ActionGuid);
+        }
+
+        protected abstract void OnSelectValidTarget(PFTarget target);
     }
 }

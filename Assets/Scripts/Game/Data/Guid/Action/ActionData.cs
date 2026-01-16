@@ -11,7 +11,8 @@ namespace PFGame.Data
 {
     public enum SelectionType
     {
-        SingleTarget
+        SingleTarget,
+        MultiTarget
     }
 
     public struct ActionData
@@ -26,6 +27,7 @@ namespace PFGame.Data
 
         [Header("Targeting")]
         public SelectionType SelectionType;
+        public sbyte NumTargets;
         public PFCondition TargetCondition;
         public int RangeConstant;
         public PFExpression RangeExpression;

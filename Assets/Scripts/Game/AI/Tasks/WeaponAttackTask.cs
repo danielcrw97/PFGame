@@ -186,7 +186,7 @@ namespace PFGame.AI
 
             _checkMaker.ApplyEffects(in _actionContext);
 
-            if(_checkMaker.Result <= CheckResult.Failure)
+            if(_checkMaker.TryGetResultsForTarget(_actionContext.MainTarget) <= CheckResult.Failure)
             {
                 DisplayMissText();
             }
@@ -214,7 +214,7 @@ namespace PFGame.AI
         void DisplayMissText()
         {
             GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-            globalPopups.InfoText.Spawn(_params.Target.GetPosAtTopOfCharacter(), _checkMaker.Result == CheckResult.CriticalFailure ? "Critical Miss" : "Miss", _params.Target.transform);
+            globalPopups.InfoText.Spawn(_params.Target.GetPosAtTopOfCharacter(), _checkMaker.TryGetResultsForTarget(_actionContext.MainTarget) == CheckResult.CriticalFailure ? "Critical Miss" : "Miss", _params.Target.transform);
         }
     }
 }

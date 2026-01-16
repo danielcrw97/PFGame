@@ -8,7 +8,8 @@ namespace PFGame.Health
     public enum DamageFlags
     {
         None = 0,
-        DealDouble = 1,
+        DealDouble = 1 << 0,
+        DealHalf = 1 << 1,
     }
 
     public struct DamageRoll

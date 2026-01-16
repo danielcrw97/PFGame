@@ -3,13 +3,8 @@ using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Debug;
 using PFGame.Dice;
-using Sirenix.Utilities;
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Localization.Plugins.XLIFF.V12;
-using UnityEditor.Timeline.Actions;
-using UnityEngine;
 
 namespace PFGame.Data
 {
@@ -46,10 +41,9 @@ namespace PFGame.Data
         PFCheck _check;
         EffectBlock _effectBlock;
         CheckParams _params;
-        CheckResult _result;
         Guid _actionGuid;
 
-        public CheckResult Result => _result;
+        Dictionary<int, CheckResult> _targetResults;
 
         // TODO dcrowe - Map of targets to results!
 
@@ -58,55 +52,81 @@ namespace PFGame.Data
             _check = checkToMake;
             _effectBlock = effectBlock;
             _params = checkParams;
-            _result = CheckResult.Failure;
             _actionGuid = actionGuid;
+
+            _targetResults = new Dictionary<int, CheckResult>();
+        }
+
+        public PFCheckMaker(in PFCheck checkToMake, in EffectBlock effectBlock, CheckParams checkParams, Guid actionGuid, Dictionary<int, CheckResult> targetResults)
+        {
+            _check = checkToMake;
+            _effectBlock = effectBlock;
+            _params = checkParams;
+            _actionGuid = actionGuid;
+
+            _targetResults = targetResults;
         }
 
         public void MakeCheck(in PFActionContext context)
         {
-            // Auto succeed effects that require no roll!
-            if(_check.CheckProficiency == PFProficiency.None)
+            if(context.AllTargets != null)
             {
-                _result = CheckResult.Success;
-                return;
+                foreach(PFTarget target in context.AllTargets)
+                {
+                    MakeCheckForTarget(in context, target);
+                }
             }
-
-            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_actionGuid);
-
-            sbyte finalBonus = CheckHelpers.CalculateCheckModifier(in _check, in context, actionData, in _params);
-            sbyte finalDC = CheckHelpers.CalculateCheckDC(in _check, in context, actionData, in _params);
-
-            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
-            _result = diceManager.RollCheck(finalBonus, finalDC);
+            else
+            {
+                MakeCheckForTarget(in context, context.MainTarget);
+            }
         }
 
-        public void OverrideResult(CheckResult result)
+        public void ApplyEffects(in PFActionContext context, in EffectApplicationContext applicationContext = default)
         {
-            _result = result;
+            if (context.AllTargets != null)
+            {
+                int targetIdentifier = 0;
+                foreach (PFTarget target in context.AllTargets)
+                {
+                    ++targetIdentifier;
+                    ApplyEffectsToTarget(in context, target, (EffectTargetIdentifier)targetIdentifier, in applicationContext);
+                }
+            }
+            else
+            {
+                ApplyEffectsToTarget(in context, context.MainTarget, EffectTargetIdentifier.All, in applicationContext);
+            }
         }
 
-        public void ApplyEffects(in PFActionContext context)
+        public void ApplyEffectsToTarget(in PFActionContext context, PFTarget target, EffectTargetIdentifier targetIdentifier, in EffectApplicationContext applicationContext)
         {
+            CheckResult targetResult = TryGetResultsForTarget(target);
+
             ConditionContext conditionContext = new ConditionContext
             {
                 Source = context.Source,
-                Target = context.MainTarget
+                Target = target
             };
 
             EffectContext effectContext = new EffectContext
             {
+                ActionContext = context,
+                ApplicationContext = applicationContext,
                 Check = _check,
                 Source = context.Source,
-                Target = context.MainTarget,
+                Target = target,
+                TargetIdentifier = targetIdentifier,
                 DamageDealt = 0,
-                CheckResult = _result,
+                TargetResult = targetResult,
+                AllResults = _targetResults,
                 ActionGuid = _actionGuid
             };
 
-            ApplyEffects(in conditionContext, ref effectContext);
+            ApplyEffectsToTarget(in conditionContext, ref effectContext);
         }
 
-        public void ApplyEffects(in ConditionContext conditionContext, ref EffectContext effectContext)
+        public void ApplyEffectsToTarget(in ConditionContext conditionContext, ref EffectContext effectContext)
         {
             // Perform common effects
             if (_effectBlock.CommonEffects != null)
@@ -114,8 +134,13 @@ namespace PFGame.Data
                 PerformListOfEffects(in conditionContext, ref effectContext, _effectBlock.CommonEffects);
             }
 
+            if(!_effectBlock.HasAnyRelevantEffectsForTarget(effectContext.TargetIdentifier))
+            {
+                return;
+            }
+
             // Perform effects for result
-            List<ConditionalEffect> resultEffects = CheckHelpers.GetEffectsToApplyFromResult(_effectBlock, _result);
+            List<ConditionalEffect> resultEffects = CheckHelpers.GetEffectsToApplyFromResult(_effectBlock, effectContext.TargetResult);
             if (resultEffects != null)
             {
                 PerformListOfEffects(in conditionContext, ref effectContext, resultEffects);
@@ -129,10 +154,47 @@ namespace PFGame.Data
             }
         }
 
+        public CheckResult TryGetResultsForTarget(PFTarget target)
+        {
+            if (!target.CharacterTarget)
+                return CheckResult.Success;
+
+            if (_targetResults.TryGetValue(target.CharacterTarget.gameObject.GetInstanceID(), out CheckResult checkResult))
+                return checkResult;
+
+            GameLogger.LogWarning(string.Format("PFCheckHelper::TryGetResultsForTarget - No check result found for target {0}", target.CharacterTarget.gameObject.name));
+            return CheckResult.Failure;
+        }
+
+        void MakeCheckForTarget(in PFActionContext context, PFTarget target)
+        {
+            if (!target.CharacterTarget)
+                return;
+
+            if (_check.CheckProficiency == PFProficiency.None)
+            {
+                _targetResults[target.CharacterTarget.gameObject.GetInstanceID()] = CheckResult.Success;
+                return;
+            }
+
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_actionGuid);
+
+            sbyte finalBonus = CheckHelpers.CalculateCheckModifier(in _check, in context, actionData, in _params);
+            sbyte finalDC = CheckHelpers.CalculateCheckDC(in _check, in context, actionData, in _params);
+
+            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
+            CheckResult result = diceManager.RollCheck(finalBonus, finalDC);
+
+            _targetResults[target.CharacterTarget.gameObject.GetInstanceID()] = result;
+        }
+
         void PerformListOfEffects(in ConditionContext conditionContext, ref EffectContext effectContext, List<ConditionalEffect> effectList)
         {
             foreach (ConditionalEffect effect in effectList)
             {
+                if (effect.TargetIdentifier != EffectTargetIdentifier.All && effect.TargetIdentifier != effectContext.TargetIdentifier)
+                    continue;
+
                 if (effect.Condition == null || effect.Condition.Evaluate(conditionContext))
                 {
                     effect.Effect.ApplyEffect(ref effectContext);

@@ -177,7 +177,7 @@ namespace PFGame.AI
                 GameObject.Instantiate(_vfxLoad.Result, _actionContext.MainTarget.GetPosition(), Quaternion.identity);
             }
 
-            _checkMaker.ApplyEffects(_actionContext);
+            _checkMaker.ApplyEffects(in _actionContext);
         }
     }
 }

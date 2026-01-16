@@ -41,7 +41,12 @@ namespace PFGame.Combat
             Vector3 launchDir = source.transform.forward;
 
             _startPos = source.GetPosHalfwayUpCharacter();
-            if (flags.HasFlag(ProjectileFlags.FromWeapon))
+
+            if(context.ApplicationContext.Flags.HasFlag(EffectApplicationFlags.UseOverridePosition))
+            {
+                _startPos = context.ApplicationContext.OverridePos;
+            }
+            else if (flags.HasFlag(ProjectileFlags.FromWeapon))
             {
                 // TODO dcrowe handle positioning for weapon projectiles e.g. coming from bow
             }
@@ -103,11 +108,14 @@ namespace PFGame.Combat
             // TODO dcrowe - do we need to pass these down?
             CheckParams checkParams = new CheckParams();
 
-            PFCheckMaker checkMaker = new PFCheckMaker(_effectContext.Check, _effects, checkParams, _effectContext.ActionGuid);
-            checkMaker.OverrideResult(_effectContext.CheckResult);
+            EffectApplicationContext applicationContext = new EffectApplicationContext
+            {
+                OverridePos = _targetPos,
+                Flags = EffectApplicationFlags.UseOverridePosition
+            };
 
-            ConditionContext conditionContext = new ConditionContext(_effectContext);
-            checkMaker.ApplyEffects(in conditionContext, ref _effectContext);
+            PFCheckMaker checkMaker = new PFCheckMaker(_effectContext.Check, _effects, checkParams, _effectContext.ActionGuid, _effectContext.AllResults);
+            checkMaker.ApplyEffects(in _effectContext.ActionContext, in applicationContext);
 
             // Apply projectile effects
             CleanupProjectile();

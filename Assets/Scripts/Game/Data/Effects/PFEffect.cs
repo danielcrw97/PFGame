@@ -15,13 +15,32 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace PFGame.Data
 {
+    [Flags]
+    public enum EffectApplicationFlags
+    {
+        None = 0,
+        UseOverridePosition = 1 << 0,
+    }
+
+    // A struct that gives us more info from systems that apply effects
+    // For example - a projectile that spawns a projectile needs to give us the position to do that from
+    public struct EffectApplicationContext
+    {
+        public Vector3 OverridePos;
+        public EffectApplicationFlags Flags;
+    }
+
     public struct EffectContext
     {
+        public PFActionContext ActionContext;
+        public EffectApplicationContext ApplicationContext;
         public PFCheck Check;
         public PFCharacter Source;
         public PFTarget Target;
+        public EffectTargetIdentifier TargetIdentifier;
         public int DamageDealt;
-        public CheckResult CheckResult;
+        public CheckResult TargetResult;
+        public Dictionary<int, CheckResult> AllResults;
         public Guid ActionGuid;
     }
 
@@ -74,6 +93,9 @@ namespace PFGame.Data
 
             if (DamageFlags.HasFlag(DamageFlags.DealDouble))
                 diceResult = diceResult * 2;
+
+            if (DamageFlags.HasFlag(DamageFlags.DealHalf))
+                diceResult = Mathf.FloorToInt(diceResult / 2);
 
             PFCharacter effectCharacter = GetEffectCharacter(ref context);
             if(effectCharacter)
@@ -139,7 +161,7 @@ namespace PFGame.Data
 
             asyncProjectileLoad.Release();
 
-            List<ConditionalEffect> effectsToApply = CheckHelpers.GetEffectsToApplyFromResult(ProjectileEffects, context.CheckResult);
+            List<ConditionalEffect> effectsToApply = CheckHelpers.GetEffectsToApplyFromResult(ProjectileEffects, context.TargetResult);
             if (applyEffectsImmediately && effectsToApply != null)
             {
                 ConditionContext conditionContext = new ConditionContext(context);
