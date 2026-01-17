@@ -21,7 +21,7 @@ namespace PFGame.Data
     }
 
     [System.Flags]
-    public enum ActionTraits
+    public enum ActionTraits : ulong
     {
         None = 0,
         Attack = 1 << 1,
@@ -32,6 +32,7 @@ namespace PFGame.Data
         Fear = 1 << 6,
         Mental = 1 << 7,
         Hostile = 1 << 8,
+        Manipulate = 1 << 9,
     }
 
     [System.Flags]

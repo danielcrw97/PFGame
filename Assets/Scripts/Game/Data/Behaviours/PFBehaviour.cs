@@ -105,6 +105,7 @@ namespace PFGame.Data
     public class PFBehaviourAbilityTask : PFBehaviour
     {
         public PFCheck Check;
+        public DamageRoll[] BasicDamage;
         public EffectBlock Effects;
         public AssetReferenceT<AnimationClip> AnimClip;
         public AbilityAnimationType AnimationType;
@@ -120,6 +121,7 @@ namespace PFGame.Data
                 AbilityAnimType = AnimationType,
                 AbilityAnim = AnimClip,
                 VFXPrefab = VFXPrefab,
+                BasicDamage = BasicDamage,
             };
 
             return new AbilityTask(context.Source, abilityParams, context);

@@ -24,6 +24,7 @@ namespace PFGame.Player
     {
         protected PFCharacter _source;
         protected CharacterAction _action;
+        protected SelectionFlags _selectFlags;
 
         InputAction _selectAction;
         InputAction _backAction;
@@ -73,13 +74,24 @@ namespace PFGame.Player
                 return;
             }
 
+            _selectFlags = actionData.SelectionFlags;
+
             _selectAction = InputSystem.actions.FindAction("Select");
             _backAction = InputSystem.actions.FindAction("Back");
+
+            Unity.Assertions.Assert.IsTrue(_selectAction != null, "PlayerTargetSelectionState::OnEnter - Null select action");
+            Unity.Assertions.Assert.IsTrue(_backAction != null, "PlayerTargetSelectionState::OnEnter - Null back action");
         }
 
         public override void Process()
         {
             base.Process();
+
+            if(_backAction.WasPressedThisFrame())
+            {
+                ReturnToDefaultState();
+                return;
+            }
 
             _displayTargets.Clear();
 

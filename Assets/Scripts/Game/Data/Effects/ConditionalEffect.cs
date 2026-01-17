@@ -24,4 +24,11 @@ namespace PFGame.Data
         public PFEffect Effect;
         public EffectTargetIdentifier TargetIdentifier;
     }
+
+    public struct ConditionalBasicDamage
+    {
+        public PFCondition Condition;
+        public PFEffectDealDamage DamageEffect;
+        public EffectTargetIdentifier TargetIdentifier;
+    }
 }

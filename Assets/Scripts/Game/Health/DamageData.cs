@@ -16,5 +16,16 @@ namespace PFGame.Health
     {
         public DamageType DamageType;
         public DiceRoll DiceRoll;
+
+        public bool IsEmpty()
+        {
+            return DiceRoll.NumDice > 0;
+        }
+    }
+
+    public struct DamageResult
+    {
+        public DamageType DamageType;
+        public int DamageAmount;
     }
 }

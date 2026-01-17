@@ -14,17 +14,13 @@ namespace PFGame.Data
         public List<ConditionalEffect> CritFailureEffects;
         public List<ConditionalEffect> CommonEffects;
 
-        public bool HasNonCommonEffects()
-        {
-            return !CritSuccessEffects.IsNullOrEmpty() || !SuccessEffects.IsNullOrEmpty() || !FailureEffects.IsNullOrEmpty() || !CritFailureEffects.IsNullOrEmpty();
-        }
-
-        public bool HasAnyRelevantEffectsForTarget(EffectTargetIdentifier targetIdentifier)
+        public bool TargetHasSaveableEffects(EffectTargetIdentifier targetIdentifier)
         {
             return ListHasRelevantEffect(CritSuccessEffects, targetIdentifier) 
                 || ListHasRelevantEffect(SuccessEffects, targetIdentifier) 
                 || ListHasRelevantEffect(FailureEffects, targetIdentifier) 
-                || ListHasRelevantEffect(CritFailureEffects, targetIdentifier);
+                || ListHasRelevantEffect(CritFailureEffects, targetIdentifier)
+                || ListHasRelevantEffect(CommonEffects, targetIdentifier);
         }
 
         bool ListHasRelevantEffect(List<ConditionalEffect> conditionalEffects, EffectTargetIdentifier targetIdentifier)
@@ -34,6 +30,9 @@ namespace PFGame.Data
 
             foreach(ConditionalEffect conditionalEffect in conditionalEffects)
             {
+                if (!conditionalEffect.Effect.TriggersResultFeedback())
+                    continue;
+
                 if (conditionalEffect.TargetIdentifier == EffectTargetIdentifier.All || conditionalEffect.TargetIdentifier == targetIdentifier)
                     return true;
             }

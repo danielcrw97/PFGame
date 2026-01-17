@@ -7,8 +7,10 @@ using PFGame.Debug;
 using PFGame.Dice;
 using PFGame.Health;
 using PFGame.Status;
+using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
+using UnityEditor.Localization.Plugins.XLIFF.V12;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -20,6 +22,7 @@ namespace PFGame.Data
     {
         None = 0,
         UseOverridePosition = 1 << 0,
+        IsBasicDamage = 1 << 1,
     }
 
     // A struct that gives us more info from systems that apply effects
@@ -54,6 +57,8 @@ namespace PFGame.Data
         {
             return CharacterEnum == ContextualCharacterEnum.Source ? context.Source : context.Target.CharacterTarget;
         }
+
+        public abstract bool TriggersResultFeedback();
     }
 
     // Goes through a list of effects, and performs the first valid one
@@ -79,29 +84,45 @@ namespace PFGame.Data
                 }
             }
         }
+
+        public override bool TriggersResultFeedback()
+        {
+            return false;
+        }
     }
 
-    public class PFEffectDealDamage : PFEffect
+    public abstract class PFDamageEffect : PFEffect
     {
-        public DamageRoll DamageRoll;
         public DamageFlags DamageFlags;
 
-        public override void ApplyEffect(ref EffectContext context)
+        protected void DealDamage(ref EffectContext context, int diceResult, DamageType damageType)
         {
-            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
-            int diceResult = diceManager.RollDice(DamageRoll.DiceRoll, out int diceNumber);
+            bool doubleDamage = DamageFlags.HasFlag(DamageFlags.DealDouble);
+            bool halfDamage = DamageFlags.HasFlag(DamageFlags.DealHalf);
 
-            if (DamageFlags.HasFlag(DamageFlags.DealDouble))
+            if (context.ApplicationContext.Flags.HasFlag(EffectApplicationFlags.IsBasicDamage))
+            {
+                if (context.TargetResult == CheckResult.Success)
+                {
+                    halfDamage = true;
+                }
+                else if (context.TargetResult == CheckResult.CriticalFailure)
+                {
+                    doubleDamage = true;
+                }
+            }
+
+            if (doubleDamage)
                 diceResult = diceResult * 2;
 
-            if (DamageFlags.HasFlag(DamageFlags.DealHalf))
-                diceResult = Mathf.FloorToInt(diceResult / 2);
+            if (halfDamage)
+                diceResult = Mathf.Max(Mathf.FloorToInt((float)diceResult / 2.0f), 1);
 
             PFCharacter effectCharacter = GetEffectCharacter(ref context);
-            if(effectCharacter)
+            if (effectCharacter)
             {
                 context.DamageDealt += diceResult;
-                effectCharacter.HealthComponent.DealDamage((short)diceResult, DamageRoll.DamageType, DamageFlags);
+                effectCharacter.HealthComponent.DealDamage((short)diceResult, damageType, DamageFlags);
             }
             else
             {
@@ -117,15 +138,44 @@ namespace PFGame.Data
             GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
             globalPopups.DamageResult.Spawn(character.GetPosAtTopOfCharacter(), damage, character.transform);
         }
+
+        public override bool TriggersResultFeedback()
+        {
+            return true;
+        }
     }
 
-    public class PFEffectDealWeaponDamage : PFEffect
+    public class PFEffectDealBasicDamage : PFDamageEffect
     {
-        public byte NumExtraDamageDice;
+        public override void ApplyEffect(ref EffectContext context)
+        {
+            if (context.ActionContext.BasicDamageResults == null)
+                return;
+
+            if (context.TargetResult == CheckResult.CriticalSuccess)
+                return;
+
+            foreach (DamageResult damageResult in context.ActionContext.BasicDamageResults)
+            {
+                context.ApplicationContext.Flags = context.ApplicationContext.Flags | EffectApplicationFlags.IsBasicDamage;
+
+                DealDamage(ref context, damageResult.DamageAmount, damageResult.DamageType);
+
+                context.ApplicationContext.Flags = context.ApplicationContext.Flags & ~EffectApplicationFlags.IsBasicDamage;
+            }
+        }
+    }
+
+    public class PFEffectDealDamage : PFDamageEffect
+    {
+        public DamageRoll DamageRoll;
 
         public override void ApplyEffect(ref EffectContext context)
         {
+            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
+            int diceResult = diceManager.RollDice(DamageRoll.DiceRoll, out int diceNumber);
 
+            DealDamage(ref context, diceResult, DamageRoll.DamageType);
         }
     }
 
@@ -176,6 +226,11 @@ namespace PFGame.Data
                 }
             }
         }
+
+        public override bool TriggersResultFeedback()
+        {
+            return false;
+        }
     }
 
     public class PFEffectApplyStatus : PFEffect
@@ -194,6 +249,11 @@ namespace PFGame.Data
                 return;
 
             targetStatus.AddStatus(StatusGuid.GetGuid(), context.Source, Duration, Rank);
+        }
+
+        public override bool TriggersResultFeedback()
+        {
+            return true;
         }
     }
 }

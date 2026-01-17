@@ -5,6 +5,7 @@ using PFGame.Debug;
 using PFGame.Dice;
 using System;
 using System.Collections.Generic;
+using System.Net;
 
 namespace PFGame.Data
 {
@@ -134,11 +135,6 @@ namespace PFGame.Data
                 PerformListOfEffects(in conditionContext, ref effectContext, _effectBlock.CommonEffects);
             }
 
-            if(!_effectBlock.HasAnyRelevantEffectsForTarget(effectContext.TargetIdentifier))
-            {
-                return;
-            }
-
             // Perform effects for result
             List<ConditionalEffect> resultEffects = CheckHelpers.GetEffectsToApplyFromResult(_effectBlock, effectContext.TargetResult);
             if (resultEffects != null)
@@ -148,7 +144,7 @@ namespace PFGame.Data
 
             // NOTE: We ignore common effects here as they often count things like applying immunities
             // In those cases we still want to make sure to show the 'Saved' text
-            if (resultEffects == null || resultEffects.Count == 0)
+            if ((resultEffects == null || resultEffects.Count == 0) && effectContext.DamageDealt == 0)
             {
                 HandleNoEffects(in effectContext);
             }
@@ -204,10 +200,10 @@ namespace PFGame.Data
 
         void HandleNoEffects(in EffectContext context)
         {
-            if (!_effectBlock.HasNonCommonEffects())
+            if (!_effectBlock.TargetHasSaveableEffects(context.TargetIdentifier))
                 return;
 
-            if((ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) || ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency)) && context.Target.CharacterTarget)
+            if ((ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) || ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency)) && context.Target.CharacterTarget)
             {
                 GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
                 globalPopups.InfoText.Spawn(context.Target.CharacterTarget.GetPosAtTopOfCharacter(), "Saved", context.Target.CharacterTarget.transform);

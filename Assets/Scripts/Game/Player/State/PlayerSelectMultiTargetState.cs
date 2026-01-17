@@ -47,6 +47,23 @@ namespace Assets.Scripts.Game.Player.State
 
         protected override void OnSelectValidTarget(PFTarget target)
         {
+            if (!target.CharacterTarget)
+                return;
+
+            // Remove an already selected target
+            if(!_selectFlags.HasFlag(SelectionFlags.AllowDuplicates))
+            {
+                for(int i = 0; i < _currentTargets.Count; ++i)
+                {
+                    PFTarget existingTarget = _currentTargets[i];
+                    if(existingTarget.CharacterTarget == target.CharacterTarget)
+                    {
+                        _currentTargets.RemoveAt(i);
+                        return;
+                    }
+                }
+            }
+
             _currentTargets.Add(target);
 
             if(_currentTargets.Count >= _params.MaxNumTargets)
