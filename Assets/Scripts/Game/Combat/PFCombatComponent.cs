@@ -29,6 +29,8 @@ namespace PFGame.Combat
 
         bool _inEncounter;
         byte _actionsRemaining;
+        bool _canAct = true;
+        public Action OnCanActStateChanged;
         MAPLevel _mapLevel;
 
         PFCharacter _characterComp;
@@ -168,6 +170,16 @@ namespace PFGame.Combat
             }
 
             return closestEnemy;
+        }
+        
+        public void SetCanAct(bool canPerform)
+        {
+            _canAct = canPerform;
+            OnCanActStateChanged?.Invoke();
+        }
+        public bool GetCanAct()
+        {
+            return _canAct;
         }
 
         void OnDestroy()

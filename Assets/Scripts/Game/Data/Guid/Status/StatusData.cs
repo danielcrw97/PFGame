@@ -15,6 +15,7 @@ namespace PFGame.Data
         Invisible = 1 << 5,
     }
     
+    [Serializable]
     public struct AppliesConditionData
     {
         public StatusSO ConditionRef;
@@ -32,8 +33,9 @@ namespace PFGame.Data
         public PFModifier[] Modifiers;
         public Guid[] AddedActions;
         public GuidObjectRef<ActionSO> ActionImmunity;
+        public int MaxRank;
         
-        private List<AppliesConditionData> _appliesConditions;
+        public List<AppliesConditionData> _appliesConditions;
 
         public List<AppliesConditionData> AppliesConditions
         {

@@ -48,12 +48,19 @@ namespace PFGame.UI.Controller
 
         public void UpdateForCharacter(PFHero hero)
         {
+            if (_currentHero) _currentHero.CombatComponent.OnCanActStateChanged -= Refresh;
             _currentHero = hero;
+            if (_currentHero) _currentHero.CombatComponent.OnCanActStateChanged += Refresh;
 
-            PFCombatComponent combatComp = hero.CombatComponent;
+            Refresh();
+        }
+
+        public void Refresh()
+        {
+            PFCombatComponent combatComp = _currentHero.CombatComponent;
             byte actionsRemaining = combatComp ? combatComp.GetRemainingActions() : (byte)0;
 
-            _barView.UpdateActionBarWithActions(hero, hero.GetActionBarList());
+            _barView.UpdateActionBarWithActions(_currentHero, _currentHero.GetActionBarList());
         }
 
         public void HideBar()

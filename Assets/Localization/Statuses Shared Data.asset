@@ -23,6 +23,26 @@ MonoBehaviour:
     m_Key: Guidance
     m_Metadata:
       m_Items: []
+  - m_Id: 12872978070863872
+    m_Key: Dying
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12873055887785984
+    m_Key: Blinded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12873101261766656
+    m_Key: Unconscious
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12873316697997312
+    m_Key: Wounded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12873433324814336
+    m_Key: Off-Guard
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

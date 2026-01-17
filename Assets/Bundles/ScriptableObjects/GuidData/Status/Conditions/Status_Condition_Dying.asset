@@ -15,7 +15,8 @@ MonoBehaviour:
   serializationData:
     SerializedFormat: 2
     SerializedBytes: 
-    ReferencedUnityObjects: []
+    ReferencedUnityObjects:
+    - {fileID: 11400000, guid: 8f21c6307dc53664fbb2bd1f6c7539be, type: 2}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -41,7 +42,7 @@ MonoBehaviour:
       Data: UnityEngine.Localization.Tables.TableReference, Unity.Localization
     - Name: m_TableCollectionName
       Entry: 1
-      Data: 
+      Data: GUID:2292cdb4595a786489d04c4913d8d751
     - Name: 
       Entry: 8
       Data: 
@@ -50,9 +51,9 @@ MonoBehaviour:
       Data: UnityEngine.Localization.Tables.TableEntryReference, Unity.Localization
     - Name: m_KeyId
       Entry: 3
-      Data: 0
+      Data: 12872978070863872
     - Name: m_Key
-      Entry: 6
+      Entry: 1
       Data: 
     - Name: 
       Entry: 8
@@ -100,6 +101,34 @@ MonoBehaviour:
       Data: 00000000000000000000000000000000
     - Name: 
       Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: MaxRank
+      Entry: 3
+      Data: 4
+    - Name: _appliesConditions
+      Entry: 7
+      Data: 2|System.Collections.Generic.List`1[[PFGame.Data.AppliesConditionData,
+        Assembly-CSharp]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.AppliesConditionData, Assembly-CSharp
+    - Name: ConditionRef
+      Entry: 10
+      Data: 0
+    - Name: Rank
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
       Data: 
     - Name: 
       Entry: 8

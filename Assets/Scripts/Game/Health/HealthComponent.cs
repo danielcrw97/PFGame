@@ -19,6 +19,7 @@ namespace PFGame.Health
         bool _isDead;
 
         public event Action<PFEffectDealDamage.DamageContext> E_HealthDepleted;
+        public event Action<PFEffectDealDamage.DamageContext> E_DamageDealt;
         
         public void Init(PFCharacterData characterData)
         {
@@ -34,7 +35,7 @@ namespace PFGame.Health
                 return;
             var previousHealth = _currentHealth;
             _currentHealth -= (short)damageContext.DamageAmount;
-            
+            E_DamageDealt?.Invoke(damageContext);
             if (previousHealth > 0 && _currentHealth <= 0)
             {
                 E_HealthDepleted?.Invoke(damageContext);
@@ -44,6 +45,8 @@ namespace PFGame.Health
             {
                 _currentHealth = 0;
             }
+            
+            
         }
 
         public void Heal(short health)
@@ -53,6 +56,8 @@ namespace PFGame.Health
 
             _currentHealth += health;
         }
+
+   
 
         public bool IsDead()
         {

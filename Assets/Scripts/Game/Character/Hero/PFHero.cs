@@ -43,7 +43,9 @@ namespace PFGame.Character
         PFHeroData _heroData;
 
         List<CharacterAction> _actionBarList = new List<CharacterAction>(10);
-
+        
+        
+        
         protected override void Awake()
         {
             Unity.Assertions.Assert.IsNotNull(HeroInitData, string.Format("PFHero::Awake - Hero {0} has null init data!", gameObject.name));
@@ -239,6 +241,7 @@ namespace PFGame.Character
                 };
                 var dyingTask = new PFGame.AI.DyingTask(damageTaskParams,GetComponent<PFCharacter>());
                 taskComponent.SetNewTask(dyingTask);
+                
             }
         }
         

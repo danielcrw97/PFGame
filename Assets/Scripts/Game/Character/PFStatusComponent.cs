@@ -170,6 +170,29 @@ namespace PFGame.Status
 
         }
 
+        public void ModifyStatusRank(Guid statusGuid, int increaseAmount)
+        {   
+            // if it doesn't exist do nothing
+            if (!_existingStatuses.Contains(statusGuid)) return;
+            ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out bool success);
+            for (int i = 0; i < _statuses.Count; ++i)
+            {
+                Status status = _statuses[i];
+                if (status.StatusGuid == statusGuid)
+                {
+                    
+                    status.StatusRank = (byte)Math.Clamp(increaseAmount + status.StatusRank, 0, statusData.MaxRank)  ;
+                    _statuses[i] = status;
+                    if (status.StatusRank == 0)
+                    {
+                        RemoveStatus(statusGuid);
+                    }
+                    
+                    break;
+                }
+            }
+        }
+
         public void AddStatusModifiers(ref ModifierBlock modifierBlock, ModifierValidityFlags modifierValidityFLags)
         {
             foreach (Status status in _statuses)
@@ -198,7 +221,7 @@ namespace PFGame.Status
         {
             // what happens if the child status already exists on the character?
             // keep both and only have 1 be effective?
-
+    
 
         }
 
@@ -220,15 +243,12 @@ namespace PFGame.Status
 
                 Status newStatus = status;
                 newStatus.StatusRank -= 1;
-
+                _statuses[i] = newStatus;
                 if(newStatus.StatusRank == 0)
                 {
                     RemoveStatus(newStatus.StatusGuid);
                 }
-                else
-                {
-                    _statuses[i] = newStatus;
-                }
+
                 
             }
         }
