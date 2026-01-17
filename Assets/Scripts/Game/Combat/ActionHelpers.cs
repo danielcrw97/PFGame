@@ -22,6 +22,7 @@ namespace PFGame.Combat
     {
         None = 0,
         IgnoreRange = 1 << 0,
+        IgnoreLoS = 1 << 1,
     }
 
     public enum InvalidTargetReason
@@ -32,6 +33,7 @@ namespace PFGame.Combat
         OutOfRange,
         IsSelf,
         IsEnemy,
+        LineOfSight,
     }
 
     public struct InvalidActionOutput
@@ -216,6 +218,13 @@ namespace PFGame.Combat
                 return false;
             }
 
+            // TODO dcrowe - Probably will need more complicated logic later
+            if(!flags.HasFlag(ActionHelperFlags.IgnoreLoS) && AstarPath.active.Linecast(source.GetPosHalfwayUpCharacter(), target.GetPosition()))
+            {
+                invalidTargetOutput.Reason = InvalidTargetReason.LineOfSight;
+                return false;
+            }
+
             ConditionContext conditionContext = new ConditionContext
             {
                 Source = source,
@@ -292,6 +301,9 @@ namespace PFGame.Combat
 
                 case InvalidTargetReason.IsEnemy:
                     return inverse ? "Is enemy" : "Is not enemy";
+
+                case InvalidTargetReason.LineOfSight:
+                    return "No line of sight";
 
                 default:
                     GameLogger.LogWarning(string.Format("Could not get invalid target reason string for reason {0}", invalidReason.ToString()));
