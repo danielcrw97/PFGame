@@ -92,6 +92,12 @@ MonoBehaviour:
     - Name: SelectionType
       Entry: 3
       Data: 0
+    - Name: SelectionFlags
+      Entry: 3
+      Data: 0
+    - Name: NumTargets
+      Entry: 3
+      Data: 0
     - Name: TargetCondition
       Entry: 7
       Data: 2|PFGame.Data.PFConditionNot, Assembly-CSharp
@@ -108,6 +114,9 @@ MonoBehaviour:
       Entry: 3
       Data: 5
     - Name: RangeExpression
+      Entry: 6
+      Data: 
+    - Name: BasicDamage
       Entry: 6
       Data: 
     - Name: Behaviours

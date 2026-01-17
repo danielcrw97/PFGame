@@ -18,8 +18,8 @@ namespace PFGame.Health
 
         bool _isDead;
 
-        public event Action<PFEffectDealDamage.DamageContext> E_HealthDepleted;
-        public event Action<PFEffectDealDamage.DamageContext> E_DamageDealt;
+        public event Action<PFDamageEffect.DamageContext> E_HealthDepleted;
+        public event Action<PFDamageEffect.DamageContext> E_DamageDealt;
         
         public void Init(PFCharacterData characterData)
         {
@@ -29,7 +29,7 @@ namespace PFGame.Health
             _isDead = false;
         }
 
-        public void DealDamage(PFEffectDealDamage.DamageContext damageContext)
+        public void DealDamage(PFDamageEffect.DamageContext damageContext)
         {
             if (damageContext.DamageAmount < 0)
                 return;

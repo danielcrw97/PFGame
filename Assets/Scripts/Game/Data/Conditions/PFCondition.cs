@@ -15,21 +15,33 @@ namespace PFGame.Data
         public bool Inverse;
     }
 
+    public struct ConditionContext
+    {
+        public PFCharacter Source;
+        public PFTarget Target;
+
+        public ConditionContext(EffectContext effectContext)
+        {
+            Source = effectContext.Source;
+            Target = effectContext.Target;
+        }
+    }
+
     public abstract class PFCondition
     {
-        public bool Evaluate(EffectContext context)
+        public bool Evaluate(ConditionContext context)
         {
             ConditionOutput output = new ConditionOutput();
             return EvaluateInternal(context, ref output);
         }
 
-        public bool Evaluate(EffectContext context, ref ConditionOutput output)
+        public bool Evaluate(ConditionContext context, ref ConditionOutput output)
         {
             output.InvalidReason = GetInvalidReason();
             return EvaluateInternal(context, ref output);
         }
 
-        protected abstract bool EvaluateInternal(EffectContext context, ref ConditionOutput conditionOutput);
+        protected abstract bool EvaluateInternal(ConditionContext context, ref ConditionOutput conditionOutput);
 
         protected abstract InvalidTargetReason GetInvalidReason();
     }

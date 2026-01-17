@@ -19,6 +19,10 @@ MonoBehaviour:
     m_Key: ApolloFullName
     m_Metadata:
       m_Items: []
+  - m_Id: 309964898820096
+    m_Key: Lithos
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

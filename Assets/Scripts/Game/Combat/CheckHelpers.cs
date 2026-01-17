@@ -1,6 +1,9 @@
-﻿using PFGame.Character;
+﻿using HighlightPlus;
+using PFGame.Character;
 using PFGame.Data;
 using PFGame.Debug;
+using PFGame.Dice;
+using Sirenix.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -71,6 +74,23 @@ namespace PFGame.Combat
 
             sbyte finalBonus = checkModifierBlock.GetResultFromModifiers(checkValue);
             return finalBonus;
+        }
+
+        public static List<ConditionalEffect> GetEffectsToApplyFromResult(EffectBlock effects, CheckResult checkResult)
+        {
+            switch (checkResult)
+            {
+                case CheckResult.CriticalSuccess:
+                    return effects.CritSuccessEffects.IsNullOrEmpty() ? effects.SuccessEffects : effects.CritSuccessEffects;
+                case CheckResult.Success:
+                    return effects.SuccessEffects;
+                case CheckResult.Failure:
+                    return effects.FailureEffects;
+                case CheckResult.CriticalFailure:
+                    return effects.CritFailureEffects.IsNullOrEmpty() ? effects.FailureEffects : effects.CritFailureEffects;
+                default:
+                    return null;
+            }
         }
 
         static PFAttribute CalculateForcedAttribute(PFCharacter character, in CheckParams checkParams)

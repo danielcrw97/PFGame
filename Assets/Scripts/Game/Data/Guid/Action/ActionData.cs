@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using PFGame.Health;
 using Sirenix.Serialization;
 using System;
 using System.Collections;
@@ -11,7 +12,15 @@ namespace PFGame.Data
 {
     public enum SelectionType
     {
-        SingleTarget
+        SingleTarget,
+        MultiTarget
+    }
+
+    [Flags]
+    public enum SelectionFlags : byte
+    {
+        None = 0,
+        AllowDuplicates = 1 << 0,
     }
 
     public struct ActionData
@@ -26,11 +35,14 @@ namespace PFGame.Data
 
         [Header("Targeting")]
         public SelectionType SelectionType;
+        public SelectionFlags SelectionFlags;
+        public sbyte NumTargets;
         public PFCondition TargetCondition;
         public int RangeConstant;
         public PFExpression RangeExpression;
 
         [Header("Behaviours")]
+        public List<DamageRoll> BasicDamage;
         public List<PFBehaviour> Behaviours;
 
         [Header("AI")]

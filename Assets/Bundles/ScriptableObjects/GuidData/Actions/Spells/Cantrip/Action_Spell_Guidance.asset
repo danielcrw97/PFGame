@@ -48,6 +48,12 @@ MonoBehaviour:
     - Name: SelectionType
       Entry: 3
       Data: 0
+    - Name: SelectionFlags
+      Entry: 3
+      Data: 0
+    - Name: NumTargets
+      Entry: 3
+      Data: 0
     - Name: TargetCondition
       Entry: 6
       Data: 
@@ -55,6 +61,9 @@ MonoBehaviour:
       Entry: 3
       Data: 30
     - Name: RangeExpression
+      Entry: 6
+      Data: 
+    - Name: BasicDamage
       Entry: 6
       Data: 
     - Name: Behaviours
@@ -79,6 +88,12 @@ MonoBehaviour:
     - Name: CharacterToPerformCheck
       Entry: 3
       Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: BasicDamage
+      Entry: 6
+      Data: 
     - Name: Effects
       Entry: 7
       Data: PFGame.Data.EffectBlock, Assembly-CSharp
@@ -138,6 +153,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -187,6 +205,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -204,9 +225,6 @@ MonoBehaviour:
       Data: 
     - Name: CommonEffects
       Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
       Data: 
     - Name: 
       Entry: 8

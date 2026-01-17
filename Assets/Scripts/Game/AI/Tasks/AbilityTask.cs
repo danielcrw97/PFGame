@@ -1,8 +1,10 @@
 ﻿using PFGame.Animation;
 using PFGame.Character;
 using PFGame.Data;
+using PFGame.Dice;
+using PFGame.Health;
 using System;
-using UnityEditor.VersionControl;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -20,9 +22,11 @@ namespace PFGame.AI
     {
         public Guid ActionGuid;
         public PFCheck AbilityCheck;
+        public EffectBlock EffectBlock;
         public AbilityAnimationType AbilityAnimType;
         public AssetReferenceT<AnimationClip> AbilityAnim;
         public AssetReferenceGameObject VFXPrefab;
+        public DamageRoll[] BasicDamage;
     }
 
     // Task used to perform most generic spells/actions
@@ -41,6 +45,8 @@ namespace PFGame.AI
         AsyncOperationHandle<AnimationClip> _animLoad;
         AsyncOperationHandle<GameObject> _vfxLoad;
 
+        List<DamageResult> _basicDamageResult;
+
         bool _triggeredAnims;
 
         const float _abilityTimeout = 7.5f;
@@ -52,7 +58,7 @@ namespace PFGame.AI
             _abilityParams = abilityParams;
             _triggeredAnims = false;
 
-            _checkMaker = new PFCheckMaker(_abilityParams.AbilityCheck, new CheckParams(), _abilityParams.ActionGuid);
+            _checkMaker = new PFCheckMaker(in _abilityParams.AbilityCheck, in _abilityParams.EffectBlock, new CheckParams(), _abilityParams.ActionGuid);
         }
 
         public override PFTaskType GetTaskType()
@@ -65,6 +71,21 @@ namespace PFGame.AI
             base.OnEnter();
 
             _checkMaker.MakeCheck(_actionContext);
+
+            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
+            if(_abilityParams.BasicDamage != null)
+            {
+                _basicDamageResult = new List<DamageResult>(_abilityParams.BasicDamage.Length);
+                foreach(DamageRoll roll in _abilityParams.BasicDamage)
+                {
+                    _basicDamageResult.Add(new DamageResult {
+                        DamageType = roll.DamageType,
+                        DamageAmount = diceManager.RollDice(roll.DiceRoll, out int o_diceNumber)
+                    });
+                }
+                _actionContext.BasicDamageResults = _basicDamageResult;
+
+            }
 
             if(_abilityParams.AbilityAnim != null && !string.IsNullOrEmpty(_abilityParams.AbilityAnim.AssetGUID))
             {
@@ -176,7 +197,7 @@ namespace PFGame.AI
                 GameObject.Instantiate(_vfxLoad.Result, _actionContext.MainTarget.GetPosition(), Quaternion.identity);
             }
 
-            _checkMaker.ApplyEffects(_actionContext);
+            _checkMaker.ApplyEffects(in _actionContext);
         }
     }
 }

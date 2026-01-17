@@ -48,6 +48,12 @@ MonoBehaviour:
     - Name: SelectionType
       Entry: 3
       Data: 0
+    - Name: SelectionFlags
+      Entry: 3
+      Data: 0
+    - Name: NumTargets
+      Entry: 3
+      Data: 0
     - Name: TargetCondition
       Entry: 6
       Data: 
@@ -55,6 +61,9 @@ MonoBehaviour:
       Entry: 3
       Data: 0
     - Name: RangeExpression
+      Entry: 6
+      Data: 
+    - Name: BasicDamage
       Entry: 6
       Data: 
     - Name: Behaviours

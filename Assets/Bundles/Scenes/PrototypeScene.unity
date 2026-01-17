@@ -1054,6 +1054,111 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4175081708114804, guid: 748c68c5dafc82b41a9d4c998986c382, type: 3}
   m_PrefabInstance: {fileID: 476474961}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &487815295
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 442310892824108519, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.1379
+      objectReference: {fileID: 0}
+    - target: {fileID: 442310892824108519, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0374
+      objectReference: {fileID: 0}
+    - target: {fileID: 442310892824108519, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.0227
+      objectReference: {fileID: 0}
+    - target: {fileID: 442310892824108519, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 442310892824108519, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 442310892824108519, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456364865584433884, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456364865584433884, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456364865584433884, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456364865584433884, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456364865584433884, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2456364865584433884, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.9186754
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0000009536743
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4120258172006647769, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5479241206770136513, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
+      propertyPath: m_Name
+      value: SkeletonChampion (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 412233b583040b242b5ff70cc44fe803, type: 3}
 --- !u!4 &569509035 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4335228103942948, guid: 1f507fc5e624d6e4aa3c2ff951f4bcf1, type: 3}
@@ -3140,7 +3245,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   version: 1073741824
   data:
-    dataString: UEsDBBQAAAgIAAAAIexSkPqCsgIAAPMFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGFVE1v4jAQ/SvI520VQraFve0CpXtoi0pXPWx6cOMJsTB25I8CrfjvHTuGBKrVSkgJM29m3puPfBAuTQ2FVXqmObtTDMiPHvHv5Fuvdd7Cli6VXPB3OGCeObOVB9GAeaSWK7T3fZhRa7CaFz/lUnhwgkYnean0esqWMFbGGjSXVBhAl1bWR0s0ffTINgbs4vPdP3t7fCtAWtD/QzlZCLqugXm2LXhw/T3C8S0AJSqJmP5l6r2FEoKbyITYXR2UjmltHOpAAOMUlQUOXmgFfFlZ/JN2gx/K0oCNvDTdTbjGBjVZyS/VdG1Nzaoh90aFCxzS60CrSXr3xT8YZsFfarW+PRTuJ76IrXixeqS7ghrb6WvXPDll7uSGihV9FfBcgbxXM62cZOi02vlQZyCddFIdxY0rKFYtriF7ZnT11xn12xntg/ztwkJ91JFcZq31jwGzECp0P6b0nmgZ+ZSgcXi/UU9YHBMLodVzxPgnuuxuWHTccG0suiKfaPXYOY4IGMgCYuMvPEB6eq/KaZ+LTANX3wxnx0pL0N0SNUgq7G6OKe35Epz5/h11Q/21RXrRdziis5BgbvFJcuaaq81x2hrX14SdPrz9ffFTMJXa3IGpHpwVXHba7R332OGxkrLZ3a7UQ9jC6ZIWnTALW+s0TKiloRrSwQ1j3VBsZoiQTgi/zEFAYIQC/O/FN7iiWFcEM7lXMtzeyTPQXzrOTm+E9Gk5SmkGoyxhaTLMLrJimEF6lQ6gyAZXwxEJN8QltpuKedOvOCVcL9lqkXgvh29hb6ZpHc6WabqZ8fe1Mi2Sy1ItCg0gH5oMR7GgsQh+YdiUcZS5AGu5DItJPnIiVLEClh8T5aGx063VNG+z5KTmb8p6S07G4QuYE28+niTu7huHjS9+kgwEjg7YExewprV3JXuy/wRQSwMEFAAACAgAAAAh7AIQo5xsAAAAdwAAAAkAJABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGrVipLLSrOzM9TslIw1TPWs9BRUEovSizIKAYKGII4pZkpIHa0kmFimqVRokmqpYlBipGBhYmuSbKFSaqRmZFxarKJsZmFpVIsUH1JZUGqX2JuKkRPQGJJRlpmXkpmXrqee1FmijvIaKXYWgBQSwECLQAUAAAICAAAACHsUpD6grICAADzBQAACwAkAAAAAAAAAAAAAAAAAAAAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwECLQAUAAAICAAAACHsAhCjnGwAAAB3AAAACQAkAAAAAAAAAAAAAAD/AgAAbWV0YS5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsFBgAAAAACAAIAuAAAALYDAAAAAA==
+    dataString: UEsDBBQAAAgIAAAAIezGrEdJugIAAAcGAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGFVE1v2kAQ/Stozw0yxk1xby0Q0kMSFFLlUHLYeMd4xbJr7UeARPz3zq4XbIiqokh2ZubNvDcf/iBcmhoKq/RMc3anGJDvPeLfyZde67yFHV0pueDvcIx55sxWPoiGmEdquUL7wMOM2oDVvPghV8IHJ2h0kpdKb6ZsBWNlrEFzSYUBdGllPVqi6aNHdhGwj893/+wd8K0AaUH/L8rJQtBNDcyzbYOHed7P8XedR1RrCDCJuiJi0B+GX/rVF1VCcBPZEbuvg/oxrY1DbRjAOEW1gZcXXwFfVRb/Sbvgh7I0YCNXTfcTrrFpTVbyUzWd3FCzbgi/UeECk/RbINckvfvkH46y4C+12tweCw8SX8RWvFg/0n1Bje30umuenDN3ckvFmr4KeK5A3quZVk4ydFrtPNQZSCedVCdx4wqKdRvXkL0wuvrz3Abt3A5B/m5hoT7pSPpZa/1twCyECt2PKb0nWnKfEjSO8BfqCctkYiG0eo6If6Kr7tZFxw3XxqIr8olWHzvHEQEDWUBs/JUPkJ7eq3La5yLTwNU3w9mx0hJ0t0QNkgq7n2NKe7kEF75/o26ov8BIL/qOh3UBCeY2PkkuXHO1PU1b4/qasNPHtz8vfgqmUts7MNWDs4LLTru94x47PFZSNrvblXqELZwuadGBWdhZp2FCLQ3VkA5uGOtCsZkBIZ0QfpmDgMAIBfi/F9/gimJdEczkXslwe2fPQH/lODu/ETKgZZ7SDPIsYWkyyq6yYpRBep0OociG16OchBviEttNxbzpV5wSrpdstUi8l+P3sTfTtA5nyzTdzvj7Rpk2kstSLQoNIB+aDCexoLEIfmfYlHGUuQBruQyLST6WRKhiDWx5SrQMjZ3urKbLNsuS1PxNWW9ZknH4Ki6JN59OEnf3jcPWFz9LBgJHB+yJC9jQ2ruSAzn8BVBLAwQUAAAICAAAACHsAhCjnGwAAAB3AAAACQAkAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAatWKkstKs7Mz1OyUjDVM9az0FFQSi9KLMgoBgoYgjilmSkgdrSSYWKapVGiSaqliUGKkYGFia5JsoVJqpGZkXFqsomxmYWlUixQfUllQapfYm4qRE9AYklGWmZeSmZeup57UWaKO8hopdhaAFBLAQItABQAAAgIAAAAIezGrEdJugIAAAcGAAALACQAAAAAAAAAAAAAAAAAAABncmFwaDAuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLAQItABQAAAgIAAAAIewCEKOcbAAAAHcAAAAJACQAAAAAAAAAAAAAAAcDAABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFQSwUGAAAAAAIAAgC4AAAAvgMAAAAA
     file_cachedStartup: {fileID: 0}
     cacheStartup: 0
   showNavGraphs: 1
@@ -3834,3 +3939,4 @@ SceneRoots:
   - {fileID: 2076313773}
   - {fileID: 1457376260}
   - {fileID: 1048887663}
+  - {fileID: 487815295}

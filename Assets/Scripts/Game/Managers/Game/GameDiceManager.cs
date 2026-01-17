@@ -17,21 +17,21 @@ namespace PFGame.Dice
             CheckResult checkResult = CheckResult.Failure;
             if(relativeResult >= 0)
             {
-                if(relativeResult >= s_critSuccessThreshold)
+                checkResult = CheckResult.Success;
+
+                if (relativeResult >= s_critSuccessThreshold)
                 {
                     checkResult = CheckResult.CriticalSuccess;
                 }
-
-                checkResult = CheckResult.Success;
             }
             else
             {
-                if(relativeResult <= s_critFailThreshold)
+                checkResult = CheckResult.Failure;
+
+                if (relativeResult <= s_critFailThreshold)
                 {
                     checkResult = CheckResult.CriticalFailure;
                 }
-
-                checkResult = CheckResult.Failure;
             }
 
             // Handling for NAT 20/NAT 1

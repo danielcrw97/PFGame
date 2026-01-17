@@ -80,7 +80,7 @@ namespace PFGame.AI
             {
                 if (sourceChar.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
                 {
-                    Guid mainWeapon = equipmentComp.GetEquippedWeapon();
+                    Guid mainWeapon = equipmentComp.GetEquippedWeaponGuid();
                     ref readonly WeaponData weaponData = ref GuidManagerMap.WeaponManager.TryGetGuidObject(mainWeapon, out bool success);
                     if(success)
                     {
@@ -110,19 +110,20 @@ namespace PFGame.AI
                 }
             }
 
+            EffectBlock effectBlock = new EffectBlock
+            {
+                CritSuccessEffects = _critHitEffects,
+                SuccessEffects = _hitEffects
+            };
+
             PFCheck hitCheck = new PFCheck
             {
                 CheckProficiency = weaponProficiency,
                 DCProficiency = PFProficiency.AC,
                 CharacterToPerformCheck = ContextualCharacterEnum.Source,
-                Effects = new EffectBlock
-                {
-                    CritSuccessEffects = _critHitEffects,
-                    SuccessEffects = _hitEffects
-                }
             };
 
-            _checkMaker = new PFCheckMaker(hitCheck, new CheckParams
+            _checkMaker = new PFCheckMaker(hitCheck, in effectBlock, new CheckParams
             {
                 WeaponTraits = weaponTraits,
                 ForceProfModifier = !sourceChar.IsHero(),
@@ -185,7 +186,7 @@ namespace PFGame.AI
 
             _checkMaker.ApplyEffects(in _actionContext);
 
-            if(_checkMaker.Result <= CheckResult.Failure)
+            if(_checkMaker.TryGetResultsForTarget(_actionContext.MainTarget) <= CheckResult.Failure)
             {
                 DisplayMissText();
             }
@@ -213,7 +214,7 @@ namespace PFGame.AI
         void DisplayMissText()
         {
             GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-            globalPopups.InfoText.Spawn(_params.Target.GetPosAtTopOfCharacter(), _checkMaker.Result == CheckResult.CriticalFailure ? "Critical Miss" : "Miss", _params.Target.transform);
+            globalPopups.InfoText.Spawn(_params.Target.GetPosAtTopOfCharacter(), _checkMaker.TryGetResultsForTarget(_actionContext.MainTarget) == CheckResult.CriticalFailure ? "Critical Miss" : "Miss", _params.Target.transform);
         }
     }
 }

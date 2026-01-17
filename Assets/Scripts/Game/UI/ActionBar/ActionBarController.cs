@@ -1,3 +1,4 @@
+using Assets.Scripts.Game.Player.State;
 using NUnit.Framework;
 using PFGame.Character;
 using PFGame.Combat;
@@ -73,14 +74,50 @@ namespace PFGame.UI.Controller
             if (!_currentHero)
                 return;
 
-            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
+            ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.TryGetGuidObject(action.ActionGuid, out bool success);
+            if (!success)
+                return;
 
+            switch(actionData.SelectionType)
+            {
+                case SelectionType.SingleTarget:
+                    StartSingleTargetSelect(action);
+                    break;
+
+                case SelectionType.MultiTarget:
+                    StartMultiTargetSelect(action, in actionData);
+                    break;
+
+                default:
+                    break;
+            }
+        }
+
+        void StartSingleTargetSelect(CharacterAction action)
+        {
             SelectTargetParams selectTargetParams = new SelectTargetParams();
             selectTargetParams.CharacterAction = action;
             selectTargetParams.SourceCharacter = _currentHero;
 
+            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
+
             PlayerSelectSingleTargetState selectTargetState = new PlayerSelectSingleTargetState(selectTargetParams);
             playerManager.SetPlayerState(selectTargetState);
+        }
+
+        void StartMultiTargetSelect(CharacterAction action, in ActionData actionData)
+        {
+            SelectMultiTargetParams selectTargetParams = new SelectMultiTargetParams
+            {
+                SourceCharacter = _currentHero,
+                CharacterAction = action,
+                MaxNumTargets = Mathf.Max(actionData.NumTargets, 1)
+            };
+
+            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
+
+            PlayerSelectMultiTargetState multiSelectState = new PlayerSelectMultiTargetState(selectTargetParams);
+            playerManager.SetPlayerState(multiSelectState);
         }
     }
 }

@@ -168,7 +168,14 @@ namespace PFGame.Character
                     ref readonly SpellData spellData = ref GuidManagerMap.SpellManager.TryGetGuidObject(knownSpell.SpellGuid.GetGuid(), out bool success);
                     if(success)
                     {
-                        AddAction(spellData.SpellAction.GetGuid(), HeroInitData.InitialSpellbook, knownSpell.SpellGuid.GetGuid());
+                        if(spellData.SpellAction.GetGuid() == Guid.Empty)
+                        {
+                            GameLogger.LogWarning(string.Format("PFHero::AddSpells - Null action guid on spell info for spell %s", knownSpell.SpellGuid.ToString()));
+                        }
+                        else
+                        {
+                            AddAction(spellData.SpellAction.GetGuid(), HeroInitData.InitialSpellbook, knownSpell.SpellGuid.GetGuid());
+                        }
                     }
                 }
 
@@ -221,6 +228,10 @@ namespace PFGame.Character
                 case PFProficiency.Diplomacy:
                 case PFProficiency.Intimidation:
                 case PFProficiency.Performance:
+                    return PFAttribute.Charisma;
+
+                // TODO dcrowe - Make this based on class
+                case PFProficiency.Spell:
                     return PFAttribute.Charisma;
 
                 default:

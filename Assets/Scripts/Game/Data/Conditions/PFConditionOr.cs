@@ -12,7 +12,7 @@ namespace PFGame.Data
     {
         public List<PFCondition> Conditions;
 
-        protected override bool EvaluateInternal(EffectContext context, ref ConditionOutput output)
+        protected override bool EvaluateInternal(ConditionContext context, ref ConditionOutput output)
         {
             if (Conditions.Count == 0)
                 return true;

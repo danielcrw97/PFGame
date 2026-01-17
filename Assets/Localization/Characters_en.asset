@@ -22,6 +22,10 @@ MonoBehaviour:
     m_Localized: Apollo Vessian
     m_Metadata:
       m_Items: []
+  - m_Id: 309964898820096
+    m_Localized: Lithos
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

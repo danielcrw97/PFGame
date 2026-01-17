@@ -3,13 +3,9 @@ using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Debug;
 using PFGame.Dice;
-using Sirenix.Utilities;
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Localization.Plugins.XLIFF.V12;
-using UnityEditor.Timeline.Actions;
-using UnityEngine;
+using System.Net;
 
 namespace PFGame.Data
 {
@@ -32,14 +28,6 @@ namespace PFGame.Data
         public PFProficiency CheckProficiency;
         public PFProficiency DCProficiency;
         public ContextualCharacterEnum CharacterToPerformCheck;
-        public EffectBlock Effects;
-    }
-
-    public struct EffectContext
-    {
-        public PFCharacter Source;
-        public PFTarget Target;
-        public int DamageDealt;
     }
 
     public struct CheckParams
@@ -52,28 +40,136 @@ namespace PFGame.Data
     public struct PFCheckMaker
     {
         PFCheck _check;
+        EffectBlock _effectBlock;
         CheckParams _params;
-        CheckResult _result;
         Guid _actionGuid;
 
-        public CheckResult Result => _result;
+        Dictionary<int, CheckResult> _targetResults;
 
         // TODO dcrowe - Map of targets to results!
 
-        public PFCheckMaker(in PFCheck checkToMake, CheckParams checkParams, Guid actionGuid)
+        public PFCheckMaker(in PFCheck checkToMake, in EffectBlock effectBlock, CheckParams checkParams, Guid actionGuid)
         {
             _check = checkToMake;
+            _effectBlock = effectBlock;
             _params = checkParams;
-            _result = CheckResult.Failure;
             _actionGuid = actionGuid;
+
+            _targetResults = new Dictionary<int, CheckResult>();
+        }
+
+        public PFCheckMaker(in PFCheck checkToMake, in EffectBlock effectBlock, CheckParams checkParams, Guid actionGuid, Dictionary<int, CheckResult> targetResults)
+        {
+            _check = checkToMake;
+            _effectBlock = effectBlock;
+            _params = checkParams;
+            _actionGuid = actionGuid;
+
+            _targetResults = targetResults;
         }
 
         public void MakeCheck(in PFActionContext context)
         {
-            // Auto succeed effects that require no roll!
-            if(_check.CheckProficiency == PFProficiency.None)
+            if(context.AllTargets != null)
             {
-                _result = CheckResult.Success;
+                foreach(PFTarget target in context.AllTargets)
+                {
+                    MakeCheckForTarget(in context, target);
+                }
+            }
+            else
+            {
+                MakeCheckForTarget(in context, context.MainTarget);
+            }
+        }
+
+        public void ApplyEffects(in PFActionContext context, in EffectApplicationContext applicationContext = default)
+        {
+            if (context.AllTargets != null)
+            {
+                int targetIdentifier = 0;
+                foreach (PFTarget target in context.AllTargets)
+                {
+                    ++targetIdentifier;
+                    ApplyEffectsToTarget(in context, target, (EffectTargetIdentifier)targetIdentifier, in applicationContext);
+                }
+            }
+            else
+            {
+                ApplyEffectsToTarget(in context, context.MainTarget, EffectTargetIdentifier.All, in applicationContext);
+            }
+        }
+
+        public void ApplyEffectsToTarget(in PFActionContext context, PFTarget target, EffectTargetIdentifier targetIdentifier, in EffectApplicationContext applicationContext)
+        {
+            CheckResult targetResult = TryGetResultsForTarget(target);
+
+            ConditionContext conditionContext = new ConditionContext
+            {
+                Source = context.Source,
+                Target = target
+            };
+
+            EffectContext effectContext = new EffectContext
+            {
+                ActionContext = context,
+                ApplicationContext = applicationContext,
+                Check = _check,
+                Source = context.Source,
+                Target = target,
+                TargetIdentifier = targetIdentifier,
+                DamageDealt = 0,
+                TargetResult = targetResult,
+                AllResults = _targetResults,
+                ActionGuid = _actionGuid
+            };
+
+            ApplyEffectsToTarget(in conditionContext, ref effectContext);
+        }
+
+        public void ApplyEffectsToTarget(in ConditionContext conditionContext, ref EffectContext effectContext)
+        {
+            // Perform common effects
+            if (_effectBlock.CommonEffects != null)
+            {
+                PerformListOfEffects(in conditionContext, ref effectContext, _effectBlock.CommonEffects);
+            }
+
+            // Perform effects for result
+            List<ConditionalEffect> resultEffects = CheckHelpers.GetEffectsToApplyFromResult(_effectBlock, effectContext.TargetResult);
+            if (resultEffects != null)
+            {
+                PerformListOfEffects(in conditionContext, ref effectContext, resultEffects);
+            }
+
+            // NOTE: We ignore common effects here as they often count things like applying immunities
+            // In those cases we still want to make sure to show the 'Saved' text
+            if ((resultEffects == null || resultEffects.Count == 0) && effectContext.DamageDealt == 0)
+            {
+                HandleNoEffects(in effectContext);
+            }
+        }
+
+        public CheckResult TryGetResultsForTarget(PFTarget target)
+        {
+            if (!target.CharacterTarget)
+                return CheckResult.Success;
+
+            if (_targetResults.TryGetValue(target.CharacterTarget.gameObject.GetInstanceID(), out CheckResult checkResult))
+                return checkResult;
+
+            GameLogger.LogWarning(string.Format("PFCheckHelper::TryGetResultsForTarget - No check result found for target {0}", target.CharacterTarget.gameObject.name));
+            return CheckResult.Failure;
+        }
+
+        void MakeCheckForTarget(in PFActionContext context, PFTarget target)
+        {
+            if (!target.CharacterTarget)
+                return;
+
+            if (_check.CheckProficiency == PFProficiency.None)
+            {
+                _targetResults[target.CharacterTarget.gameObject.GetInstanceID()] = CheckResult.Success;
                 return;
             }
 
@@ -83,91 +179,38 @@ namespace PFGame.Data
             sbyte finalDC = CheckHelpers.CalculateCheckDC(in _check, in context, actionData, in _params);
 
             GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
-            _result = diceManager.RollCheck(finalBonus, finalDC);
+            CheckResult result = diceManager.RollCheck(finalBonus, finalDC);
+
+            _targetResults[target.CharacterTarget.gameObject.GetInstanceID()] = result;
         }
 
-        public void ApplyEffects(in PFActionContext context)
-        {
-            // Perform common effects
-            if(_check.Effects.CommonEffects != null)
-            {
-                PerformListOfEffects(in context, _check.Effects.CommonEffects);
-            }
-
-            // Perform effects for result
-            List<ConditionalEffect> resultEffects = GetEffectsToApplyFromResult(_result);
-            if(resultEffects != null)
-            {
-                PerformListOfEffects(in context, resultEffects);
-            }
-
-            // NOTE: We ignore common effects here as they often count things like applying immunities
-            // In those cases we still want to make sure to show the 'Saved' text
-            if (resultEffects == null || resultEffects.Count == 0)
-            {
-                HandleNoEffects(in context);
-            }
-        }
-
-        void PerformListOfEffects(in PFActionContext context, List<ConditionalEffect> effectList)
+        void PerformListOfEffects(in ConditionContext conditionContext, ref EffectContext effectContext, List<ConditionalEffect> effectList)
         {
             foreach (ConditionalEffect effect in effectList)
             {
-                EffectContext checkContext = new EffectContext
-                {
-                    Source = context.Source,
-                    Target = context.MainTarget
-                };
+                if (effect.TargetIdentifier != EffectTargetIdentifier.All && effect.TargetIdentifier != effectContext.TargetIdentifier)
+                    continue;
 
-                if (effect.Condition == null || effect.Condition.Evaluate(checkContext))
+                if (effect.Condition == null || effect.Condition.Evaluate(conditionContext))
                 {
-                    effect.Effect.ApplyEffect(ref checkContext);
+                    effect.Effect.ApplyEffect(ref effectContext);
                 }
             }
         }
 
-        List<ConditionalEffect> GetEffectsToApplyFromResult(CheckResult checkResult)
+        void HandleNoEffects(in EffectContext context)
         {
-            switch(checkResult)
-            {
-                case CheckResult.CriticalSuccess:
-                    return _check.Effects.CritSuccessEffects.IsNullOrEmpty() ? _check.Effects.SuccessEffects : _check.Effects.CritSuccessEffects;
-                case CheckResult.Success:
-                    return _check.Effects.SuccessEffects;
-                case CheckResult.Failure:
-                    return _check.Effects.FailureEffects;
-                case CheckResult.CriticalFailure:
-                    return _check.Effects.CritFailureEffects.IsNullOrEmpty() ? _check.Effects.FailureEffects : _check.Effects.CritFailureEffects;
-                default:
-                    return null;
-            }
-        }
+            if (!_effectBlock.TargetHasSaveableEffects(context.TargetIdentifier))
+                return;
 
-        void HandleNoEffects(in PFActionContext context)
-        {
-            if(ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) && context.MainTarget.CharacterTarget)
+            if ((ProficiencyHelpers.IsSavingThrow(_check.CheckProficiency) || ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency)) && context.Target.CharacterTarget)
             {
                 GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-                globalPopups.InfoText.Spawn(context.MainTarget.CharacterTarget.GetPosAtTopOfCharacter(), "Saved", context.MainTarget.CharacterTarget.transform);
-            }
-            else if(ProficiencyHelpers.IsSkillCheck(_check.CheckProficiency) && _result <= CheckResult.Failure)
-            {
-                GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
-                globalPopups.InfoText.Spawn(context.Source.GetPosAtTopOfCharacter(), "Failure", context.Source.transform);
+                globalPopups.InfoText.Spawn(context.Target.CharacterTarget.GetPosAtTopOfCharacter(), "Saved", context.Target.CharacterTarget.transform);
             }
         }
     }
-
-    public struct EffectBlock
-    {
-        public List<ConditionalEffect> CritSuccessEffects;
-        public List<ConditionalEffect> SuccessEffects;
-        public List<ConditionalEffect> FailureEffects;
-        public List<ConditionalEffect> CritFailureEffects;
-
-        public List<ConditionalEffect> CommonEffects;
-    }
-
+    
     public class FlatCheckMaker
     {
         int _flatDC;

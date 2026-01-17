@@ -8,7 +8,7 @@ namespace PFGame.Data
     {
         public PFCondition Condition;
 
-        protected override bool EvaluateInternal(EffectContext context, ref ConditionOutput output)
+        protected override bool EvaluateInternal(ConditionContext context, ref ConditionOutput output)
         {
             if (Condition == null)
                 return false;
@@ -26,7 +26,7 @@ namespace PFGame.Data
 
     public class PFConditionIsSelf : PFCondition
     {
-        protected override bool EvaluateInternal(EffectContext context, ref ConditionOutput output)
+        protected override bool EvaluateInternal(ConditionContext context, ref ConditionOutput output)
         {
             return context.Target.CharacterTarget != null && (context.Target.CharacterTarget == context.Source);
         }
@@ -39,7 +39,7 @@ namespace PFGame.Data
 
     public class PFConditionIsEnemy : PFCondition
     {
-        protected override bool EvaluateInternal(EffectContext context, ref ConditionOutput output)
+        protected override bool EvaluateInternal(ConditionContext context, ref ConditionOutput output)
         {
             if (!context.Target.CharacterTarget)
                 return false;

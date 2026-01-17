@@ -36,6 +36,9 @@ MonoBehaviour:
     - Name: Name
       Entry: 1
       Data: Fist
+    - Name: WeaponPrefab
+      Entry: 6
+      Data: 
     - Name: WeaponType
       Entry: 3
       Data: 0

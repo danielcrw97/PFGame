@@ -22,6 +22,10 @@ MonoBehaviour:
     m_Localized: Strike
     m_Metadata:
       m_Items: []
+  - m_Id: 11651074086658048
+    m_Localized: Electric Arc
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

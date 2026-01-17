@@ -28,6 +28,8 @@ namespace PFGame.Weapon
     {
         public string Name;
 
+        public AssetReferenceGameObject WeaponPrefab;
+
         public WeaponType WeaponType;
         public WeaponGroup WeaponGroup;
         public WeaponCategory WeaponCategory;
