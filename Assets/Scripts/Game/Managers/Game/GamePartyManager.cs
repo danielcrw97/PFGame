@@ -137,6 +137,21 @@ namespace PFGame.Party
             OnPartyControlChanged.Invoke();
         }
 
+        public bool IsInParty(PFCharacter character)
+        {
+            if(character.IsHero())
+            {
+                return _partyHeroes.Contains((PFHero)character);
+            }
+
+            return false;
+        }
+
+        public ref readonly List<PFHero> GetPartyMembers()
+        {
+            return ref _partyHeroes;
+        }
+
         public void ClearPartyControl()
         {
             foreach (PFHero hero in _partyHeroes)

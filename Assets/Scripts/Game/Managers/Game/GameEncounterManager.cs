@@ -7,6 +7,7 @@ using PFGame.Party;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 namespace PFGame.Combat
 {
@@ -20,7 +21,7 @@ namespace PFGame.Combat
     {
         HighlightEffect _moveableAreaVisualisation;
 
-        // TODO dcrowe - Possibly change this to use instance ID's instead
+        // TODO dcrowe - Possibly change this to use character GUIDS instead for saving
         HashSet<int> _participants = new HashSet<int>();
         bool _activeEncounter;
 
@@ -33,26 +34,27 @@ namespace PFGame.Combat
         public override void PostLoad()
         {
             base.PostLoad();
-
-            // TODO dcrowe - hack to test out combat!
-            GameCharacterManager characterManager = GameManagerMap.GetManager<GameCharacterManager>();
-            PFCharacter[] characters = characterManager.GetCharacters();
-            foreach(PFCharacter character in characters)
-            {
-                AddParticipant(character, 10);
-            }
-            TriggerEncounter();
-            BeginNewTurn();
-
-            _activeEncounter = true;
-            
         }
 
         public override void Process()
         {
             base.Process();
+        }
 
+        public void StartPartyEncounterWithParticipants(List<PFCharacter> participants)
+        {
+            GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
+            foreach(PFCharacter partyChar in partyManager.GetPartyMembers())
+            {
+                AddParticipant(partyChar, 11);
+            }
 
+            foreach (PFCharacter character in participants)
+            {
+                AddParticipant(character, 10);
+            }
+
+            TryTriggerEncounter();
         }
 
         public void AddParticipant(PFCharacter participant, short initative)
@@ -113,14 +115,19 @@ namespace PFGame.Combat
         }
 
 
-        public void TriggerEncounter()
+        void TryTriggerEncounter()
         {
+            if (_activeEncounter)
+                return;
+
             // If no participants don't start
             if (_participants.Count == 0)
                 return;
 
             _activeEncounter = true;
             _activeParticipantIndex = 0;
+
+            BeginNewTurn();
         }
 
         public List<EncounterParticipant> GetParticipants()

@@ -1,4 +1,6 @@
+using Data;
 using NUnit.Framework;
+using PFGame.Data;
 using PFGame.PFCamera;
 using PFGame.Player;
 using System.Collections.Generic;
@@ -41,7 +43,10 @@ public class GameSelectionManager : BaseGameManager
         }
         else
         {
-            Physics.Raycast(mouseRay, out _selectionRay);
+            GlobalSelectionData selectionData = GlobalSOManager.GetGlobalSO<GlobalSelectionData>();
+
+            const float selectionMaxDist = 1000.0f;
+            Physics.Raycast(mouseRay, out _selectionRay, selectionMaxDist, selectionData.SelectionLayerMask);
         }
 
         if(prevObject != _selectionRay.collider)
