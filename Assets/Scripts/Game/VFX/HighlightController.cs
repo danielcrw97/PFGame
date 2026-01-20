@@ -31,6 +31,8 @@ namespace PFGame.VFX
         const int _hoverPriority = -11;
         const int _selectedPriority = -10;
 
+        int _hoverRefCount = 0;
+
         static List<MeshRenderer> _meshesToUse = new List<MeshRenderer>();
 
         void Awake()
@@ -54,6 +56,12 @@ namespace PFGame.VFX
             }
 
             _meshesToUse.Clear();
+        }
+
+        // TODO dcrowe - Replace with Process
+        void Update()
+        {
+
         }
 
         void OnDestroy()

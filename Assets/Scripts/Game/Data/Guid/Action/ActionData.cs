@@ -13,7 +13,11 @@ namespace PFGame.Data
     public enum SelectionType
     {
         SingleTarget,
-        MultiTarget
+        MultiTarget,
+        Cone,
+        Line,
+        Burst,
+        Emanation
     }
 
     [Flags]
