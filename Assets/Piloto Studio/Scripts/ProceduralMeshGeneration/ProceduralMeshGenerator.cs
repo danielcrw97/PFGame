@@ -55,8 +55,13 @@ public class ProceduralMeshGenerator : MonoBehaviour
     [ContextMenu("Generate Mesh")]
     public void GenerateMesh()
     {
+        if (Application.isPlaying && mesh)
+            Destroy(mesh);
+
         mesh = new Mesh();
-        mesh.name = "P" + shape.ToString();
+
+        if(!Application.isPlaying)
+            mesh.name = "P" + shape.ToString();
 
         switch (shape)
         {

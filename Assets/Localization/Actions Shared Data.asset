@@ -27,6 +27,10 @@ MonoBehaviour:
     m_Key: ElectricArc
     m_Metadata:
       m_Items: []
+  - m_Id: 13856490617253888
+    m_Key: Breathe_Fire
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -28,7 +28,7 @@ namespace PFGame.Data
 
         public Vector3 GetPosition()
         {
-            return CharacterTarget ? CharacterTarget.transform.position : Position;
+            return CharacterTarget ? CharacterTarget.transform.position : _position;
         }
 
         public void Reset()

@@ -20,6 +20,7 @@ namespace PFGame.VFX
             GameObject coneGO = GameObject.Instantiate(globalIndicators.ConeIndicatorPrefab);
             if (!coneGO.TryGetComponent<PFIndicator>(out _coneIndicator))
                 GameLogger.LogWarning("GameVFXManager::Init - No indicator component found for cone indicator.");
+            _coneIndicator.Deactivate();
         }
 
         public override void Process()

@@ -2,6 +2,7 @@
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
+using PFGame.Navigation;
 using PFGame.VFX;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,6 +11,8 @@ namespace PFGame.Player
 {
     public struct SelectDirectionParams
     {
+        public PFCharacter Source;
+        public CharacterAction CharacterAction;
         public SelectionType SelectionType;
     }
 
@@ -24,7 +27,7 @@ namespace PFGame.Player
 
         const float _indicatorYOffset = 0.1f;
 
-        public PlayerSelectDirectionState(PFCharacter source, CharacterAction characterAction, SelectDirectionParams selectDirParams) : base(source, characterAction)
+        public PlayerSelectDirectionState(SelectDirectionParams selectDirParams) : base(selectDirParams.Source, selectDirParams.CharacterAction)
         {
             _params = selectDirParams;
 
@@ -45,10 +48,18 @@ namespace PFGame.Player
             if(_params.SelectionType == SelectionType.Cone)
             {
                 _indicator = vfxManager.ConeIndicator;
-                _indicator.gameObject.SetActive(true);
+                _indicator.Activate();
             }
 
-            _indicator.transform.position = _source.transform.position + (Vector3.up * _indicatorYOffset);
+            if(_indicator)
+            {
+                _indicator.transform.position = _source.transform.position + (Vector3.up * _indicatorYOffset);
+
+                ref readonly ActionData actionData = ref GetActionData();
+                int actionRange = ActionHelpers.GetRangeForAction(_source, in actionData);
+                _indicator.SetRange(actionRange);
+                _indicator.RefreshVFX();
+            }
         }
 
         public override void Process()
@@ -69,7 +80,9 @@ namespace PFGame.Player
 
             if (_params.SelectionType == SelectionType.Cone)
             {
-                characterManager.GetCharactersWithinCone(_source.transform.position, dirToTarget, ActionHelpers.GetRangeForAction(_source, in actionData), Mathf.PI / 4.0f, _targetBuffer);
+                int actionRange = ActionHelpers.GetRangeForAction(_source, in actionData);
+                float worldRange = NavigationHelpers.ConvertPFDistanceToRangeDistance(actionRange);
+                characterManager.GetCharactersWithinCone(_source.transform.position, dirToTarget, worldRange, Mathf.PI / 4.0f, _targetBuffer);
             }
 
             // TODO flip on/off hover highlights as required
@@ -93,24 +106,27 @@ namespace PFGame.Player
 
             if(_indicator)
             {
-                _indicator.gameObject.SetActive(false);
+                _indicator.Deactivate();
             }
         }
 
         void VisualiseSelectionVFX()
         {
+            if (!_indicator)
+                return;
+
             // TODO show indicators
             if(_currentTarget.IsValid)
             {
                 if (!_indicator.gameObject.activeSelf)
-                    _indicator.gameObject.SetActive(true);
+                    _indicator.Activate();
 
                 Vector3 dirToTarget = (_currentTarget.Position - _source.transform.position).normalized;
                 _indicator.transform.rotation = Quaternion.LookRotation(dirToTarget, Vector3.up);
             }
             else if(_indicator.gameObject.activeSelf)
             {
-                _indicator.gameObject.SetActive(false);
+                _indicator.Deactivate();
             }
         }
 

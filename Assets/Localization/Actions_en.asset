@@ -26,6 +26,10 @@ MonoBehaviour:
     m_Localized: Electric Arc
     m_Metadata:
       m_Items: []
+  - m_Id: 13856490617253888
+    m_Localized: Breathe Fire
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using PFGame.Health;
+using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using System;
 using System.Collections;
@@ -40,13 +41,16 @@ namespace PFGame.Data
         [Header("Targeting")]
         public SelectionType SelectionType;
         public SelectionFlags SelectionFlags;
+
+        [ShowIf("SelectionType", SelectionType.MultiTarget)]
         public sbyte NumTargets;
+
         public PFCondition TargetCondition;
+
         public int RangeConstant;
         public PFExpression RangeExpression;
 
         [Header("Behaviours")]
-        public List<DamageRoll> BasicDamage;
         public List<PFBehaviour> Behaviours;
 
         [Header("AI")]

@@ -115,9 +115,6 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: BasicDamage
-      Entry: 6
-      Data: 
     - Name: Behaviours
       Entry: 7
       Data: 4|System.Collections.Generic.List`1[[PFGame.Data.PFBehaviour, Assembly-CSharp]],
