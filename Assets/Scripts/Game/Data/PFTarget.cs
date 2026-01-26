@@ -1,9 +1,10 @@
 ﻿using PFGame.Character;
+using System;
 using UnityEngine;
 
 namespace PFGame.Data
 {
-    public struct PFTarget
+    public struct PFTarget : IEquatable<PFTarget>
     {
         Vector3 _position;
         public PFCharacter CharacterTarget;
@@ -35,6 +36,12 @@ namespace PFGame.Data
         {
             CharacterTarget = null;
             _position = Vector3.zero;
+        }
+
+        public bool Equals(PFTarget other)
+        {
+            return CharacterTarget == other.CharacterTarget &&
+                (Position - other.Position).sqrMagnitude < 0.001f;
         }
     }
 }

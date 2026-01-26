@@ -251,24 +251,36 @@ MonoBehaviour:
     - Name: AnimationType
       Entry: 3
       Data: 1
-    - Name: VFXPrefab
+    - Name: AbilityVFX
       Entry: 7
-      Data: 6|UnityEngine.AddressableAssets.AssetReferenceGameObject, Unity.Addressables
-    - Name: m_AssetGUID
-      Entry: 1
-      Data: 8f20c0383fa5de14d93bb74ba4776ec3
-    - Name: m_SubObjectName
+      Data: PFGame.VFX.VFXSpawnInfo, Assembly-CSharp
+    - Name: VFXPrefab
       Entry: 6
       Data: 
-    - Name: m_SubObjectType
-      Entry: 6
+    - Name: CharacterSpawnEnum
+      Entry: 3
+      Data: 0
+    - Name: CharacterSpawnBone
+      Entry: 3
+      Data: 0
+    - Name: Offset
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
       Data: 
-    - Name: m_SubObjectGUID
-      Entry: 1
-      Data: 
-    - Name: m_EditorAssetChanged
-      Entry: 5
-      Data: true
+    - Name: Flags
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 
@@ -286,7 +298,7 @@ MonoBehaviour:
       Data: 
     - Name: ActionImage
       Entry: 7
-      Data: 7|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+      Data: 6|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 1

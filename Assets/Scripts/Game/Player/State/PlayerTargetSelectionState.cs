@@ -138,12 +138,13 @@ namespace PFGame.Player
 
                 validTargetForSelection = ActionHelpers.IsTargetValidActionTarget(_source, _currentTarget, _action, in actionData, flags, out invalidOutput);
             }
-            else if(CanSelectAnywhere())
+
+            if(CanSelectAnywhere())
             {
                 validTargetForSelection = true;
             }
 
-            _hasInvalidTarget = !validTargetForSelection;
+            _hasInvalidTarget = _currentTarget.IsValid && !validTargetForSelection;
 
             if (validTargetForSelection && _selectAction.WasPressedThisFrame())
             {
@@ -160,7 +161,7 @@ namespace PFGame.Player
 
         bool CanSelectNonCharacterTarget() {  return _selectionType == SelectionType.Line || _selectionType == SelectionType.Cone || _selectionType == SelectionType.Burst || _selectionType == SelectionType.Emanation; }
 
-        bool CanSelectAnywhere() { return _selectionType == SelectionType.Emanation; }
+        bool CanSelectAnywhere() { return _selectionType == SelectionType.Line || _selectionType == SelectionType.Cone || _selectionType == SelectionType.Emanation; }
 
         ActionHelperFlags CalculateActionHelperFlags()
         {

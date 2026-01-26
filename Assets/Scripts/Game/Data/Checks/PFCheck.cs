@@ -142,11 +142,14 @@ namespace PFGame.Data
                 PerformListOfEffects(in conditionContext, ref effectContext, resultEffects);
             }
 
-            // NOTE: We ignore common effects here as they often count things like applying immunities
-            // In those cases we still want to make sure to show the 'Saved' text
-            if ((resultEffects == null || resultEffects.Count == 0) && effectContext.DamageDealt == 0)
+            if(effectContext.Target.CharacterTarget)
             {
-                HandleNoEffects(in effectContext);
+                // NOTE: We ignore common effects here as they often count things like applying immunities
+                // In those cases we still want to make sure to show the 'Saved' text
+                if ((resultEffects == null || resultEffects.Count == 0) && effectContext.DamageDealt == 0)
+                {
+                    HandleNoEffects(in effectContext);
+                }
             }
         }
 
@@ -175,8 +178,8 @@ namespace PFGame.Data
 
             ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_actionGuid);
 
-            sbyte finalBonus = CheckHelpers.CalculateCheckModifier(in _check, in context, actionData, in _params);
-            sbyte finalDC = CheckHelpers.CalculateCheckDC(in _check, in context, actionData, in _params);
+            sbyte finalBonus = CheckHelpers.CalculateCheckModifier(target.CharacterTarget, in _check, in context, actionData, in _params);
+            sbyte finalDC = CheckHelpers.CalculateCheckDC(target.CharacterTarget, in _check, in context, actionData, in _params);
 
             GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
             CheckResult result = diceManager.RollCheck(finalBonus, finalDC);

@@ -97,6 +97,10 @@ namespace PFGame.Data
 
         protected void DealDamage(ref EffectContext context, int diceResult, DamageType damageType)
         {
+            PFCharacter effectCharacter = GetEffectCharacter(ref context);
+            if (!effectCharacter)
+                return;
+
             bool doubleDamage = DamageFlags.HasFlag(DamageFlags.DealDouble);
             bool halfDamage = DamageFlags.HasFlag(DamageFlags.DealHalf);
 
@@ -118,16 +122,8 @@ namespace PFGame.Data
             if (halfDamage)
                 diceResult = Mathf.Max(Mathf.FloorToInt((float)diceResult / 2.0f), 1);
 
-            PFCharacter effectCharacter = GetEffectCharacter(ref context);
-            if (effectCharacter)
-            {
-                context.DamageDealt += diceResult;
-                effectCharacter.HealthComponent.DealDamage((short)diceResult, damageType, DamageFlags);
-            }
-            else
-            {
-                GameLogger.LogWarning("PFEffectDealDamage::ApplyEffect - No character found for deal damage effect.");
-            }
+            context.DamageDealt += diceResult;
+            effectCharacter.HealthComponent.DealDamage((short)diceResult, damageType, DamageFlags);
 
             DisplayDamagePopup(effectCharacter, diceResult);
         }

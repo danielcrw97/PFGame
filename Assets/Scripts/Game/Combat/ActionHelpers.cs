@@ -97,8 +97,8 @@ namespace PFGame.Combat
                     CharacterToPerformCheck = ContextualCharacterEnum.Source
                 };
 
-                checkModifier = CheckHelpers.CalculateCheckModifier(in weaponCheck, in context, in actionData, in checkParams);
-                dcModifier = CheckHelpers.CalculateCheckDC(in weaponCheck, in context, in actionData, in checkParams);
+                checkModifier = CheckHelpers.CalculateCheckModifier(target, in weaponCheck, in context, in actionData, in checkParams);
+                dcModifier = CheckHelpers.CalculateCheckDC(target, in weaponCheck, in context, in actionData, in checkParams);
             }
             else
             {
@@ -109,8 +109,8 @@ namespace PFGame.Combat
 
                 CheckParams checkParams = new CheckParams();
 
-                checkModifier = CheckHelpers.CalculateCheckModifier(in actionCheck, in context, in actionData, in checkParams);
-                dcModifier = CheckHelpers.CalculateCheckDC(in actionCheck, in context, in actionData, in checkParams);
+                checkModifier = CheckHelpers.CalculateCheckModifier(target, in actionCheck, in context, in actionData, in checkParams);
+                dcModifier = CheckHelpers.CalculateCheckDC(target, in actionCheck, in context, in actionData, in checkParams);
 
                 flipChance = actionCheck.CharacterToPerformCheck == ContextualCharacterEnum.Target;
             }

@@ -139,6 +139,9 @@ namespace Library.FSM
 
         protected FSMState _childState;
         bool _paused;
+        bool _exiting;
+
+        protected bool IsExiting => _exiting;
 
         public virtual void OnEnter()
         {
@@ -147,6 +150,7 @@ namespace Library.FSM
 
         public virtual void OnExit()
         {
+            _exiting = true;
         }
 
         public virtual void Process()

@@ -41,7 +41,7 @@ namespace PFGame.Character
         Survival,
         Thievery,
         AC,
-        Perception
+        Perception,
 
     }
 
@@ -88,6 +88,8 @@ namespace PFGame.Character
 
         public PFStatusComponent StatusComponent {  get { return _statusComponent; } }
 
+        public CapsuleCollider CapsuleCollider {  get { return _capsuleCollider; } }
+
         bool _isHero;
 
         protected PFCharacterData _characterData;
@@ -108,6 +110,7 @@ namespace PFGame.Character
         {
             GetComponents<ICharacterComponent>(_characterComponents);
             PopulateActions();
+
             _healthComponent.E_HealthDepleted += OnDeath;
         }
 

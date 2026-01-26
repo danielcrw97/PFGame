@@ -11,6 +11,8 @@ namespace PFGame.Character
         PFCharacter[] _characters;
         List<IDynamicallyLoadedCharacter> _dynamicallyLoadComponents = new List<IDynamicallyLoadedCharacter>();
 
+        static Collider[] s_characterColliderPool = new Collider[16];
+
         public override UniTask OnLoadLevel(LevelData levelData)
         {
             _characters = GameObject.FindObjectsByType<PFCharacter>(FindObjectsSortMode.None);
@@ -42,38 +44,57 @@ namespace PFGame.Character
         }
 
         // TODO dcrowe - May need to introduce some kind of spatial collection for performance here
-        public void GetCharactersWithinCone(Vector3 position, Vector3 dir, float length, float angleRad, List<PFCharacter> charactersInRange)
+        public void GetCharactersWithinCone(Vector3 position, Vector3 dir, float length, float angleRad, List<PFCharacter> charactersInRange, PFCharacter ignoreChar = null)
         {
             if (charactersInRange == null)
                 return;
 
-            GetCharactersWithinRadius(position, length, charactersInRange);
+            int numResults = Physics.OverlapSphereNonAlloc(position, length, s_characterColliderPool);
 
-            dir.Normalize();
-
-            for(int i = 0; i < charactersInRange.Count; ++i)
+            for (int i = 0; i < numResults; ++i)
             {
-                PFCharacter character = charactersInRange[i];
-                Vector3 dirToCharacter = (character.transform.position - position).normalized;
+                Collider characterCollider = s_characterColliderPool[i];
 
-                float angleDot = Vector3.Dot(dir, dirToCharacter);
-                float angleToChar = Mathf.Acos(angleDot);
-
-                if(angleToChar > angleRad)
+                if (characterCollider.gameObject.TryGetComponent<PFCharacter>(out PFCharacter character))
                 {
-                    charactersInRange.RemoveAt(i);
-                    --i;
+                    if (character == ignoreChar)
+                        continue;
+
+                    Vector3 dirToCharacter = (character.transform.position - position);
+
+                    Vector3 projectedPos = position + (dir * Vector3.Dot(dirToCharacter, dir));
+                    Vector3 characterToProjectedPosDir = (projectedPos - character.transform.position).normalized;
+
+                    Vector3 finalCheckPos = character.transform.position + (character.CapsuleCollider.radius * characterToProjectedPosDir);
+                    Vector3 finalCheckDir = (finalCheckPos - position).normalized;
+
+                    float angleDot = Vector3.Dot(dir, finalCheckDir);
+                    float angleToChar = Mathf.Acos(angleDot);
+
+                    if (angleToChar <= angleRad)
+                    {
+                        charactersInRange.Add(character);
+                    }
                 }
             }
         }
 
-        public void GetCharactersWithinRadius(Vector3 position, float radius, List<PFCharacter> charactersInRange)
+        public void GetCharactersWithinRadius(Vector3 position, float radius, List<PFCharacter> charactersInRange, PFCharacter ignoreChar = null)
         {
-            float radiusSq = radius * radius;
-            foreach (PFCharacter character in _characters)
+            if (charactersInRange == null)
+                return;
+
+            int numResults = Physics.OverlapSphereNonAlloc(position, radius, s_characterColliderPool);
+
+            for(int i = 0; i < numResults; ++i)
             {
-                if((character.transform.position - position).sqrMagnitude <= radiusSq)
+                Collider characterCollider = s_characterColliderPool[i];
+
+                if(characterCollider.gameObject.TryGetComponent<PFCharacter>(out PFCharacter character))
                 {
+                    if (character == ignoreChar)
+                        continue;
+
                     charactersInRange.Add(character);
                 }
             }

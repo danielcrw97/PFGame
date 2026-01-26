@@ -24,8 +24,13 @@ namespace PFGame.VFX
     {
         HighlightEffect _hoverHighlightEffect;
         HighlightEffect _selectedHighlightEffect;
+
+        Transform _destinationTransform;
         HighlightEffect _destinationHighlightEffect;
+
         HighlightEffect _gridOutlineEffect;
+
+        Vector3 _destinationHighlightPos;
 
         const int _destinationPriority = -9;
         const int _hoverPriority = -11;
@@ -56,12 +61,6 @@ namespace PFGame.VFX
             }
 
             _meshesToUse.Clear();
-        }
-
-        // TODO dcrowe - Replace with Process
-        void Update()
-        {
-
         }
 
         void OnDestroy()
@@ -98,26 +97,31 @@ namespace PFGame.VFX
 
         public void OnHoverStart()
         {
-            _hoverHighlightEffect.highlighted = true;
+            _hoverRefCount++;
         }
 
         public void OnHoverEnd()
         {
-            _hoverHighlightEffect.highlighted = false;
+            _hoverRefCount--;
+        }
+
+        public void IncrementHoverCount()
+        {
+            _hoverRefCount++;
+        }
+
+        public void DecrementHoverCount()
+        {
+            _hoverRefCount--;
         }
 
         public void TriggerDestinationHighlight(Vector3 destinationPos)
         {
             if(_destinationHighlightEffect)
             {
-                _destinationHighlightEffect.targetFXOffset = destinationPos - transform.position;
+                _destinationTransform.position = destinationPos;
                 _destinationHighlightEffect.highlighted = true;
             }
-        }
-
-        public void UpdateDestination(Vector3 destination)
-        {
-            _destinationHighlightEffect.targetFXOffset = destination - transform.position;
         }
 
         public void ClearDestinationHighlight()
@@ -160,7 +164,10 @@ namespace PFGame.VFX
             _selectedHighlightEffect.highlighted = false;
             _selectedHighlightEffect.sortingPriority = _selectedPriority;
 
+
+            _destinationTransform = new GameObject("DestinationTransform").transform;
             _destinationHighlightEffect = gameObject.AddComponent<HighlightEffect>();
+            _destinationHighlightEffect.targetFXCenter = _destinationTransform;
             _destinationHighlightEffect.highlighted = false;
             _destinationHighlightEffect.sortingPriority = _destinationPriority;
         }

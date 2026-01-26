@@ -1,16 +1,13 @@
 ﻿using PFGame.Character;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
 
 namespace PFGame.Health
 {
     public class HealthComponent : MonoBehaviour
     {
-        
+        PFCharacter _characterComp;
+
         short _currentHealth;
         short _maxHealth;
         short _tempHP;
@@ -18,6 +15,11 @@ namespace PFGame.Health
         bool _isDead;
 
         public event Action E_HealthDepleted;
+
+        void Awake()
+        {
+            _characterComp = GetComponent<PFCharacter>();
+        }
         
         public void Init(PFCharacterData characterData)
         {
@@ -32,16 +34,16 @@ namespace PFGame.Health
             if (damage < 0)
                 return;
             var previousHealth = _currentHealth;
-            _currentHealth -= damage;
+            _currentHealth = (short)Mathf.Max(_currentHealth - damage, 0);
             
             if (previousHealth > 0 && _currentHealth <= 0)
             {
+                if(!_characterComp.IsHero())
+                {
+                    _isDead = true;
+                }
+
                 E_HealthDepleted?.Invoke();
-            }
-            
-            if (_currentHealth <= 0)
-            {
-                _currentHealth = 0;
             }
         }
 

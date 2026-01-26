@@ -14,7 +14,7 @@ namespace PFGame.Combat
     public struct EncounterParticipant
     {
         public PFCharacter Character;
-        public short Initative; 
+        public sbyte Initative; 
     }
 
     public class GameEncounterManager : BaseGameManager
@@ -46,18 +46,27 @@ namespace PFGame.Combat
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
             foreach(PFCharacter partyChar in partyManager.GetPartyMembers())
             {
-                AddParticipant(partyChar, 11);
+                AddParticipant(partyChar);
             }
 
             foreach (PFCharacter character in participants)
             {
-                AddParticipant(character, 10);
+                AddParticipant(character);
             }
 
             TryTriggerEncounter();
         }
 
-        public void AddParticipant(PFCharacter participant, short initative)
+        public void AddParticipant(PFCharacter participant)
+        {
+            if (!CanAddToEncounter(participant))
+                return;
+
+            sbyte initativeRoll = CombatHelpers.MakeInitativeRoll(participant);
+            AddParticipant(participant, initativeRoll);
+        }
+
+        public void AddParticipant(PFCharacter participant, sbyte initative)
         {
             if (IsInEncounter(participant))
                 return;
@@ -112,6 +121,33 @@ namespace PFGame.Combat
             }
 
             _participants.Remove(participant.GetInstanceID());
+
+            if(CheckEncounterCanEnd())
+            {
+                EndEncounter();
+            }
+        }
+
+        bool CanAddToEncounter(PFCharacter character)
+        {
+            if (_participants.Contains(character.GetInstanceID()))
+                return false;
+
+            if (character.HealthComponent && character.HealthComponent.IsDead())
+                return false;
+
+            return true;
+        }
+
+        bool CheckEncounterCanEnd()
+        {
+            foreach(EncounterParticipant participant in _orderedParticipants)
+            {
+                if (participant.Character.RelationshipComponent.GetPartyRelationship() == Relationship.Enemy)
+                    return false;
+            }
+
+            return true;
         }
 
 

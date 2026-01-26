@@ -93,7 +93,7 @@ MonoBehaviour:
       Data: 16
     - Name: BaseHP
       Entry: 3
-      Data: 14
+      Data: 50
     - Name: 
       Entry: 8
       Data: 

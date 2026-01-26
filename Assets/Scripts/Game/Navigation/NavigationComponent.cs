@@ -324,7 +324,12 @@ namespace PFGame.Character
 
         public void CalculateReachableNodes()
         {
-            CleanupReachableNodes();
+            _reachableNodes.Clear();
+            if (_reachableNodesPath != null)
+            {
+                _reachableNodesPath.Release(this);
+            }
+            _reachableNodesPath = null;
 
             byte remainingActions = _combatComp.GetRemainingActions();
             if(remainingActions == 0)

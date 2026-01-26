@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8229932406928478048
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7821733099840861022}
+  m_Layer: 0
+  m_Name: Mouth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7821733099840861022
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8229932406928478048}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.023, z: 0.206}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9201785207311357238}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9203111290077450694
 GameObject:
   m_ObjectHideFlags: 0
@@ -1227,6 +1258,7 @@ Transform:
   - {fileID: 9200109453580840876}
   - {fileID: 9200074901579965938}
   - {fileID: 9199927524518114390}
+  - {fileID: 7821733099840861022}
   m_Father: {fileID: 9200191688074438566}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9204058708961176642
@@ -1884,6 +1916,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3023967112776785297, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
+      propertyPath: 'BoneTransforms.Array.data[1]'
+      value: 
+      objectReference: {fileID: 9199807656859543452}
+    - target: {fileID: 3023967112776785297, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
+      propertyPath: 'BoneTransforms.Array.data[2]'
+      value: 
+      objectReference: {fileID: 9201785207311357238}
+    - target: {fileID: 3023967112776785297, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
+      propertyPath: 'BoneTransforms.Array.data[3]'
+      value: 
+      objectReference: {fileID: 9201686629454946268}
+    - target: {fileID: 3023967112776785297, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
+      propertyPath: 'BoneTransforms.Array.data[4]'
+      value: 
+      objectReference: {fileID: 9201796893128420230}
     - target: {fileID: 6516443814222435008, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
       propertyPath: m_Controller
       value: 
@@ -1905,33 +1953,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1348656596365823864, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9199807656859543452}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7463397130467769696, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8523493166223439827}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
 --- !u!4 &1592467582172655112 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1348656596365823864, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
   m_PrefabInstance: {fileID: 337471812233765232}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &7151048765964934160 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7463397130467769696, guid: 91d5d2b2d098d1646af2800255e4bf3f, type: 3}
-  m_PrefabInstance: {fileID: 337471812233765232}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8523493166223439827
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7151048765964934160}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57bf06a4bd574064fa03ae96b9d92b4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PFGame.Character.BoneHierarchy
-  BoneTransforms:
-  - {fileID: 9201686629454946268}
-  - {fileID: 9201796893128420230}

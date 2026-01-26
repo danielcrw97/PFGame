@@ -66,13 +66,13 @@ namespace PFGame.Player
         {
             base.Process();
 
-            if(_hasInvalidTarget)
-            {
-                _currentFrameTargets.Clear();
+            if (IsExiting)
                 return;
-            }
 
-            Vector3 dirToTarget = (_currentTarget.Position - _source.transform.position).normalized;
+            GameSelectionManager selectionManager = GameManagerMap.GetManager<GameSelectionManager>();
+            Vector3 mouseProjectedOnPlane = selectionManager.GetMousePositionOnPlane(new Plane(Vector3.up, new Vector3(0.0f, _source.transform.position.y, 0.0f)));
+
+            Vector3 dirToTarget = (mouseProjectedOnPlane - _source.transform.position).normalized;
 
             GameCharacterManager characterManager = GameManagerMap.GetManager<GameCharacterManager>();
 
@@ -82,14 +82,55 @@ namespace PFGame.Player
             {
                 int actionRange = ActionHelpers.GetRangeForAction(_source, in actionData);
                 float worldRange = NavigationHelpers.ConvertPFDistanceToRangeDistance(actionRange);
-                characterManager.GetCharactersWithinCone(_source.transform.position, dirToTarget, worldRange, Mathf.PI / 4.0f, _targetBuffer);
+                characterManager.GetCharactersWithinCone(_source.transform.position, dirToTarget, worldRange, Mathf.PI / 4.0f, _targetBuffer, _source);
             }
 
             // TODO flip on/off hover highlights as required
+            foreach(var character in _targetBuffer)
+            {
+                bool alreadyExists = false;
+                foreach(var target in _currentFrameTargets)
+                {
+                    if(target.CharacterTarget == character)
+                    {
+                        alreadyExists = true;
+                        break;
+                    }
+                }
+
+                if(!alreadyExists)
+                {
+                    OnAddedCharacter(character);
+                }
+            }
+
+            foreach(var target in _currentFrameTargets)
+            {
+                if (!target.CharacterTarget)
+                    continue;
+
+                bool hasBeenRemoved = true;
+                foreach (var character in _targetBuffer)
+                {
+                    if(character == target.CharacterTarget)
+                    {
+                        hasBeenRemoved = false;
+                        break;
+                    }
+                }
+
+                if(hasBeenRemoved)
+                {
+                    OnRemovedCharacter(target.CharacterTarget);
+                }
+            }
 
             _currentFrameTargets.Clear();
 
-            _currentFrameTargets.Add(_currentTarget);
+            // Add the target representing the direction we are firing
+            PFTarget directionalTarget = new PFTarget(mouseProjectedOnPlane);
+            _currentFrameTargets.Add(directionalTarget);
+
             foreach (PFCharacter character in _targetBuffer)
             {
                 _currentFrameTargets.Add(new PFTarget(character));
@@ -97,34 +138,16 @@ namespace PFGame.Player
 
             _targetBuffer.Clear();
 
-            VisualiseSelectionVFX();
+            VisualiseSelectionVFX(directionalTarget.Position);
         }
 
         public override void OnExit()
         {
             base.OnExit();
 
+            CleanupCurrentFrameTargets();
+
             if(_indicator)
-            {
-                _indicator.Deactivate();
-            }
-        }
-
-        void VisualiseSelectionVFX()
-        {
-            if (!_indicator)
-                return;
-
-            // TODO show indicators
-            if(_currentTarget.IsValid)
-            {
-                if (!_indicator.gameObject.activeSelf)
-                    _indicator.Activate();
-
-                Vector3 dirToTarget = (_currentTarget.Position - _source.transform.position).normalized;
-                _indicator.transform.rotation = Quaternion.LookRotation(dirToTarget, Vector3.up);
-            }
-            else if(_indicator.gameObject.activeSelf)
             {
                 _indicator.Deactivate();
             }
@@ -147,6 +170,45 @@ namespace PFGame.Player
 
             SwitchToState(new PlayerWaitForActionState(_source));
             return;
+        }
+
+        void VisualiseSelectionVFX(Vector3 targetPos)
+        {
+            if (!_indicator)
+                return;
+
+            if (!_indicator.gameObject.activeSelf)
+                _indicator.Activate();
+
+            Vector3 dirToTarget = (targetPos - _source.transform.position).normalized;
+            _indicator.transform.rotation = Quaternion.LookRotation(dirToTarget, Vector3.up);
+        }
+
+        void CleanupCurrentFrameTargets()
+        {
+            foreach (var target in _currentFrameTargets)
+            {
+                if (target.CharacterTarget && target.CharacterTarget.HighlightController)
+                {
+                    target.CharacterTarget.HighlightController.DecrementHoverCount();
+                }
+            }
+        }
+
+        void OnAddedCharacter(PFCharacter character)
+        {
+            if(character.HighlightController)
+            {
+                character.HighlightController.IncrementHoverCount();
+            }
+        }
+
+        void OnRemovedCharacter(PFCharacter character)
+        {
+            if(character.HighlightController)
+            {
+                character.HighlightController.DecrementHoverCount();
+            }
         }
     }
 }

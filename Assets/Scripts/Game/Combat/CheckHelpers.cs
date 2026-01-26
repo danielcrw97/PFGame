@@ -12,10 +12,10 @@ namespace PFGame.Combat
 {
     public static class CheckHelpers
     {
-        public static sbyte CalculateCheckModifier(in PFCheck check, in PFActionContext context, in ActionData actionData, in CheckParams checkParams)
+        public static sbyte CalculateCheckModifier(PFCharacter targetCharacter, in PFCheck check, in PFActionContext context, in ActionData actionData, in CheckParams checkParams)
         {
             // TODO have all targets make check for say AOE spell
-            PFCharacter checkCharacter = check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.Source : context.MainTarget.CharacterTarget;
+            PFCharacter checkCharacter = check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.Source : targetCharacter;
             if (!checkCharacter)
             {
                 GameLogger.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null source");
@@ -28,9 +28,9 @@ namespace PFGame.Combat
             return CalculateResultWithModifiers(in check, profBonus, checkCharacter, in actionData, false, in checkParams);
         }
 
-        public static sbyte CalculateCheckDC(in PFCheck check, in PFActionContext context, in ActionData actionData, in CheckParams checkParams)
+        public static sbyte CalculateCheckDC(PFCharacter targetCharacter, in PFCheck check, in PFActionContext context, in ActionData actionData, in CheckParams checkParams)
         {
-            PFCharacter dcCharacter = check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? context.MainTarget.CharacterTarget : context.Source;
+            PFCharacter dcCharacter = check.CharacterToPerformCheck == ContextualCharacterEnum.Source ? targetCharacter : context.Source;
             if (!dcCharacter)
             {
                 GameLogger.LogWarning("PFCheckMaker::CalculateCheckModifier - Attempting check with null target");
