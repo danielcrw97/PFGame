@@ -12,9 +12,18 @@ using UnityEngine;
 
 namespace PFGame.Status
 {
+    [Flags]
+    public enum StatusInstanceFlags : byte
+    {
+        None = 0,
+        Forced = 1 << 0,
+    }
+
     public struct Status
     {
         public Guid StatusGuid;
+        public ulong StatusInstanceID;
+        public StatusInstanceFlags InstanceFlags;
         public PFDuration Duration;
         public PFCharacter Source;
         public byte StatusRank;
@@ -23,12 +32,14 @@ namespace PFGame.Status
     public class PFStatusComponent : MonoBehaviour
     {
         List<Status> _statuses = new List<Status>(8);
-        HashSet<Guid> _existingStatuses = new HashSet<Guid>(8);
+
+        Dictionary<Guid, byte> _statusCount = new Dictionary<Guid, byte>(8);
 
         PFCharacter _character;
         PFCombatComponent _combatComponent;
 
         static List<Guid> _statusesToRemove = new List<Guid>();
+        static ulong STATUS_ID_COUNTER = 0;
 
         void Awake()
         {
@@ -65,79 +76,70 @@ namespace PFGame.Status
 
         public void RemoveStatus(Guid statusGuid)
         {
-            if (!_existingStatuses.Contains(statusGuid))
+            if (!_statusCount.ContainsKey(statusGuid))
                 return;
 
-            int removeIndex = -1;
             for(int i = 0; i < _statuses.Count; ++i)
             {
                 Status status = _statuses[i];
 
-                if(status.StatusGuid == statusGuid)
+                // Ignore forced statuses - they must be removed by whatever system manages them
+                if(status.StatusGuid == statusGuid && !status.InstanceFlags.HasFlag(StatusInstanceFlags.Forced))
                 {
-                    removeIndex = i;
-                    break;
+                    RemoveStatusAtIndex(i, statusGuid);
+                    --i;
                 }
-            }
-
-            if(removeIndex >= 0)
-            {
-                RemoveStatusAtIndex(removeIndex, statusGuid);
             }
         }
 
-        public void AddStatus(Guid statusGuid, PFCharacter source, PFDuration duration, byte rank = 1)
+        public void RemoveStatusByInstanceID(ulong instanceID)
+        {
+            for(int i = 0; i < _statuses.Count; ++i)
+            {
+                Status status = _statuses[i];
+
+                if(status.StatusInstanceID == instanceID)
+                {
+                    RemoveStatusAtIndex(i, status.StatusGuid);
+                }
+            }
+        }
+
+        public ulong AddStatus(Guid statusGuid, PFCharacter source, PFDuration duration, byte rank = 1)
         {
             ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out bool success);
             if (!success)
             {
                 GameLogger.LogWarning(string.Format("Found no status with GUID {0}", statusGuid.ToString()));
-                return;
+                return 0;
             }
 
-            int existingStatusIndex = -1;
-            if(_existingStatuses.Contains(statusGuid))
+            // TODO dcrowe - Sometimes we might want to not add a second version of the status
+            // Need to figure out occassions when we don't if we ever do - as we might need to keep track of seperate durations/forced statuses
+
+            STATUS_ID_COUNTER = (STATUS_ID_COUNTER + 1) == 0 ? 1 : STATUS_ID_COUNTER + 1;
+            ulong statusInstanceID = STATUS_ID_COUNTER;
+
+            _statuses.Add(new Status
             {
-                for (int i = 0; i < _statuses.Count; ++i)
-                {
-                    Status status = _statuses[i];
-                    if (status.StatusGuid == statusGuid)
-                    {
-                        existingStatusIndex = i;
-                    }
-                }
-            }
+                StatusGuid = statusGuid,
+                StatusInstanceID = statusInstanceID,
+                Duration = duration,
+                Source = source,
+                StatusRank = rank
+            });
 
-            if(existingStatusIndex != -1)
+            if(_statusCount.ContainsKey(statusGuid))
             {
-                // TODO right now just up the rank of the status if needed
-                Status existingStatus = _statuses[existingStatusIndex];
-                existingStatus.StatusRank = (byte)Mathf.Max(existingStatus.StatusRank, rank);
-                
-
-                // TODO Compare duration - might need to think about the logic here 
-                if((duration.DurationType > existingStatus.Duration.DurationType) || 
-                    (duration.DurationType == existingStatus.Duration.DurationType && duration.NumOfType > existingStatus.Duration.NumOfType))
-                {
-                    existingStatus.Duration = duration;
-                }
-
-                _statuses[existingStatusIndex] = existingStatus;
+                _statusCount[statusGuid] = (byte)(_statusCount[statusGuid] + 1);
             }
             else
             {
-                _statuses.Add(new Status
-                {
-                    StatusGuid = statusGuid,
-                    Duration = duration,
-                    Source = source,
-                    StatusRank = rank
-                });
-
-                _existingStatuses.Add(statusGuid);
+                _statusCount.Add(statusGuid, 1);
             }
 
             TrySpawnStatusText(in statusData, rank);
+            return statusInstanceID;
         }
 
         public void AddStatusModifiers(ref ModifierBlock modifierBlock, ModifierValidityFlags modifierValidityFLags)
@@ -212,7 +214,19 @@ namespace PFGame.Status
         void RemoveStatusAtIndex(int removeIndex, Guid statusGuid)
         {
             _statuses.RemoveAt(removeIndex);
-            _existingStatuses.Remove(statusGuid);
+
+            if(_statusCount.ContainsKey(statusGuid))
+            {
+                byte currentCount = _statusCount[statusGuid];
+                if(currentCount == 1)
+                {
+                    _statusCount.Remove(statusGuid);
+                }
+                else
+                {
+                    _statusCount[statusGuid] = (byte)(currentCount - 1);
+                }
+            }
         }
 
         void RemoveMarkedStatuses()
