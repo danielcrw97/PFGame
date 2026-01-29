@@ -17,6 +17,11 @@ namespace PFGame.Combat
             return encounterManager.IsInEncounter(character);
         }
 
+        public static bool IsCharacterOffGuardToSource(PFCharacter character, PFCharacter target)
+        {
+            return false;
+        }
+
         public static PFModifier GetModifierForMAP(MAPLevel mapLevel, bool isAgile)
         {
             sbyte mapAmount = (sbyte)(mapLevel == MAPLevel.None ? 0 :

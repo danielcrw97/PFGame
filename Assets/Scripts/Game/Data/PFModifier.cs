@@ -40,6 +40,7 @@ namespace PFGame
         public sbyte ModifierAmount;
         public ModifierType ModifierType;
         public ModifierValidityFlags ValidityFlags;
+        public PFCondition Condition;
 
         public static void AddValidityFlagsFromActionTraits(ActionTraits _actionTraits, ref ModifierValidityFlags validityFlags)
         {

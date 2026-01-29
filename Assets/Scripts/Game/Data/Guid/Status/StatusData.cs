@@ -1,3 +1,5 @@
+using PFGame.Passive;
+using PFGame.Status;
 using System;
 using System.Collections.Generic;
 using UnityEngine.Localization;
@@ -20,7 +22,7 @@ namespace PFGame.Data
         public LocalizedString Name;
         public StatusFlags Flags;
         public PFModifier[] Modifiers;
-        public Guid[] AddedActions;
+        public PFPassive[] PassiveEffects; 
         public GuidObjectRef<ActionSO> ActionImmunity;
     }
 }
