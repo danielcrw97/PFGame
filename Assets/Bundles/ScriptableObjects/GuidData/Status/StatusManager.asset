@@ -22,7 +22,9 @@ MonoBehaviour:
     PrefabModifications: []
     SerializationNodes: []
   SerializableObjects:
+  - {fileID: 11400000, guid: 09f55dc29ca3eb1429441d496d885534, type: 2}
   - {fileID: 11400000, guid: 4e59cc23c9e80394e942a0c5c7180e5b, type: 2}
   - {fileID: 11400000, guid: 2021e386e6ae5404d9cdca9bb25a8944, type: 2}
+  - {fileID: 11400000, guid: 1d044462615dc6e42b2a5296deabd9e8, type: 2}
   - {fileID: 11400000, guid: 1c52767a49eef6541899f9aa70521954, type: 2}
   - {fileID: 11400000, guid: c20aad163d5fb2540863db90a61aa3b8, type: 2}

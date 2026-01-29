@@ -76,6 +76,7 @@ namespace PFGame.AI
 
             PFProficiency weaponProficiency = PFProficiency.SimpleWeapons;
             WeaponTraits weaponTraits = WeaponTraits.None;
+            WeaponType weaponType = WeaponType.Melee;
             if (sourceChar is PFHero)
             {
                 if (sourceChar.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
@@ -87,6 +88,7 @@ namespace PFGame.AI
                         AddDamageEffectsForRoll(weaponData.BaseDamage);
                         weaponProficiency = WeaponHelpers.GetProficiencyForWeapon(weaponData);
                         weaponTraits = weaponData.WeaponTraits;
+                        weaponType = weaponData.WeaponType;
                     }
                 }
                 else
@@ -125,6 +127,7 @@ namespace PFGame.AI
 
             _checkMaker = new PFCheckMaker(hitCheck, in effectBlock, new CheckParams
             {
+                WeaponType = weaponType,
                 WeaponTraits = weaponTraits,
                 ForceProfModifier = !sourceChar.IsHero(),
                 ForcedProfModifier = _params.AttackBonus

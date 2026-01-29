@@ -401,7 +401,11 @@ namespace PFGame.Character
 
         void OnFinishedAction()
         {
-            CalculateReachableNodes();
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            if(_snappedToGrid && encounterManager.GetActiveCharacter() == _characterComp)
+            {
+                CalculateReachableNodes();
+            }
         }
 
         void OnCalculatedReachableNodes(Pathfinding.Path path)

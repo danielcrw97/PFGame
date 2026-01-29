@@ -83,12 +83,18 @@ MonoBehaviour:
       Entry: 3
       Data: 6
     - Name: Modifiers
+      Entry: 6
+      Data: 
+    - Name: PassiveEffects
       Entry: 7
-      Data: 2|PFGame.PFModifier[], Assembly-CSharp
+      Data: 2|PFGame.Passive.PFPassive[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
+      Entry: 7
+      Data: 3|PFGame.Passive.PFPassiveModifier, Assembly-CSharp
+    - Name: Modifier
       Entry: 7
       Data: PFGame.PFModifier, Assembly-CSharp
     - Name: ModifierAmount
@@ -100,6 +106,15 @@ MonoBehaviour:
     - Name: ValidityFlags
       Entry: 3
       Data: 4294967295
+    - Name: Condition
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: OnApplyEffects
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -108,9 +123,6 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 8
-      Data: 
-    - Name: AddedActions
-      Entry: 6
       Data: 
     - Name: ActionImmunity
       Entry: 7

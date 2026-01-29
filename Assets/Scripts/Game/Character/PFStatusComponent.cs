@@ -3,6 +3,7 @@ using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
 using PFGame.Debug;
+using PFGame.Passive;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,7 +39,6 @@ namespace PFGame.Status
         PFCharacter _character;
         PFCombatComponent _combatComponent;
 
-        static List<Guid> _statusesToRemove = new List<Guid>();
         static ulong STATUS_ID_COUNTER = 0;
 
         void Awake()
@@ -73,38 +73,6 @@ namespace PFGame.Status
 
             return false;
         }
-
-        public void RemoveStatus(Guid statusGuid)
-        {
-            if (!_statusCount.ContainsKey(statusGuid))
-                return;
-
-            for(int i = 0; i < _statuses.Count; ++i)
-            {
-                Status status = _statuses[i];
-
-                // Ignore forced statuses - they must be removed by whatever system manages them
-                if(status.StatusGuid == statusGuid && !status.InstanceFlags.HasFlag(StatusInstanceFlags.Forced))
-                {
-                    RemoveStatusAtIndex(i, statusGuid);
-                    --i;
-                }
-            }
-        }
-
-        public void RemoveStatusByInstanceID(ulong instanceID)
-        {
-            for(int i = 0; i < _statuses.Count; ++i)
-            {
-                Status status = _statuses[i];
-
-                if(status.StatusInstanceID == instanceID)
-                {
-                    RemoveStatusAtIndex(i, status.StatusGuid);
-                }
-            }
-        }
-
         public ulong AddStatus(Guid statusGuid, PFCharacter source, PFDuration duration, byte rank = 1)
         {
             ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out bool success);
@@ -129,12 +97,21 @@ namespace PFGame.Status
                 StatusRank = rank
             });
 
-            if(_statusCount.ContainsKey(statusGuid))
+            if (_statusCount.ContainsKey(statusGuid))
             {
                 _statusCount[statusGuid] = (byte)(_statusCount[statusGuid] + 1);
             }
             else
             {
+                // Add passives
+                if (statusData.PassiveEffects != null)
+                {
+                    foreach (PFPassive passive in statusData.PassiveEffects)
+                    {
+                        _character.PassiveComponent.AddPassive(passive, statusData.Name);
+                    }
+                }
+
                 _statusCount.Add(statusGuid, 1);
             }
 
@@ -142,28 +119,40 @@ namespace PFGame.Status
             return statusInstanceID;
         }
 
-        public void AddStatusModifiers(ref ModifierBlock modifierBlock, ModifierValidityFlags modifierValidityFLags)
+        public void RemoveStatus(Guid statusGuid)
         {
-            foreach (Status status in _statuses)
+            if (!_statusCount.ContainsKey(statusGuid))
+                return;
+
+            for(int i = 0; i < _statuses.Count; ++i)
             {
-                ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(status.StatusGuid, out bool success);
-                if (!success)
-                    continue;
+                Status status = _statuses[i];
 
-                if (statusData.Modifiers == null)
-                    continue;
-
-                foreach(PFModifier modifier in statusData.Modifiers)
+                // Ignore forced statuses - they must be removed by whatever system manages them (e.g. passives)
+                if(status.StatusGuid == statusGuid && !status.InstanceFlags.HasFlag(StatusInstanceFlags.Forced))
                 {
-                    if(modifierBlock.TryAddModifierToBlock(modifier, statusData.Name, modifierValidityFLags))
-                    {
-                        if (statusData.Flags.HasFlag(StatusFlags.RemoveOnModifierApplied))
-                            _statusesToRemove.Add(status.StatusGuid);
-                    }
+                    RemoveStatusAtIndex(i, statusGuid);
+                    --i;
                 }
             }
+        }
 
-            RemoveMarkedStatuses();
+        public void RemoveStatusByInstanceID(ulong instanceID)
+        {
+            for(int i = 0; i < _statuses.Count; ++i)
+            {
+                Status status = _statuses[i];
+
+                if(status.StatusInstanceID == instanceID)
+                {
+                    RemoveStatusAtIndex(i, status.StatusGuid);
+                }
+            }
+        }
+
+        public bool HasStatus(Guid statusID)
+        {
+            return _statusCount.ContainsKey(statusID);
         }
 
         void OnTurnEnded()
@@ -221,24 +210,23 @@ namespace PFGame.Status
                 if(currentCount == 1)
                 {
                     _statusCount.Remove(statusGuid);
+
+                    ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.GetGuidObject(statusGuid);
+
+                    // Now the status is gone, remove all passives it added
+                    if(statusData.PassiveEffects != null)
+                    {
+                        foreach(PFPassive passive in statusData.PassiveEffects)
+                        {
+                            _character.PassiveComponent.RemovePassive(passive);
+                        }
+                    }
                 }
                 else
                 {
                     _statusCount[statusGuid] = (byte)(currentCount - 1);
                 }
             }
-        }
-
-        void RemoveMarkedStatuses()
-        {
-            // TODO dcrowe - Maybe need to remove the O^2 complexity here?
-            // Though in practice we probably won't have more than one or two statues to remove at most
-            foreach(Guid guid in _statusesToRemove)
-            {
-                RemoveStatus(guid);
-            }
-
-            _statusesToRemove.Clear();
         }
 
         void TrySpawnStatusText(in StatusData statusData, byte rank)

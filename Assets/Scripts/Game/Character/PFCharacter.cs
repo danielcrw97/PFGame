@@ -3,6 +3,7 @@ using PFGame.Animation;
 using PFGame.Combat;
 using PFGame.Data;
 using PFGame.Health;
+using PFGame.Passive;
 using PFGame.Spell;
 using PFGame.Status;
 using PFGame.VFX;
@@ -74,6 +75,9 @@ namespace PFGame.Character
         [SerializeField, HideInPlayMode]
         PFStatusComponent _statusComponent;
 
+        [SerializeField, HideInPlayMode]
+        PFPassiveComponent _passiveComponent;
+
         public PFCombatComponent CombatComponent { get { return _combatComponent; }}
         public NavigationComponent NavigationComponent { get { return _navigationComponent; }}
         public PFTaskComponent TaskComponent { get {return _taskComponent; }}
@@ -89,6 +93,8 @@ namespace PFGame.Character
         public PFStatusComponent StatusComponent {  get { return _statusComponent; } }
 
         public CapsuleCollider CapsuleCollider {  get { return _capsuleCollider; } }
+
+        public PFPassiveComponent PassiveComponent { get { return _passiveComponent; } }
 
         bool _isHero;
 
@@ -191,7 +197,8 @@ namespace PFGame.Character
 
             ModifierBlock speedModifierBlock = new ModifierBlock();
             ModifierValidityFlags validityFlags = ModifierValidityFlags.Speed;
-            _statusComponent.AddStatusModifiers(ref speedModifierBlock, validityFlags);
+
+            _passiveComponent.AddPassiveModifiers(ref speedModifierBlock, validityFlags, false);
 
             sbyte finalSpeed = speedModifierBlock.GetResultFromModifiers(_characterData.Speed);
             return (sbyte)Mathf.Clamp(finalSpeed, minSpeed, maxSpeed);
@@ -202,7 +209,8 @@ namespace PFGame.Character
             // TODO dcrowe - Take into account item bonuses from equipment
             ModifierBlock acModifierBlock = new ModifierBlock();
             ModifierValidityFlags validityFlags = ModifierValidityFlags.AC;
-            _statusComponent.AddStatusModifiers(ref acModifierBlock, validityFlags);
+
+            _passiveComponent.AddPassiveModifiers(ref acModifierBlock, validityFlags);
 
             sbyte finalAC = acModifierBlock.GetResultFromModifiers(_characterData.ArmorClass);
             return _characterData.ArmorClass;
@@ -261,6 +269,7 @@ namespace PFGame.Character
             TryGetComponent<CapsuleCollider>(out _capsuleCollider);
             TryGetComponent<HealthComponent>(out _healthComponent);
             TryGetComponent<PFStatusComponent>(out _statusComponent);
+            TryGetComponent<PFPassiveComponent>(out _passiveComponent);
         }
     }
 }

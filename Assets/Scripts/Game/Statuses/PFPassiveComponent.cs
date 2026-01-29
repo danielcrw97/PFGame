@@ -1,4 +1,5 @@
 ﻿
+using PFGame.Character;
 using PFGame.Data;
 using PFGame.Debug;
 using System.Collections.Generic;
@@ -15,9 +16,15 @@ namespace PFGame.Passive
 
     public class PFPassiveComponent : MonoBehaviour
     {
-        Dictionary<PassiveType, List<PassiveInstance>> _passives;
+        PFCharacter _character;
+        Dictionary<PassiveType, List<PassiveInstance>> _passives = new Dictionary<PassiveType, List<PassiveInstance>>();
 
         static List<PFEffect> _effectPool = new List<PFEffect>();
+
+        void Awake()
+        {
+            _character = GetComponent<PFCharacter>();
+        }
 
         public void AddPassive(PFPassive passive, LocalizedString sourceName)
         {
@@ -38,6 +45,8 @@ namespace PFGame.Passive
 
                 _passives.Add(passive.GetPassiveType(), passiveList);
             }
+
+            passive.OnApply();
         }
 
         public void RemovePassive(PFPassive passive)
@@ -53,9 +62,11 @@ namespace PFGame.Passive
                     break;
                 }
             }
+
+            passive.OnRemove();
         }
 
-        public void AddPassiveModifiers(ref ModifierBlock modifierBlock, ModifierValidityFlags modifierValidityFLags)
+        public void AddPassiveModifiers(ref ModifierBlock modifierBlock, ModifierValidityFlags modifierValidityFLags, bool isPreview = false)
         {
             if (!_passives.TryGetValue(PassiveType.Modifier, out List<PassiveInstance> modifierPassives))
                 return;
@@ -72,14 +83,34 @@ namespace PFGame.Passive
                 PFPassiveModifier modifierPassive = (PFPassiveModifier)passive;
                 if (modifierBlock.TryAddModifierToBlock(modifierPassive.Modifier, passiveInstance.SourceName, modifierValidityFLags))
                 {
+                    // Run any modifier application effects after we finish iterating over our passive modifiers
+                    // This is because effects can remove passives (e.g. remove statuses)
                     if(modifierPassive.OnApplyEffects != null)
                     {
-                        for(int i = 0; i < modifierPassive.OnApplyEffects.Length; ++i)
+                        foreach(PFEffect effect in modifierPassive.OnApplyEffects)
                         {
-
+                            _effectPool.Add(effect);
                         }
                     }
                 }
+            }
+
+            if(!isPreview && _effectPool.Count > 0)
+            {
+                // TODO - Might need more data here
+                EffectContext effectContext = new EffectContext
+                {
+                    Source = _character,
+                    Target = new PFTarget(_character)
+                };
+
+                for (int i = 0; i < _effectPool.Count; ++i)
+                {
+                    PFEffect applyEffect = _effectPool[i];
+                    applyEffect.ApplyEffect(ref effectContext);
+                }
+
+                _effectPool.Clear();
             }
         }
     }

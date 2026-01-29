@@ -252,4 +252,26 @@ namespace PFGame.Data
             return true;
         }
     }
+
+    public class PFEffectRemoveStatus : PFEffect
+    {
+        public GuidObjectRef<StatusSO> StatusGuid;
+
+        public override void ApplyEffect(ref EffectContext context)
+        {
+            if (StatusGuid.GetGuid() == Guid.Empty)
+                return;
+
+            PFCharacter character = GetEffectCharacter(ref context);
+            if (!character || !character.TryGetComponent<PFStatusComponent>(out PFStatusComponent targetStatusComp))
+                return;
+
+            targetStatusComp.RemoveStatus(StatusGuid.GetGuid());
+        }
+
+        public override bool TriggersResultFeedback()
+        {
+            return true;
+        }
+    }
 }

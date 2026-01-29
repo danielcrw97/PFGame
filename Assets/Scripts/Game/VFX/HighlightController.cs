@@ -97,22 +97,29 @@ namespace PFGame.VFX
 
         public void OnHoverStart()
         {
-            _hoverRefCount++;
+            IncrementHoverCount();
         }
 
         public void OnHoverEnd()
         {
-            _hoverRefCount--;
+            DecrementHoverCount();
         }
 
         public void IncrementHoverCount()
         {
             _hoverRefCount++;
+
+            _hoverHighlightEffect.highlighted = true;
         }
 
         public void DecrementHoverCount()
         {
-            _hoverRefCount--;
+            _hoverRefCount = Mathf.Max(_hoverRefCount - 1, 0);
+
+            if(_hoverRefCount == 0)
+            {
+                _hoverHighlightEffect.highlighted = false;
+            }
         }
 
         public void TriggerDestinationHighlight(Vector3 destinationPos)

@@ -12,7 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2b42232be31ef244a2f9a88c6623eed, type: 3}
   m_Name: GlobalPhysicsData
   m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes: []
   Name: GlobalPhysics
+  CharacterLayer:
+    serializedVersion: 2
+    m_Bits: 64
   NavigationLayers:
     serializedVersion: 2
     m_Bits: 384

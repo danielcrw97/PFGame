@@ -55,10 +55,13 @@ namespace PFGame.Combat
             sbyte checkModifier = 0;
             sbyte dcModifier = 0;
             bool flipChance = false;
-            if(ActionHasWeaponAttack(actionData, out PFBehaviourPerformWeaponAttack weaponBehaviour))
+
+            CheckParams checkParams = new CheckParams();
+            checkParams.IsPreview = true;
+
+            if (ActionHasWeaponAttack(actionData, out PFBehaviourPerformWeaponAttack weaponBehaviour))
             {
                 PFProficiency weaponProficiency = PFProficiency.MartialWeapons;
-                CheckParams checkParams = new CheckParams();
                 if (source.IsHero())
                 {
                     if (source.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
@@ -70,6 +73,7 @@ namespace PFGame.Combat
                         {
                             weaponProficiency = WeaponHelpers.GetProficiencyForWeapon(weaponData);
                             checkParams.WeaponTraits = weaponData.WeaponTraits;
+                            checkParams.WeaponType = weaponData.WeaponType;
                         }
                         else
                         {
@@ -106,8 +110,6 @@ namespace PFGame.Combat
 
                 if (actionCheck.CheckProficiency == PFProficiency.None)
                     return 1.0f;
-
-                CheckParams checkParams = new CheckParams();
 
                 checkModifier = CheckHelpers.CalculateCheckModifier(target, in actionCheck, in context, in actionData, in checkParams);
                 dcModifier = CheckHelpers.CalculateCheckDC(target, in actionCheck, in context, in actionData, in checkParams);

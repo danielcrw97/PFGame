@@ -122,6 +122,8 @@ namespace PFGame.Combat
 
             _participants.Remove(participant.GetInstanceID());
 
+            participant.CombatComponent.OnRemovedFromEncounter();
+
             if(CheckEncounterCanEnd())
             {
                 EndEncounter();
@@ -160,6 +162,13 @@ namespace PFGame.Combat
             if (_participants.Count == 0)
                 return;
 
+            if(CheckEncounterCanEnd())
+            {
+                _participants.Clear();
+                _orderedParticipants.Clear();
+                return;
+            }
+
             _activeEncounter = true;
             _activeParticipantIndex = 0;
 
@@ -192,6 +201,11 @@ namespace PFGame.Combat
 
         public void EndEncounter()
         {
+            foreach(EncounterParticipant participant in _orderedParticipants)
+            {
+                participant.Character.CombatComponent.OnRemovedFromEncounter();
+            }
+
             GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
             gridVisualsManager.ClearMovableAreaVisuals();
             gridVisualsManager.ClearMoveTarget();

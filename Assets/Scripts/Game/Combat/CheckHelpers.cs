@@ -7,6 +7,7 @@ using Sirenix.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using UnityEditor.Timeline.Actions;
 
 namespace PFGame.Combat
 {
@@ -25,7 +26,7 @@ namespace PFGame.Combat
             PFAttribute forcedAttribute = CalculateForcedAttribute(checkCharacter, in checkParams);
             sbyte profBonus = checkParams.ForceProfModifier ? checkParams.ForcedProfModifier : checkCharacter.CalculateProficiencyBonus(check.CheckProficiency, forcedAttribute);
 
-            return CalculateResultWithModifiers(in check, profBonus, checkCharacter, in actionData, false, in checkParams);
+            return CalculateResultWithModifiers(in check, profBonus, checkCharacter, in actionData, false, in checkParams, in context);
         }
 
         public static sbyte CalculateCheckDC(PFCharacter targetCharacter, in PFCheck check, in PFActionContext context, in ActionData actionData, in CheckParams checkParams)
@@ -39,10 +40,10 @@ namespace PFGame.Combat
 
             sbyte checkDC = dcCharacter.CalculateProficiencyDC(check.DCProficiency);
 
-            return CalculateResultWithModifiers(in check, checkDC, dcCharacter, in actionData, true, in checkParams);
+            return CalculateResultWithModifiers(in check, checkDC, dcCharacter, in actionData, true, in checkParams, in context);
         }
 
-        public static sbyte CalculateResultWithModifiers(in PFCheck check, sbyte checkValue, PFCharacter checkCharacter, in ActionData actionData, bool isDC, in CheckParams checkParams)
+        public static sbyte CalculateResultWithModifiers(in PFCheck check, sbyte checkValue, PFCharacter checkCharacter, in ActionData actionData, bool isDC, in CheckParams checkParams, in PFActionContext context)
         {
             ModifierValidityFlags validityFlags = isDC ? ModifierValidityFlags.DC : ModifierValidityFlags.Check;
             PFModifier.AddValidityFlagsFromProficiency(isDC ? check.DCProficiency : check.CheckProficiency, ref validityFlags);
@@ -58,7 +59,14 @@ namespace PFGame.Combat
             ModifierBlock checkModifierBlock = new ModifierBlock();
 
             // Statuses
-            checkCharacter.StatusComponent.AddStatusModifiers(ref checkModifierBlock, validityFlags);
+            checkCharacter.PassiveComponent.AddPassiveModifiers(ref checkModifierBlock, validityFlags, checkParams.IsPreview);
+
+            // Off-Guard/Flanking
+            bool isMeleeAttack = actionData.Traits.HasFlag(ActionTraits.Strike) && checkParams.WeaponType == Weapon.WeaponType.Melee;
+            if(isDC && validityFlags.HasFlag(ModifierValidityFlags.AC) && CombatHelpers.IsTargetOffGuardToSource(context.Source, checkCharacter, isMeleeAttack))
+            {
+                CombatHelpers.AddOffGuardModifiers(ref checkModifierBlock, validityFlags);
+            }
 
             // MAP
             if(actionData.Traits.HasFlag(ActionTraits.Attack) && !isDC)

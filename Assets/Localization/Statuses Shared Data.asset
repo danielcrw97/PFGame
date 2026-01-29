@@ -23,6 +23,10 @@ MonoBehaviour:
     m_Key: Guidance
     m_Metadata:
       m_Items: []
+  - m_Id: 17740398272176128
+    m_Key: Off_Guard
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

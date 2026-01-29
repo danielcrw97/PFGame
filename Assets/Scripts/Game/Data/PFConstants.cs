@@ -9,5 +9,18 @@ namespace PFGame.Data
     public static class PFConstants
     {
         public static readonly Guid s_StrideGuid = new Guid("a3047d1e-45b9-4e41-9b0a-cc7789ae18a9");
+
+        // Navigation
+        public static readonly float s_GridNodeSize = 1.333f;
+
+        // Combat
+        public static PFModifier s_OffGuardModifier = new PFModifier
+        {
+            ModifierAmount = -2,
+            ModifierType = ModifierType.Circumstance,
+            ValidityFlags = ModifierValidityFlags.AC
+        };
+
+        public static Guid s_OffGuardGuid = new Guid("da54b51d-51e5-461a-a57e-88bc5f8dcc4d");
     }
 }

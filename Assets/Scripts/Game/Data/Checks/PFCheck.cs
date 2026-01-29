@@ -3,6 +3,7 @@ using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Debug;
 using PFGame.Dice;
+using PFGame.Weapon;
 using System;
 using System.Collections.Generic;
 using System.Net;
@@ -32,9 +33,11 @@ namespace PFGame.Data
 
     public struct CheckParams
     {
+        public WeaponType WeaponType;
         public WeaponTraits WeaponTraits;
         public sbyte ForcedProfModifier;
         public bool ForceProfModifier;
+        public bool IsPreview;
     }
 
     public struct PFCheckMaker
