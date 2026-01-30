@@ -27,7 +27,7 @@ namespace PFGame.Player
             List<BaseTask> currentTasks = _taskComponent.GetTasks();
             foreach(BaseTask task in currentTasks)
             {
-                if(task.GetTaskType() == PFTaskType.PerformAction)
+                if(task.GetTaskType() == PFTaskType.PerformAction || task.GetTaskType() == PFTaskType.PerformMultiAction)
                 {
                     performingAction = true;
                     break;
