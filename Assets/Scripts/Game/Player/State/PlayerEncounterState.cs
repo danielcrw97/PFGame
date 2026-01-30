@@ -19,9 +19,12 @@ namespace PFGame.Player
         LayerMask _navigatableLayer;
 
         Pathfinding.Path _currentPath;
+        Pathfinding.Path _currentPathToTarget;
+
         Pathfinding.GraphNode _currentHighlightedNode;
 
         PFCharacter _activeCharacter = null;
+        PFCharacter _targetCharacter = null;
 
         public static readonly Guid s_StrideGuid = new Guid("a3047d1e-45b9-4e41-9b0a-cc7789ae18a9");
 
@@ -39,6 +42,10 @@ namespace PFGame.Player
             base.OnExit();
 
             ClearCurrentPath();
+            ClearTargetCharacter();
+
+            GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
+            gridVisualsManager.ClearMoveTarget();
         }
 
         public override void Process()
@@ -83,10 +90,26 @@ namespace PFGame.Player
             if(selectionHit.collider)
             {
                 ProcessActiveCharacterMovement(activeCharacter, taskComponent, selectionHit);
+                ProcessActiveCharacterTarget(activeCharacter, selectionHit);
             }
             else
             {
                 ClearCurrentPath();
+                ClearTargetCharacter();
+            }
+
+            GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
+            if(_currentHighlightedNode != null)
+            {
+                gridVisualsManager.SetMoveTargetNode(_currentHighlightedNode);
+            }
+            else if(_currentPathToTarget != null)
+            {
+                gridVisualsManager.SetMoveTargetNode(_currentPathToTarget.path[_currentPathToTarget.path.Count - 1]);
+            }
+            else
+            {
+                gridVisualsManager.ClearMoveTarget();
             }
         }
 
@@ -177,6 +200,35 @@ namespace PFGame.Player
             }
         }
 
+        void ProcessActiveCharacterTarget(PFCharacter activeCharacter, RaycastHit selectionHit)
+        {
+            if(_currentPath != null)
+            {
+                ClearTargetCharacter();
+                return;
+            }
+
+            if(!selectionHit.collider.gameObject.TryGetComponent<PFCharacter>(out PFCharacter targetCharacer))
+            {
+                ClearTargetCharacter();
+                return;
+            }
+
+            if(activeCharacter.RelationshipComponent.GetRelationshipToCharacter(targetCharacer) != Relationship.Enemy)
+            {
+                ClearTargetCharacter();
+                return;
+            }
+
+            if(targetCharacer != _targetCharacter)
+            {
+                if (_currentPathToTarget != null)
+                    _currentPathToTarget.Release(this);
+
+
+            }
+        }
+
         void ClearCurrentPath()
         {
             if(_currentPath != null)
@@ -187,6 +239,15 @@ namespace PFGame.Player
 
             GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
             gridVisualsManager.ClearMoveTarget();
+        }
+
+        void ClearTargetCharacter()
+        {
+            if(_currentPathToTarget != null)
+                _currentPathToTarget.Release(this);
+
+            _currentPathToTarget = null;
+            _targetCharacter = null;
         }
 
         bool TryGetDestinationForNavigationHit(Pathfinding.NNInfo nearestNode, out Vector3 position)
