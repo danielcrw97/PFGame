@@ -180,7 +180,8 @@ namespace PFGame.AI
                     continue;
 
                 // Check if we can actually use this action on the target - ignoring the range as we will check if we can move into range
-                if (!ActionHelpers.IsCharacterValidTargetForNPCDecisionAction(_source, encounterParticipant.Character, action, in actionData, ActionHelperFlags.IgnoreRange))
+                ActionHelperFlags helperFlags = ActionHelperFlags.IgnoreRange | ActionHelperFlags.IgnoreLoS;
+                if (!ActionHelpers.IsCharacterValidTargetForNPCDecisionAction(_source, encounterParticipant.Character, action, in actionData, helperFlags))
                     continue;
 
                 _actionTargets.Add(new PFTarget(encounterParticipant.Character));

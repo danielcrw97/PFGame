@@ -77,7 +77,7 @@ namespace PFGame.AI
                         "DyingTask::Process - Dying task is active but the dying status is not present!");
                 }
 
-                DC += (dyingRank - 1);
+                DC += dyingRank;
 
 
                 FlatCheckMaker checkMaker = new FlatCheckMaker(DC);

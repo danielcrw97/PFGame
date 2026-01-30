@@ -88,6 +88,11 @@ namespace PFGame.UI.Controller
                     StartMultiTargetSelect(action, in actionData);
                     break;
 
+                case SelectionType.Cone:
+                case SelectionType.Line:
+                    StartDirectionalTargetSelect(action, in actionData);
+                    break;
+
                 default:
                     break;
             }
@@ -118,6 +123,21 @@ namespace PFGame.UI.Controller
 
             PlayerSelectMultiTargetState multiSelectState = new PlayerSelectMultiTargetState(selectTargetParams);
             playerManager.SetPlayerState(multiSelectState);
+        }
+
+        void StartDirectionalTargetSelect(CharacterAction action, in ActionData actionData)
+        {
+            SelectDirectionParams selectDirectionParams = new SelectDirectionParams
+            {
+                Source = _currentHero,
+                CharacterAction = action,
+                SelectionType = actionData.SelectionType
+            };
+
+            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
+
+            PlayerSelectDirectionState selectDirectionState = new PlayerSelectDirectionState(selectDirectionParams);
+            playerManager.SetPlayerState(selectDirectionState);
         }
     }
 }

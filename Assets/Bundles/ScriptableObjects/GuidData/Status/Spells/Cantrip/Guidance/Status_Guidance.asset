@@ -83,12 +83,18 @@ MonoBehaviour:
       Entry: 3
       Data: 16
     - Name: Modifiers
+      Entry: 6
+      Data: 
+    - Name: PassiveEffects
       Entry: 7
-      Data: 2|PFGame.PFModifier[], Assembly-CSharp
+      Data: 2|PFGame.Passive.PFPassive[], Assembly-CSharp
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
+      Entry: 7
+      Data: 3|PFGame.Passive.PFPassiveModifier, Assembly-CSharp
+    - Name: Modifier
       Entry: 7
       Data: PFGame.PFModifier, Assembly-CSharp
     - Name: ModifierAmount
@@ -100,6 +106,40 @@ MonoBehaviour:
     - Name: ValidityFlags
       Entry: 3
       Data: 128
+    - Name: Condition
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: OnApplyEffects
+      Entry: 7
+      Data: 4|PFGame.Data.PFEffect[], Assembly-CSharp
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 5|PFGame.Data.PFEffectRemoveStatus, Assembly-CSharp
+    - Name: CharacterEnum
+      Entry: 3
+      Data: 0
+    - Name: StatusGuid
+      Entry: 7
+      Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.StatusSO, Assembly-CSharp]],
+        Assembly-CSharp
+    - Name: SysGuid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: 00671adce1394ff5b662886f894c69d8
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
     - Name: 
       Entry: 8
       Data: 
@@ -109,8 +149,14 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
-    - Name: AddedActions
-      Entry: 6
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: ActionImmunity
       Entry: 7

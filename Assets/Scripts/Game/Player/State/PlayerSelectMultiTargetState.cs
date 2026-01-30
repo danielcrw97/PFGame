@@ -22,8 +22,7 @@ namespace Assets.Scripts.Game.Player.State
 
     public class PlayerSelectMultiTargetState : PlayerTargetSelectionState
     {
-        InputAction _selectAction;
-        InputAction _backAction;
+        InputAction _confirmAction;
 
         SelectMultiTargetParams _params;
 
@@ -33,11 +32,24 @@ namespace Assets.Scripts.Game.Player.State
         {
             _params = multiTargetParams;
             _currentTargets = new List<PFTarget>(multiTargetParams.MaxNumTargets);
+
+            _confirmAction = InputSystem.actions.FindAction("Confirm");
+            Unity.Assertions.Assert.IsNotNull(_confirmAction, "PlayerSelectMultiTargetState - Null confirm action");
         }
 
         public override bool ShouldHideHUD()
         {
             return true;
+        }
+
+        public override void Process()
+        {
+            base.Process();
+
+            if(_confirmAction.WasPressedThisFrame() && _currentTargets.Count > 0)
+            {
+                FinalizeSelection();
+            }
         }
 
         public override PlayerStateType GetStateType()
@@ -68,22 +80,27 @@ namespace Assets.Scripts.Game.Player.State
 
             if(_currentTargets.Count >= _params.MaxNumTargets)
             {
-                ActionTaskParams taskParams = new ActionTaskParams
-                {
-                    CharacterAction = _params.CharacterAction,
-                    ActionContext = new PFActionContext
-                    {
-                        Source = _params.SourceCharacter,
-                        MainTarget = _currentTargets[0],
-                        AllTargets = _currentTargets
-                    },
-                };
-
-                _taskComp.SetNewTask(new PerformActionTask(_params.SourceCharacter, taskParams));
-
-                SwitchToState(new PlayerWaitForActionState(_params.SourceCharacter));
-                return;
+                FinalizeSelection();
             }
+        }
+
+        void FinalizeSelection()
+        {
+            ActionTaskParams taskParams = new ActionTaskParams
+            {
+                CharacterAction = _params.CharacterAction,
+                ActionContext = new PFActionContext
+                {
+                    Source = _params.SourceCharacter,
+                    MainTarget = _currentTargets[0],
+                    AllTargets = _currentTargets
+                },
+            };
+
+            _taskComp.SetNewTask(new PerformActionTask(_params.SourceCharacter, taskParams));
+
+            SwitchToState(new PlayerWaitForActionState(_params.SourceCharacter));
+            return;
         }
     }
 }

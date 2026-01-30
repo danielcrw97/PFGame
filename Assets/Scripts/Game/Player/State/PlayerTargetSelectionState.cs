@@ -25,9 +25,12 @@ namespace PFGame.Player
         protected PFCharacter _source;
         protected CharacterAction _action;
         protected SelectionFlags _selectFlags;
+        protected PFTarget _currentTarget;
 
         InputAction _selectAction;
         InputAction _backAction;
+
+        SelectionType _selectionType;
 
         protected bool _hasInvalidTarget = false;
         protected List<TargetSelectionDisplayParams> _displayTargets = new List<TargetSelectionDisplayParams>();
@@ -74,6 +77,7 @@ namespace PFGame.Player
                 return;
             }
 
+            _selectionType = actionData.SelectionType;
             _selectFlags = actionData.SelectionFlags;
 
             _selectAction = InputSystem.actions.FindAction("Select");
@@ -102,14 +106,14 @@ namespace PFGame.Player
 
             bool validTargetForSelection = false;
             InvalidActionOutput invalidOutput = new InvalidActionOutput();
-            PFTarget currentTarget = default;
+            _currentTarget = default;
+
+            ActionHelperFlags flags = CalculateActionHelperFlags();
             if (selectionHit.collider && selectionHit.collider.TryGetComponent<PFCharacter>(out PFCharacter targetCharacter))
             {
-                currentTarget = new PFTarget(targetCharacter);
+                _currentTarget = new PFTarget(targetCharacter);
 
-                validTargetForSelection = ActionHelpers.IsCharacterValidActionTarget(_source, targetCharacter, _action, in actionData, ActionHelperFlags.None, out invalidOutput);
-
-                _hasInvalidTarget = !validTargetForSelection;
+                validTargetForSelection = CanSelectAnywhere() || ActionHelpers.IsCharacterValidActionTarget(_source, targetCharacter, _action, in actionData, flags, out invalidOutput);
 
                 int successPercentage = 0;
                 if (validTargetForSelection)
@@ -128,10 +132,23 @@ namespace PFGame.Player
 
                 _displayTargets.Add(displayParams);
             }
+            else if(selectionHit.collider && CanSelectNonCharacterTarget())
+            {
+                _currentTarget = new PFTarget(selectionHit.point);
+
+                validTargetForSelection = ActionHelpers.IsTargetValidActionTarget(_source, _currentTarget, _action, in actionData, flags, out invalidOutput);
+            }
+
+            if(CanSelectAnywhere())
+            {
+                validTargetForSelection = true;
+            }
+
+            _hasInvalidTarget = _currentTarget.IsValid && !validTargetForSelection;
 
             if (validTargetForSelection && _selectAction.WasPressedThisFrame())
             {
-                OnSelectValidTarget(currentTarget);
+                OnSelectValidTarget(_currentTarget);
             }
         }
 
@@ -141,5 +158,16 @@ namespace PFGame.Player
         }
 
         protected abstract void OnSelectValidTarget(PFTarget target);
+
+        bool CanSelectNonCharacterTarget() {  return _selectionType == SelectionType.Line || _selectionType == SelectionType.Cone || _selectionType == SelectionType.Burst || _selectionType == SelectionType.Emanation; }
+
+        bool CanSelectAnywhere() { return _selectionType == SelectionType.Line || _selectionType == SelectionType.Cone || _selectionType == SelectionType.Emanation; }
+
+        ActionHelperFlags CalculateActionHelperFlags()
+        {
+            ActionHelperFlags flags = ActionHelperFlags.None;
+
+            return flags;
+        }
     }
 }

@@ -22,6 +22,7 @@ namespace PFGame.Combat
     {
         None = 0,
         IgnoreRange = 1 << 0,
+        IgnoreLoS = 1 << 1,
     }
 
     public enum InvalidTargetReason
@@ -32,6 +33,7 @@ namespace PFGame.Combat
         OutOfRange,
         IsSelf,
         IsEnemy,
+        LineOfSight,
     }
 
     public struct InvalidActionOutput
@@ -53,10 +55,13 @@ namespace PFGame.Combat
             sbyte checkModifier = 0;
             sbyte dcModifier = 0;
             bool flipChance = false;
-            if(ActionHasWeaponAttack(actionData, out PFBehaviourPerformWeaponAttack weaponBehaviour))
+
+            CheckParams checkParams = new CheckParams();
+            checkParams.IsPreview = true;
+
+            if (ActionHasWeaponAttack(actionData, out PFBehaviourPerformWeaponAttack weaponBehaviour))
             {
                 PFProficiency weaponProficiency = PFProficiency.MartialWeapons;
-                CheckParams checkParams = new CheckParams();
                 if (source.IsHero())
                 {
                     if (source.TryGetComponent<PFEquipmentComponent>(out PFEquipmentComponent equipmentComp))
@@ -68,6 +73,7 @@ namespace PFGame.Combat
                         {
                             weaponProficiency = WeaponHelpers.GetProficiencyForWeapon(weaponData);
                             checkParams.WeaponTraits = weaponData.WeaponTraits;
+                            checkParams.WeaponType = weaponData.WeaponType;
                         }
                         else
                         {
@@ -95,8 +101,8 @@ namespace PFGame.Combat
                     CharacterToPerformCheck = ContextualCharacterEnum.Source
                 };
 
-                checkModifier = CheckHelpers.CalculateCheckModifier(in weaponCheck, in context, in actionData, in checkParams);
-                dcModifier = CheckHelpers.CalculateCheckDC(in weaponCheck, in context, in actionData, in checkParams);
+                checkModifier = CheckHelpers.CalculateCheckModifier(target, in weaponCheck, in context, in actionData, in checkParams);
+                dcModifier = CheckHelpers.CalculateCheckDC(target, in weaponCheck, in context, in actionData, in checkParams);
             }
             else
             {
@@ -105,10 +111,8 @@ namespace PFGame.Combat
                 if (actionCheck.CheckProficiency == PFProficiency.None)
                     return 1.0f;
 
-                CheckParams checkParams = new CheckParams();
-
-                checkModifier = CheckHelpers.CalculateCheckModifier(in actionCheck, in context, in actionData, in checkParams);
-                dcModifier = CheckHelpers.CalculateCheckDC(in actionCheck, in context, in actionData, in checkParams);
+                checkModifier = CheckHelpers.CalculateCheckModifier(target, in actionCheck, in context, in actionData, in checkParams);
+                dcModifier = CheckHelpers.CalculateCheckDC(target, in actionCheck, in context, in actionData, in checkParams);
 
                 flipChance = actionCheck.CharacterToPerformCheck == ContextualCharacterEnum.Target;
             }
@@ -217,6 +221,13 @@ namespace PFGame.Combat
                 return false;
             }
 
+            // TODO dcrowe - Probably will need more complicated logic later
+            if(!flags.HasFlag(ActionHelperFlags.IgnoreLoS) && AstarPath.active.Linecast(source.GetPosHalfwayUpCharacter(), target.GetPosition()))
+            {
+                invalidTargetOutput.Reason = InvalidTargetReason.LineOfSight;
+                return false;
+            }
+
             ConditionContext conditionContext = new ConditionContext
             {
                 Source = source,
@@ -293,6 +304,9 @@ namespace PFGame.Combat
 
                 case InvalidTargetReason.IsEnemy:
                     return inverse ? "Is enemy" : "Is not enemy";
+
+                case InvalidTargetReason.LineOfSight:
+                    return "No line of sight";
 
                 default:
                     GameLogger.LogWarning(string.Format("Could not get invalid target reason string for reason {0}", invalidReason.ToString()));

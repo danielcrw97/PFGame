@@ -6,6 +6,9 @@ namespace PFGame.Character
 {
     public enum BoneType
     {
+        None,
+        Root,
+        Head,
         LeftHand,
         RightHand,
 

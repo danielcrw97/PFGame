@@ -1,4 +1,8 @@
+using Data;
+using JetBrains.Annotations;
 using NUnit.Framework;
+using PFGame.Data;
+using PFGame.Debug;
 using PFGame.PFCamera;
 using PFGame.Player;
 using System.Collections.Generic;
@@ -41,7 +45,10 @@ public class GameSelectionManager : BaseGameManager
         }
         else
         {
-            Physics.Raycast(mouseRay, out _selectionRay);
+            GlobalSelectionData selectionData = GlobalSOManager.GetGlobalSO<GlobalSelectionData>();
+
+            const float selectionMaxDist = 1000.0f;
+            Physics.Raycast(mouseRay, out _selectionRay, selectionMaxDist, selectionData.SelectionLayerMask);
         }
 
         if(prevObject != _selectionRay.collider)
@@ -71,6 +78,23 @@ public class GameSelectionManager : BaseGameManager
         {
             SelectedEvent.Invoke(_selectionRay);
         }
+    }
+
+    public Vector3 GetMousePositionOnPlane(Plane plane)
+    {
+        GameCameraManager cameraManager = GameManagerMap.GetManager<GameCameraManager>();
+        UnityEngine.Camera mainCamera = cameraManager.GetMainCamera();
+
+        Vector2 mousePosition = _mousePositionAction.ReadValue<Vector2>();
+        Ray mouseRay = mainCamera.ScreenPointToRay(new Vector3(mousePosition.x, mousePosition.y, 0.0f));
+
+        if(plane.Raycast(mouseRay, out float enterPosition))
+        {
+            return mouseRay.GetPoint(enterPosition);
+        }
+
+        GameLogger.LogWarning("GameSelectionManager::GetMousePositionOnPlane - Somehow got a screen ray parallel to a plane?");
+        return Vector3.zero;
     }
 
     public RaycastHit GetSelectionHit()

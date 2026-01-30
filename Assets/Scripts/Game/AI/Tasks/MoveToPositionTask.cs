@@ -16,8 +16,6 @@ namespace PFGame.AI
         Vector3 _destination;
         NavigationComponent _navComponent;
 
-        HighlightController _highlightController;
-
         public MoveToPositionTask(PFCharacter character, Vector3 position) : base(character)
         {
             _destination = position;
@@ -80,9 +78,9 @@ namespace PFGame.AI
             }
 
             PFCharacter character = GetCharacter();
-            if (_highlightController)
+            if (character.TryGetComponent<HighlightController>(out HighlightController highlightController))
             {
-                _highlightController.ClearDestinationHighlight();
+                highlightController.ClearDestinationHighlight();
             }
         }
     }

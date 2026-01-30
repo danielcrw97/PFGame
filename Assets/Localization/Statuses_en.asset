@@ -26,24 +26,8 @@ MonoBehaviour:
     m_Localized: Guidance
     m_Metadata:
       m_Items: []
-  - m_Id: 12872978070863872
-    m_Localized: Dying
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12873055887785984
-    m_Localized: Blinded
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12873101261766656
-    m_Localized: Unconscious
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12873316697997312
-    m_Localized: Wounded
-    m_Metadata:
-      m_Items: []
-  - m_Id: 12873433324814336
-    m_Localized: Off-Guard
+  - m_Id: 17740398272176128
+    m_Localized: Off Guard
     m_Metadata:
       m_Items: []
   references:

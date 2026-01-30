@@ -7,20 +7,21 @@ using PFGame.Party;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 namespace PFGame.Combat
 {
     public struct EncounterParticipant
     {
         public PFCharacter Character;
-        public short Initative; 
+        public sbyte Initative; 
     }
 
     public class GameEncounterManager : BaseGameManager
     {
         HighlightEffect _moveableAreaVisualisation;
 
-        // TODO dcrowe - Possibly change this to use instance ID's instead
+        // TODO dcrowe - Possibly change this to use character GUIDS instead for saving
         HashSet<int> _participants = new HashSet<int>();
         bool _activeEncounter;
 
@@ -33,29 +34,39 @@ namespace PFGame.Combat
         public override void PostLoad()
         {
             base.PostLoad();
-
-            // TODO dcrowe - hack to test out combat!
-            GameCharacterManager characterManager = GameManagerMap.GetManager<GameCharacterManager>();
-            PFCharacter[] characters = characterManager.GetCharacters();
-            foreach(PFCharacter character in characters)
-            {
-                AddParticipant(character, 10);
-            }
-            TriggerEncounter();
-            BeginNewTurn();
-
-            _activeEncounter = true;
-            
         }
 
         public override void Process()
         {
             base.Process();
-
-
         }
 
-        public void AddParticipant(PFCharacter participant, short initative)
+        public void StartPartyEncounterWithParticipants(List<PFCharacter> participants)
+        {
+            GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
+            foreach(PFCharacter partyChar in partyManager.GetPartyMembers())
+            {
+                AddParticipant(partyChar);
+            }
+
+            foreach (PFCharacter character in participants)
+            {
+                AddParticipant(character);
+            }
+
+            TryTriggerEncounter();
+        }
+
+        public void AddParticipant(PFCharacter participant)
+        {
+            if (!CanAddToEncounter(participant))
+                return;
+
+            sbyte initativeRoll = CombatHelpers.MakeInitativeRoll(participant);
+            AddParticipant(participant, initativeRoll);
+        }
+
+        public void AddParticipant(PFCharacter participant, sbyte initative)
         {
             if (IsInEncounter(participant))
                 return;
@@ -110,17 +121,58 @@ namespace PFGame.Combat
             }
 
             _participants.Remove(participant.GetInstanceID());
+
+            participant.CombatComponent.OnRemovedFromEncounter();
+
+            if(CheckEncounterCanEnd())
+            {
+                EndEncounter();
+            }
+        }
+
+        bool CanAddToEncounter(PFCharacter character)
+        {
+            if (_participants.Contains(character.GetInstanceID()))
+                return false;
+
+            if (character.HealthComponent && character.HealthComponent.IsDead())
+                return false;
+
+            return true;
+        }
+
+        bool CheckEncounterCanEnd()
+        {
+            foreach(EncounterParticipant participant in _orderedParticipants)
+            {
+                if (participant.Character.RelationshipComponent.GetPartyRelationship() == Relationship.Enemy)
+                    return false;
+            }
+
+            return true;
         }
 
 
-        public void TriggerEncounter()
+        void TryTriggerEncounter()
         {
+            if (_activeEncounter)
+                return;
+
             // If no participants don't start
             if (_participants.Count == 0)
                 return;
 
+            if(CheckEncounterCanEnd())
+            {
+                _participants.Clear();
+                _orderedParticipants.Clear();
+                return;
+            }
+
             _activeEncounter = true;
             _activeParticipantIndex = 0;
+
+            BeginNewTurn();
         }
 
         public List<EncounterParticipant> GetParticipants()
@@ -149,6 +201,11 @@ namespace PFGame.Combat
 
         public void EndEncounter()
         {
+            foreach(EncounterParticipant participant in _orderedParticipants)
+            {
+                participant.Character.CombatComponent.OnRemovedFromEncounter();
+            }
+
             GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
             gridVisualsManager.ClearMovableAreaVisuals();
             gridVisualsManager.ClearMoveTarget();

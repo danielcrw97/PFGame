@@ -3,6 +3,7 @@ using PFGame.Character;
 using PFGame.Data;
 using PFGame.Dice;
 using PFGame.Health;
+using PFGame.VFX;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,10 +24,12 @@ namespace PFGame.AI
         public Guid ActionGuid;
         public PFCheck AbilityCheck;
         public EffectBlock EffectBlock;
+        public DamageRoll[] BasicDamage;
+
         public AbilityAnimationType AbilityAnimType;
         public AssetReferenceT<AnimationClip> AbilityAnim;
-        public AssetReferenceGameObject VFXPrefab;
-        public DamageRoll[] BasicDamage;
+
+        public VFXSpawnInfo AbilityVFX;
     }
 
     // Task used to perform most generic spells/actions
@@ -92,9 +95,9 @@ namespace PFGame.AI
                 _animLoad = _abilityParams.AbilityAnim.LoadAssetAsync();
             }
 
-            if(_abilityParams.VFXPrefab != null && !string.IsNullOrEmpty(_abilityParams.VFXPrefab.AssetGUID))
+            if(_abilityParams.AbilityVFX.VFXPrefab != null && !string.IsNullOrEmpty(_abilityParams.AbilityVFX.VFXPrefab.AssetGUID))
             {
-                _vfxLoad = _abilityParams.VFXPrefab.LoadAssetAsync();
+                _vfxLoad = _abilityParams.AbilityVFX.VFXPrefab.LoadAssetAsync();
             }
 
             _characterAnimator = GetCharacter().CharacterAnimator;
@@ -194,10 +197,43 @@ namespace PFGame.AI
 
             if(_vfxLoad.IsValid() && _vfxLoad.IsDone)
             {
-                GameObject.Instantiate(_vfxLoad.Result, _actionContext.MainTarget.GetPosition(), Quaternion.identity);
+                PFCharacter source = GetCharacter();
+                if(_abilityParams.AbilityVFX.CharacterSpawnEnum == ContextualCharacterEnum.Source)
+                {
+                    SpawnVFXForCharacter(source, _vfxLoad.Result);
+                }
+                else if(_actionContext.MainTarget.CharacterTarget)
+                {
+                    SpawnVFXForCharacter(_actionContext.MainTarget.CharacterTarget, _vfxLoad.Result);
+                }
+                else
+                {
+                    Vector3 dirToTarget = (_actionContext.MainTarget.GetPosition() - source.transform.position).normalized;
+                    Quaternion rotation = Quaternion.LookRotation(dirToTarget, Vector3.up);
+                    GameObject.Instantiate(_vfxLoad.Result, _actionContext.MainTarget.GetPosition(), rotation);
+                }
             }
 
             _checkMaker.ApplyEffects(in _actionContext);
+        }
+
+        void SpawnVFXForCharacter(PFCharacter character, GameObject vfxPrefab)
+        {
+            Transform spawnTransform = character.transform;
+            if(character.TryGetComponent<BoneHierarchy>(out BoneHierarchy bones))
+            {
+                Transform boneTransform = bones.GetBoneTransform(_abilityParams.AbilityVFX.CharacterSpawnBone);
+                spawnTransform = boneTransform != null ? boneTransform : spawnTransform;
+            }
+
+            GameObject vfxObject = GameObject.Instantiate(_vfxLoad.Result, spawnTransform);
+            vfxObject.transform.localPosition = _abilityParams.AbilityVFX.Offset;
+
+            if(_abilityParams.AbilityVFX.Flags.HasFlag(VFXSpawnFlags.FlattenDirection))
+            {
+                Vector3 newLookDir = new Vector3(vfxObject.transform.forward.x, 0.0f, vfxObject.transform.forward.z);
+                vfxObject.transform.rotation = Quaternion.LookRotation(newLookDir, Vector3.up);
+            }
         }
     }
 }

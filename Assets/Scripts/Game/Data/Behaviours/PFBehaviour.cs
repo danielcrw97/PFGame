@@ -4,6 +4,7 @@ using Pathfinding;
 using PFGame.AI;
 using PFGame.Character;
 using PFGame.Health;
+using PFGame.VFX;
 using Sirenix.OdinInspector;
 using System;
 using System.Collections.Generic;
@@ -109,7 +110,7 @@ namespace PFGame.Data
         public EffectBlock Effects;
         public AssetReferenceT<AnimationClip> AnimClip;
         public AbilityAnimationType AnimationType;
-        public AssetReferenceGameObject VFXPrefab;
+        public VFXSpawnInfo AbilityVFX;
 
         public override BaseTask CreateTaskFromBehaviour(in PFActionContext context, Guid actionGuid)
         {
@@ -120,7 +121,7 @@ namespace PFGame.Data
                 EffectBlock = Effects,
                 AbilityAnimType = AnimationType,
                 AbilityAnim = AnimClip,
-                VFXPrefab = VFXPrefab,
+                AbilityVFX = AbilityVFX,
                 BasicDamage = BasicDamage,
             };
 

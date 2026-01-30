@@ -6,7 +6,7 @@ using UnityEngine.AddressableAssets;
 
 namespace PFGame.Party
 {
-    public class PFPartyMember : MonoBehaviour, ICharacterComponent, ISelectable
+    public class PFPartyMember : MonoBehaviour, ICharacterComponent, IInteractable
     {
         PFCharacter _character;
 
@@ -57,6 +57,11 @@ namespace PFGame.Party
 
         public void Process()
         {
+        }
+
+        public void ProcessInteractable()
+        {
+
         }
 
         public void OnSelected()

@@ -104,6 +104,10 @@ namespace PFGame.Data
 
         protected void DealDamage(ref EffectContext context, int diceResult, DamageType damageType)
         {
+            PFCharacter effectCharacter = GetEffectCharacter(ref context);
+            if (!effectCharacter)
+                return;
+
             bool doubleDamage = DamageFlags.HasFlag(DamageFlags.DealDouble);
             bool halfDamage = DamageFlags.HasFlag(DamageFlags.DealHalf);
 
@@ -124,8 +128,7 @@ namespace PFGame.Data
 
             if (halfDamage)
                 diceResult = Mathf.Max(Mathf.FloorToInt((float)diceResult / 2.0f), 1);
-
-            PFCharacter effectCharacter = GetEffectCharacter(ref context);
+            
             if (effectCharacter)
             {
                 context.DamageDealt += diceResult;
@@ -261,6 +264,28 @@ namespace PFGame.Data
                 return;
 
             targetStatus.AddStatus(StatusGuid.GetGuid(), context.Source, Duration, Rank);
+        }
+
+        public override bool TriggersResultFeedback()
+        {
+            return true;
+        }
+    }
+
+    public class PFEffectRemoveStatus : PFEffect
+    {
+        public GuidObjectRef<StatusSO> StatusGuid;
+
+        public override void ApplyEffect(ref EffectContext context)
+        {
+            if (StatusGuid.GetGuid() == Guid.Empty)
+                return;
+
+            PFCharacter character = GetEffectCharacter(ref context);
+            if (!character || !character.TryGetComponent<PFStatusComponent>(out PFStatusComponent targetStatusComp))
+                return;
+
+            targetStatusComp.RemoveStatus(StatusGuid.GetGuid());
         }
 
         public override bool TriggersResultFeedback()

@@ -47,9 +47,9 @@ namespace PFGame.Combat
             _inEncounter = true;
             _actionsRemaining = 0;
 
-            if(TryGetComponent<CharacterAnimator>(out CharacterAnimator characterAnimator))
+            if (_characterComp.CharacterAnimator)
             {
-                characterAnimator.SetInCombat(true);
+                _characterComp.CharacterAnimator.SetInCombat(true);
             }
 
             AddedToEncounterEvent?.Invoke();
@@ -59,9 +59,9 @@ namespace PFGame.Combat
         {
             _inEncounter = false;
 
-            if (TryGetComponent<CharacterAnimator>(out CharacterAnimator characterAnimator))
+            if (_characterComp.CharacterAnimator)
             {
-                characterAnimator.SetInCombat(false);
+                _characterComp.CharacterAnimator.SetInCombat(false);
             }
 
             RemovedFromEncounterEvent?.Invoke();
@@ -98,6 +98,12 @@ namespace PFGame.Combat
 
         public void OnFinishedAction(in ActionData actionData)
         {
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            if(!encounterManager.IsEncounterActive())
+            {
+                CalculateInitialActions();
+            }
+
             if(FinishedActionEvent != null)
             {
                 FinishedActionEvent.Invoke();

@@ -56,9 +56,9 @@ namespace PFGame.Player
             if (selectionHit.collider && _selectAction.WasPressedThisFrame())
             {
                 // TODO check if this is selectable somehow and run logic (e.g. player moves to entity and loots)
-                if(selectionHit.collider.gameObject.TryGetComponent<ISelectable>(out ISelectable selectable))
+                if(selectionHit.collider.gameObject.TryGetComponent<IInteractable>(out IInteractable interactable))
                 {
-                    selectable.OnSelected();
+                    interactable.OnSelected();
                 }
                 else if((1 << selectionHit.collider.gameObject.layer & _navigatableLayer) != 0)
                 {

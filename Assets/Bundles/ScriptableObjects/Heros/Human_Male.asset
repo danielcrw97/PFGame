@@ -93,7 +93,7 @@ MonoBehaviour:
       Data: 16
     - Name: BaseHP
       Entry: 3
-      Data: 14
+      Data: 50
     - Name: 
       Entry: 8
       Data: 
@@ -224,7 +224,7 @@ MonoBehaviour:
         mscorlib
     - Name: 
       Entry: 12
-      Data: 2
+      Data: 3
     - Name: 
       Entry: 7
       Data: PFGame.Spell.KnownSpell, Assembly-CSharp
@@ -276,6 +276,31 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
+      Entry: 7
+      Data: PFGame.Spell.KnownSpell, Assembly-CSharp
+    - Name: SpellGuid
+      Entry: 7
+      Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.SpellSO, Assembly-CSharp]],
+        Assembly-CSharp
+    - Name: SysGuid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: 9b133e5ee5cd4d2faaf0d8acf0672ef6
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Level
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
       Entry: 13
       Data: 
     - Name: 
@@ -309,7 +334,7 @@ MonoBehaviour:
       Data: 1
     - Name: $v
       Entry: 3
-      Data: 1
+      Data: 3
     - Name: 
       Entry: 8
       Data: 

@@ -13,7 +13,8 @@ namespace PFGame.Player
         SelectSingleTarget,
         WaitForAction,
         WaitForTurn,
-        SelectMultiTarget
+        SelectMultiTarget,
+        SelectDirection,
     }
 
     public abstract class PlayerState : FSMState

@@ -11,7 +11,8 @@ namespace PFGame.Health
 {
     public class HealthComponent : MonoBehaviour
     {
-        
+        PFCharacter _characterComp;
+
         short _currentHealth;
         short _maxHealth;
         short _tempHP;
@@ -20,6 +21,12 @@ namespace PFGame.Health
 
         public event Action<PFDamageEffect.DamageContext> E_HealthDepleted;
         public event Action<PFDamageEffect.DamageContext> E_DamageDealt;
+        
+
+        void Awake()
+        {
+            _characterComp = GetComponent<PFCharacter>();
+        }
         
         public void Init(PFCharacterData characterData)
         {

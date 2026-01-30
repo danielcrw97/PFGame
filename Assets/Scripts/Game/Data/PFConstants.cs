@@ -11,5 +11,18 @@ namespace PFGame.Data
         public static readonly Guid s_StrideGuid = new Guid("a3047d1e-45b9-4e41-9b0a-cc7789ae18a9");
         public static readonly Guid s_DyingStatusGuid = new Guid("a3b8c41c-f745-44d9-9578-6b22ce3b4885");
         public static readonly Guid s_WoundedStatusGuid = new Guid("5f4e1f3e-1c4e-4f3e-9f2a-3b6d5f7e8c9d");
+
+        // Navigation
+        public static readonly float s_GridNodeSize = 1.333f;
+
+        // Combat
+        public static PFModifier s_OffGuardModifier = new PFModifier
+        {
+            ModifierAmount = -2,
+            ModifierType = ModifierType.Circumstance,
+            ValidityFlags = ModifierValidityFlags.AC
+        };
+
+        public static Guid s_OffGuardGuid = new Guid("da54b51d-51e5-461a-a57e-88bc5f8dcc4d");
     }
 }

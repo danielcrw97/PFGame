@@ -24,3 +24,4 @@ MonoBehaviour:
   SerializableObjects:
   - {fileID: 11400000, guid: ad65ba25029e04241a74d9da9759b63e, type: 2}
   - {fileID: 11400000, guid: ea1cd0d81b440a543a5260fff28d69ce, type: 2}
+  - {fileID: 11400000, guid: 6094722465dd3d54b9b16749a5a7303a, type: 2}
