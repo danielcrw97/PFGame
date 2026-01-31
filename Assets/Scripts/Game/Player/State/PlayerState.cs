@@ -24,6 +24,7 @@ namespace PFGame.Player
         // Target selection
         public List<TargetSelectionDisplayParams> DisplayTargets;
         public bool HasInvalidTarget;
+        public bool IsAttack;
     }
 
     public abstract class PlayerState : FSMState

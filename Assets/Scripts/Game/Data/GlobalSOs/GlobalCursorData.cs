@@ -19,5 +19,6 @@ namespace PFGame.Data
         public CursorInfo DefaultCursor;
         public CursorInfo SelectTargetCursor;
         public CursorInfo InvalidTargetCursor;
+        public CursorInfo AttackTargetCursor;
     }
 }

@@ -139,7 +139,8 @@ namespace PFGame.Player
             {
                 HideCharacterHUD = false,
                 DisplayTargets = s_displayTargetsList,
-                HasInvalidTarget = _targetCharacter != null && !_targetValid
+                HasInvalidTarget = _targetCharacter != null && !_targetValid,
+                IsAttack = _targetCharacter != null
             };
         }
 

@@ -144,11 +144,14 @@ namespace PFGame.Player
 
         public override PlayerUIModel GetUIModel()
         {
+            ref readonly ActionData actionData = ref GetActionData();
+
             return new PlayerUIModel
             {
                 HideCharacterHUD = true,
                 DisplayTargets = _displayTargets,
-                HasInvalidTarget = _hasInvalidTarget
+                HasInvalidTarget = _hasInvalidTarget,
+                IsAttack = actionData.Traits.HasFlag(ActionTraits.Strike)
             };
         }
 

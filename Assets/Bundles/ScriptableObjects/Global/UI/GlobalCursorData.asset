@@ -19,6 +19,7 @@ MonoBehaviour:
     - {fileID: 2800000, guid: 223adfc11bf0c08479699fa2acfe0ed7, type: 3}
     - {fileID: 2800000, guid: e78434d3c7d798e4b81e601206e47031, type: 3}
     - {fileID: 2800000, guid: e5d765ec67a736f4ca709ba1665c1051, type: 3}
+    - {fileID: 2800000, guid: ef46b4e1c7adef44f8270bece551d994, type: 3}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -72,6 +73,27 @@ MonoBehaviour:
     - Name: CursorSprite
       Entry: 10
       Data: 2
+    - Name: CursorHotspot
+      Entry: 7
+      Data: UnityEngine.Vector2, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AttackTargetCursor
+      Entry: 7
+      Data: PFGame.Data.CursorInfo, Assembly-CSharp
+    - Name: CursorSprite
+      Entry: 10
+      Data: 3
     - Name: CursorHotspot
       Entry: 7
       Data: UnityEngine.Vector2, UnityEngine.CoreModule

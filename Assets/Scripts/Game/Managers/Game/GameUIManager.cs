@@ -12,7 +12,8 @@ namespace PFGame.UI
     {
         Default,
         SelectTarget,
-        InvalidTarget
+        InvalidTarget,
+        Attack
     }
 
     public class GameUIManager : BaseGameManager
@@ -40,6 +41,10 @@ namespace PFGame.UI
             if(playerUIModel.HasInvalidTarget)
             {
                 cursorType = CursorType.InvalidTarget;
+            }
+            else if (playerUIModel.IsAttack)
+            {
+                cursorType = CursorType.Attack;
             }
             else if(playerState is PlayerTargetSelectionState)
             {
@@ -70,6 +75,8 @@ namespace PFGame.UI
                     return _globalCursorData.SelectTargetCursor;
                 case CursorType.InvalidTarget:
                     return _globalCursorData.InvalidTargetCursor;
+                case CursorType.Attack:
+                    return _globalCursorData.AttackTargetCursor;
                 default:
                     return _globalCursorData.DefaultCursor;
             }
