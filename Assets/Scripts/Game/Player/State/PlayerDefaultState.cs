@@ -72,6 +72,11 @@ namespace PFGame.Player
             return PlayerStateType.Default;
         }
 
+        public override PlayerUIModel GetUIModel()
+        {
+            return new PlayerUIModel();
+        }
+
         void MoveParty(RaycastHit selectionHit)
         {
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();

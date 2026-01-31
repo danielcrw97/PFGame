@@ -43,7 +43,6 @@ namespace PFGame.UI.Controller
 
             _barController.Init();
 
-
             _hudView.EndTurnButton.Button.onClick.AddListener(OnPressEndTurn);
 
             GamePartyManager partyManager = GameManagerMap.GetManager<GamePartyManager>();
@@ -55,35 +54,37 @@ namespace PFGame.UI.Controller
 
         public void Process()
         {
-            bool shouldHideHUD = ShouldHideHUD();
-            if(shouldHideHUD && !_hidingHUD)
+        }
+
+        public void LateProcess()
+        {
+            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
+            PlayerState playerBaseState = playerManager.GetCurrentPlayerState();
+
+            PlayerUIModel playerModel = playerBaseState != null ? playerBaseState.GetUIModel() : default;
+
+            bool shouldHideHUD = ShouldHideCharacterHUD(in playerModel);
+            if (shouldHideHUD && !_hidingHUD)
             {
                 _hudView.DisableEncounterElements();
                 _hidingHUD = true;
             }
-            else if(!shouldHideHUD && _hidingHUD)
+            else if (!shouldHideHUD && _hidingHUD)
             {
                 _hudView.EnableEncounterElements();
                 _hidingHUD = false;
             }
 
-            // Process controllers
-            _cursorViewsController.Process();
-            _barController.Process();
-
             GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
-            if(encounterManager.IsEncounterActive())
+            if (encounterManager.IsEncounterActive())
             {
                 _healthBarController.UpdateHealthBars();
             }
 
             ProcessActionsRemaining();
-        }
 
-        public void LateProcess()
-        {
-            _targetInfoController.LateProcess();
-            _cursorViewsController.LateProcess();
+            _targetInfoController.LateProcess(in playerModel);
+            _cursorViewsController.LateProcess(in playerModel);
         }
 
         public void Cleanup()
@@ -195,15 +196,14 @@ namespace PFGame.UI.Controller
         }
 
         // TODO Later need to split this up into hiding action bar vs hiding everything (like when selecting targets etc)
-        bool ShouldHideHUD()
+        bool ShouldHideCharacterHUD(in PlayerUIModel playerModel)
         {
             // Check we have a valid character for hiding the HUD
             if (!_hudCharacter)
                 return true;
 
             // Check the player state
-            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
-            if (playerManager.GetCurrentPlayerState().ShouldHideHUD())
+            if (playerModel.HideCharacterHUD)
                 return true;
 
             return false;

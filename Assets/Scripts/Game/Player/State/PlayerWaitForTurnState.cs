@@ -27,9 +27,12 @@ namespace PFGame.Player
             base.OnExit();
         }
 
-        public override bool ShouldHideHUD()
+        public override PlayerUIModel GetUIModel()
         {
-            return true;
+            return new PlayerUIModel
+            {
+                HideCharacterHUD = true
+            };
         }
     }
 }

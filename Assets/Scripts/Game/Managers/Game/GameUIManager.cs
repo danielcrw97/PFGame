@@ -33,17 +33,17 @@ namespace PFGame.UI
             GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
             PlayerState playerState = playerManager.GetCurrentPlayerState();
 
+            PlayerUIModel playerUIModel = playerState != null ? playerState.GetUIModel() : default;
+
             CursorType cursorType = CursorType.Default;
 
-            if(playerState is PlayerTargetSelectionState)
+            if(playerUIModel.HasInvalidTarget)
+            {
+                cursorType = CursorType.InvalidTarget;
+            }
+            else if(playerState is PlayerTargetSelectionState)
             {
                 cursorType = CursorType.SelectTarget;
-
-                PlayerTargetSelectionState targetSelectionState = (PlayerTargetSelectionState)playerState;
-                if(targetSelectionState.HasInvalidTarget())
-                {
-                    cursorType = CursorType.InvalidTarget;
-                }
             }
 
             UpdateCursorType(cursorType);

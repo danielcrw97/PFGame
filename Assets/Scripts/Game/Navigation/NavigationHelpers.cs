@@ -1,3 +1,4 @@
+using Sirenix.Utilities;
 using UnityEngine;
 
 namespace PFGame.Navigation
@@ -23,8 +24,14 @@ namespace PFGame.Navigation
             return singleActionReachableSpeed;
         }
 
-        public static byte ConvertPathLengthToActionCost(float pathLength, sbyte currentSpeed)
+        public static byte ConvertPathLengthToActionCost(Pathfinding.Path path, float pathLength, sbyte currentSpeed)
         {
+            if (path.path.IsNullOrEmpty())
+                return 0;
+
+            if (path.StartNode == path.EndNode)
+                return 0;
+
             float gridNodeSize = AstarPath.active.data.gridGraph.nodeSize;
             float numNodes = pathLength / gridNodeSize;
             return (byte)Mathf.CeilToInt((numNodes * SpeedPerNode) / currentSpeed);

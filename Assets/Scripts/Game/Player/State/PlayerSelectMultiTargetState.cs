@@ -37,11 +37,6 @@ namespace Assets.Scripts.Game.Player.State
             Unity.Assertions.Assert.IsNotNull(_confirmAction, "PlayerSelectMultiTargetState - Null confirm action");
         }
 
-        public override bool ShouldHideHUD()
-        {
-            return true;
-        }
-
         public override void Process()
         {
             base.Process();

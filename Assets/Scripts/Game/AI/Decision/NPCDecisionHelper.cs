@@ -105,7 +105,7 @@ namespace PFGame.AI
                     }
                     else
                     {
-                        totalActionCost += NavigationHelpers.ConvertPathLengthToActionCost(navPath.GetTotalLength(), _source.GetCurrentSpeed());
+                        totalActionCost += NavigationHelpers.ConvertPathLengthToActionCost(navPath, navPath.GetTotalLength(), _source.GetCurrentSpeed());
                     }
 
                     if (totalActionCost > _actionsRemaining)

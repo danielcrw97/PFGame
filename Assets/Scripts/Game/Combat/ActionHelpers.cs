@@ -34,6 +34,8 @@ namespace PFGame.Combat
         IsSelf,
         IsEnemy,
         LineOfSight,
+        NoPath,
+        NotEnoughActions,
     }
 
     public struct InvalidActionOutput
@@ -306,6 +308,12 @@ namespace PFGame.Combat
 
                 case InvalidTargetReason.LineOfSight:
                     return "No line of sight";
+
+                case InvalidTargetReason.NoPath:
+                    return "No path";
+
+                case InvalidTargetReason.NotEnoughActions:
+                    return "Not enough actions";
 
                 default:
                     GameLogger.LogWarning(string.Format("Could not get invalid target reason string for reason {0}", invalidReason.ToString()));

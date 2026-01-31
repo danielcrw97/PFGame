@@ -17,19 +17,20 @@ namespace PFGame.Player
         SelectDirection,
     }
 
+    public struct PlayerUIModel
+    {
+        public bool HideCharacterHUD;
+
+        // Target selection
+        public List<TargetSelectionDisplayParams> DisplayTargets;
+        public bool HasInvalidTarget;
+    }
+
     public abstract class PlayerState : FSMState
     {
-        public virtual bool ShouldHideHUD()
-        {
-            return false;
-        }
-
-        public virtual int GetDisplayedActionCost()
-        {
-            return 0;
-        }
-
         public abstract PlayerStateType GetStateType();
+
+        public abstract PlayerUIModel GetUIModel();
 
         protected void ReturnToDefaultState()
         {

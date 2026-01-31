@@ -25,17 +25,12 @@ namespace PFGame.UI
             _targetInfoView.DisableView();
         }
 
-        public void LateProcess()
+        public void LateProcess(in PlayerUIModel playerModel)
         {
-            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
-            PlayerState playerState = playerManager.GetCurrentPlayerState();
-
-            if(playerState is PlayerTargetSelectionState)
+            if(playerModel.DisplayTargets != null)
             {
-                // Get selected targets and display their info
-                PlayerTargetSelectionState targetSelectionState = playerState as PlayerTargetSelectionState;
-                List<TargetSelectionDisplayParams> selectedTargetDisplayParams = targetSelectionState.GetSelectedTargetDisplayParams();
-                if (selectedTargetDisplayParams.IsNullOrEmpty())
+                List<TargetSelectionDisplayParams> selectedTargetDisplayParams = playerModel.DisplayTargets;
+                if (selectedTargetDisplayParams.Count == 0)
                 {
                     _targetInfoView.DisableView();
                     return;

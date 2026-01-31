@@ -18,7 +18,6 @@ namespace PFGame.AI
         const float _turnTimeout = 10.0f;
 
         bool _calculatingBestAction = false;
-        bool _waitForActionToFinish = false;
 
         public NPCTurnTask(PFCharacter character) : base(character)
         {

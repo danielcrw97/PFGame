@@ -18,7 +18,7 @@ namespace PFGame.UI
             _mousePosInput = InputSystem.actions.FindAction("MousePos");
         }
 
-        public void Process()
+        public void LateProcess(in PlayerUIModel playerModel)
         {
             Vector2 mousePos = _mousePosInput.ReadValue<Vector2>();
 
@@ -29,7 +29,7 @@ namespace PFGame.UI
 
             Vector2 normalizedMousePos = mainCamera.ScreenToViewportPoint(mousePos);
 
-            if(_actionCostView.gameObject.TryGetComponent<RectTransform>(out RectTransform rectTransform))
+            if (_actionCostView.gameObject.TryGetComponent<RectTransform>(out RectTransform rectTransform))
             {
                 rectTransform.anchoredPosition = new Vector2(MainHUDController.scalingViewportXSize * normalizedMousePos.x, MainHUDController.scalingViewportYSize * normalizedMousePos.y);
                 rectTransform.anchoredPosition = rectTransform.anchoredPosition + _actionCostView.CursorOffset;
@@ -39,13 +39,9 @@ namespace PFGame.UI
             PlayerState playerState = playerManager.GetCurrentPlayerState();
             if(playerState != null)
             {
-                _actionCostView.UpdateActionCost(playerState.GetDisplayedActionCost());
+                // TODO dcrowe not sure we need this?
+                _actionCostView.UpdateActionCost(0);
             }
-        }
-
-        public void LateProcess()
-        {
-
         }
     }
 }

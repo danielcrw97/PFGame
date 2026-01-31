@@ -214,7 +214,7 @@ namespace PFGame.Character
         public int GetActionCostToGetWithinRange(Vector3 target, int range)
         {
             ABPath quickestPath = CalculatePathWithinRangeAndLoS(target, range);
-            return NavigationHelpers.ConvertPathLengthToActionCost(quickestPath.GetTotalLength(), _characterComp.GetCurrentSpeed());
+            return NavigationHelpers.ConvertPathLengthToActionCost(quickestPath, quickestPath.GetTotalLength(), _characterComp.GetCurrentSpeed());
         }
 
         // Calculates a path within range of a position, that also is not obstructed by an obstacle

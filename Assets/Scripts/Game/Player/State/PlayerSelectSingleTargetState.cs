@@ -34,11 +34,6 @@ namespace PFGame.Player
             return PlayerStateType.SelectSingleTarget;
         }
 
-        public override bool ShouldHideHUD()
-        {
-            return true;
-        }
-
         protected override void OnSelectValidTarget(PFTarget target)
         {
             PFActionContext actionContext = new PFActionContext

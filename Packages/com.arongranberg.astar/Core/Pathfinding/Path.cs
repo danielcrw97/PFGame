@@ -111,6 +111,10 @@ namespace Pathfinding {
 		/// </summary>
 		public List<GraphNode> path;
 
+		public GraphNode StartNode => path != null && path.Count > 0 ? path[0] : null;
+
+		public GraphNode EndNode => path != null && path.Count > 0 ? path[path.Count - 1] : null;
+
 		/// <summary>
 		/// Holds the (possibly post-processed) path as a Vector3 list.
 		///

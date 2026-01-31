@@ -24,8 +24,12 @@ namespace PFGame.Player
         Pathfinding.ABPath _currentPathToTarget;
         PFCharacter _targetCharacter = null;
         int _pathCost = 0;
+        bool _targetValid = false;
+        string _invalidTargetReason;
 
         PFCharacter _activeCharacter = null;
+
+        static List<TargetSelectionDisplayParams> s_displayTargetsList = new List<TargetSelectionDisplayParams>();
 
         public static readonly Guid s_StrideGuid = new Guid("a3047d1e-45b9-4e41-9b0a-cc7789ae18a9");
 
@@ -99,6 +103,8 @@ namespace PFGame.Player
                 ClearTargetCharacter();
             }
 
+            s_displayTargetsList.Clear();
+
             GameGridVisualsManager gridVisualsManager = GameManagerMap.GetManager<GameGridVisualsManager>();
             if(_currentPath != null)
             {
@@ -107,6 +113,14 @@ namespace PFGame.Player
             else if(_currentPathToTarget != null)
             {
                 gridVisualsManager.SetMoveTargetNode(_currentPathToTarget.path[_currentPathToTarget.path.Count - 1]);
+
+                s_displayTargetsList.Add(new TargetSelectionDisplayParams
+                {
+                    CurrentTarget = _targetCharacter,
+                    IsValidTarget = _targetValid,
+                    TotalActionCost = (byte)(_pathCost + 1),
+                    InvalidTargetReason = _invalidTargetReason != null ? _invalidTargetReason : ""
+                });
             }
             else
             {
@@ -117,6 +131,16 @@ namespace PFGame.Player
         public override PlayerStateType GetStateType()
         {
             return PlayerStateType.Encounter;
+        }
+
+        public override PlayerUIModel GetUIModel()
+        {
+            return new PlayerUIModel
+            {
+                HideCharacterHUD = false,
+                DisplayTargets = s_displayTargetsList,
+                HasInvalidTarget = _targetCharacter != null && !_targetValid
+            };
         }
 
         void ProcessActiveCharacterMovement(PFCharacter activeCharacter, PFTaskComponent taskComponent, RaycastHit selectionHit)
@@ -182,7 +206,7 @@ namespace PFGame.Player
                 PFCombatComponent combatComponent = activeCharacter.GetComponent<PFCombatComponent>();
 
                 float pathLength = _currentPath.GetTotalLength();
-                byte actionCost = NavigationHelpers.ConvertPathLengthToActionCost(pathLength, activeCharacter.GetCurrentSpeed());
+                byte actionCost = NavigationHelpers.ConvertPathLengthToActionCost(_currentPath, pathLength, activeCharacter.GetCurrentSpeed());
 
                 ActionTaskParams strideTaskParams = new ActionTaskParams();
                 strideTaskParams.CharacterAction = new CharacterAction
@@ -232,15 +256,14 @@ namespace PFGame.Player
                 int strikeReach = CombatHelpers.GetMeleeReach(activeCharacter);
                 activeCharacter.NavigationComponent.CalculatePathWithinRangeAndLoS(targetCharacter.transform.position, strikeReach, _currentPathToTarget);
 
-                if (_currentPathToTarget.CompleteState != PathCompleteState.Complete)
-                    _currentPathToTarget = null;
-
-                _pathCost = _currentPathToTarget != null ? NavigationHelpers.ConvertPathLengthToActionCost(_currentPathToTarget.GetTotalLength(), activeCharacter.GetCurrentSpeed()) : 0;
+                _pathCost = _currentPathToTarget != null ? NavigationHelpers.ConvertPathLengthToActionCost(_currentPathToTarget, _currentPathToTarget.GetTotalLength(), activeCharacter.GetCurrentSpeed()) : 0;
 
                 _targetCharacter = targetCharacter;
+
+                ProcessTargetValidity(activeCharacter);
             }
 
-            if (_selectAction.WasPressedThisFrame() && _currentPathToTarget != null)
+            if (_selectAction.WasPressedThisFrame() && _targetValid && _currentPathToTarget != null)
             {
                 List<CharacterAction> actionsToPerform = new List<CharacterAction>(2);
                 actionsToPerform.Add(new CharacterAction(PFConstants.s_StrideGuid));
@@ -265,6 +288,27 @@ namespace PFGame.Player
                 SwitchToState(new PlayerWaitForActionState(activeCharacter));
                 return;
             }
+        }
+
+        void ProcessTargetValidity(PFCharacter activeCharacter)
+        {
+            byte actionsRemaining = activeCharacter.CombatComponent.GetRemainingActions();
+            if (actionsRemaining < (_pathCost + 1))
+            {
+                _targetValid = false;
+                _invalidTargetReason = ActionHelpers.GetInvalidTargetReasonString(InvalidTargetReason.NotEnoughActions, false);
+                return;
+            }
+
+            if(_currentPathToTarget == null || _currentPathToTarget.CompleteState != PathCompleteState.Complete)
+            {
+                _targetValid = false;
+                _invalidTargetReason = ActionHelpers.GetInvalidTargetReasonString(InvalidTargetReason.NoPath, false);
+                return;
+            }
+
+            _targetValid = true;
+            _invalidTargetReason = "";
         }
 
         void ClearCurrentPath()

@@ -46,9 +46,12 @@ namespace PFGame.Player
             return PlayerStateType.WaitForAction;
         }
 
-        public override bool ShouldHideHUD()
+        public override PlayerUIModel GetUIModel()
         {
-            return true;
+            return new PlayerUIModel
+            {
+                HideCharacterHUD = true,
+            };
         }
     }
 }

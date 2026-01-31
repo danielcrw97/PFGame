@@ -33,11 +33,6 @@ namespace PFGame.UI.Controller
             }
         }
 
-        public void Process()
-        {
-
-        }
-
         public void Cleanup()
         {
             List<ActionBarSlot> barSlots = _barView.GetBarSlots();

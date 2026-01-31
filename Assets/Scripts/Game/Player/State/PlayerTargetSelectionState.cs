@@ -43,16 +43,6 @@ namespace PFGame.Player
             _action = characterAction;
         }
 
-        public List<TargetSelectionDisplayParams> GetSelectedTargetDisplayParams()
-        {
-            return _displayTargets;
-        }
-
-        public bool HasInvalidTarget()
-        {
-            return _hasInvalidTarget;
-        }
-
         public override void OnEnter()
         {
             base.OnEnter();
@@ -150,6 +140,16 @@ namespace PFGame.Player
             {
                 OnSelectValidTarget(_currentTarget);
             }
+        }
+
+        public override PlayerUIModel GetUIModel()
+        {
+            return new PlayerUIModel
+            {
+                HideCharacterHUD = true,
+                DisplayTargets = _displayTargets,
+                HasInvalidTarget = _hasInvalidTarget
+            };
         }
 
         protected ref readonly ActionData GetActionData()
