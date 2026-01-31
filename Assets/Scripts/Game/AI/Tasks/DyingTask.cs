@@ -54,8 +54,6 @@ namespace PFGame.AI
 
             if (_character.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComponent))
             {
-                
-                combatComponent.SetCanAct(false);
                 combatComponent.TurnStartEvent += OnTurnStart;
             }
             
@@ -67,6 +65,7 @@ namespace PFGame.AI
 
         public void OnTurnStart()
         {
+            
             int DC = 10;
             if (_character.TryGetComponent<PFStatusComponent>(out PFStatusComponent statusComponent))
             {
@@ -139,11 +138,6 @@ namespace PFGame.AI
             UnityEngine.Debug.Log("The updated dying rank is: " + updatedDyingRank);
         }
         
-        public override void Process()
-        {
-            base.Process();
-            UnityEngine.Debug.Log("Processed the dying task");
-        }
         
         public override void OnExit()
         {
@@ -151,7 +145,6 @@ namespace PFGame.AI
             
             if (_character.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComponent))
             {
-                combatComponent.SetCanAct(true);
                 combatComponent.TurnStartEvent -= OnTurnStart;
             }
             

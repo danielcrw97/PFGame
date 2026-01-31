@@ -17,7 +17,7 @@ MonoBehaviour:
     SerializedBytes: 
     ReferencedUnityObjects:
     - {fileID: 11400000, guid: 22529d8f2c68eeb43bc5080efdb2af1f, type: 2}
-    - {fileID: 11400000, guid: ef0671c1672b4754fa2fe92b7469d32e, type: 2}
+    - {fileID: 11400000, guid: 1d044462615dc6e42b2a5296deabd9e8, type: 2}
     SerializedBytesString: 
     Prefab: {fileID: 0}
     PrefabModificationsReferencedUnityObjects: []
@@ -52,7 +52,7 @@ MonoBehaviour:
       Data: UnityEngine.Localization.Tables.TableEntryReference, Unity.Localization
     - Name: m_KeyId
       Entry: 3
-      Data: 12873101261766656
+      Data: 18286300356812800
     - Name: m_Key
       Entry: 1
       Data: 
@@ -87,7 +87,7 @@ MonoBehaviour:
     - Name: Modifiers
       Entry: 6
       Data: 
-    - Name: AddedActions
+    - Name: PassiveEffects
       Entry: 6
       Data: 
     - Name: ActionImmunity

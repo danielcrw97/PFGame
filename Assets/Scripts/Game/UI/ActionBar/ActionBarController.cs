@@ -49,15 +49,13 @@ namespace PFGame.UI.Controller
 
         public void UpdateForCharacter(PFHero hero)
         {
-            if (_currentHero) _currentHero.CombatComponent.OnCanActStateChanged -= Refresh;
             _currentHero = hero;
-            if (_currentHero) _currentHero.CombatComponent.OnCanActStateChanged += Refresh;
-
             Refresh();
         }
 
         public void Refresh()
         {
+            UnityEngine.Debug.Log("Refresh was called");
             PFCombatComponent combatComp = _currentHero.CombatComponent;
             byte actionsRemaining = combatComp ? combatComp.GetRemainingActions() : (byte)0;
 

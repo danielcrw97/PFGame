@@ -22,6 +22,7 @@ namespace PFGame.Status
     [Flags]
     public enum StatusInstanceFlags : byte
     {
+        None = 0,
         Forced
     }
 
@@ -63,7 +64,7 @@ namespace PFGame.Status
             }
         }
 
-        public bool IsImmuneToActionFromSource(Guid action, PFCharacter source)
+        public bool IsImmuneToActionFromSource(Guid action, IStatusSource source)
         {
             foreach(Status status in _statuses)
             {
@@ -79,7 +80,7 @@ namespace PFGame.Status
 
             return false;
         }
-        public ulong AddStatus(Guid statusGuid, PFCharacter source, PFDuration duration, byte rank = 1)
+        public ulong AddStatus(Guid statusGuid, IStatusSource source, PFDuration duration, byte rank = 1)
         {
             ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out bool success);
             if (!success)
@@ -93,15 +94,17 @@ namespace PFGame.Status
 
             STATUS_ID_COUNTER = (STATUS_ID_COUNTER + 1) == 0 ? 1 : STATUS_ID_COUNTER + 1;
             ulong statusInstanceID = STATUS_ID_COUNTER;
-
-            _statuses.Add(new Status
+            
+            var newStatus = new Status
             {
                 StatusGuid = statusGuid,
                 StatusInstanceID = statusInstanceID,
                 Duration = duration,
                 Source = source,
                 StatusRank = rank
-            });
+            };
+            
+            _statuses.Add(newStatus);
 
             if (_statusCount.ContainsKey(statusGuid))
             {
@@ -122,6 +125,15 @@ namespace PFGame.Status
             }
 
             TrySpawnStatusAddedText(in statusData, rank);
+            // add children
+
+            if (statusData._appliesConditions != null)
+            {
+                foreach (AppliesConditionData childCondition in statusData._appliesConditions)
+                {
+                    AddStatus(childCondition.ConditionRef.Guid.SysGuid, newStatus, new PFDuration(), (byte)childCondition.Rank);
+                }
+            }
             return statusInstanceID;
         }
         
@@ -255,6 +267,14 @@ namespace PFGame.Status
                         foreach(PFPassive passive in statusData.PassiveEffects)
                         {
                             _character.PassiveComponent.RemovePassive(passive);
+                        }
+                    }
+                    // and all children statuses as well
+                    if (statusData._appliesConditions != null)
+                    {
+                        foreach (AppliesConditionData childCondition in statusData._appliesConditions)
+                        {
+                            RemoveStatus(childCondition.ConditionRef.Guid.SysGuid);
                         }
                     }
                 }

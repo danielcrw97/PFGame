@@ -281,7 +281,15 @@ namespace PFGame.Combat
 
             if (activeCharacter.TryGetComponent<PFCombatComponent>(out PFCombatComponent combatComp))
             {
+                // let the turn start event fire
                 combatComp.OnTurnStart();
+                // but only begin turn task if able to act
+                if (!combatComp.GetCanAct())
+                {
+                    UnityEngine.Debug.Log("GameEncounterManager::BeginNewTurn - Active character cannot act, ending turn immediately.");
+                    EndCurrentTurn();
+                    return;
+                }
             }
 
             if ((activeCharacter is PFNPC) && activeCharacter.TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComp))

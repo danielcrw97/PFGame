@@ -5,6 +5,7 @@ using PFGame.Data;
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using PFGame.Status;
 using UnityEngine;
 
 namespace PFGame.Combat
@@ -29,17 +30,23 @@ namespace PFGame.Combat
 
         bool _inEncounter;
         byte _actionsRemaining;
-        bool _canAct = true;
-        public Action OnCanActStateChanged;
         MAPLevel _mapLevel;
 
-        PFCharacter _characterComp;
+        PFCharacter _characterComp; 
+        PFStatusComponent _statusComponent;
 
         public static readonly byte DefaultNumActions = 3;
 
         void Awake()
         {
             _characterComp = GetComponent<PFCharacter>();
+        }
+        
+
+        void Update()
+        {
+
+
         }
 
         public void OnAddedToEncounter()
@@ -78,6 +85,8 @@ namespace PFGame.Combat
             {
                 TurnStartEvent.Invoke();
             }
+
+            
         }
 
         public void OnTurnEnd()
@@ -178,14 +187,19 @@ namespace PFGame.Combat
             return closestEnemy;
         }
         
-        public void SetCanAct(bool canPerform)
-        {
-            _canAct = canPerform;
-            OnCanActStateChanged?.Invoke();
-        }
+
         public bool GetCanAct()
         {
-            return _canAct;
+            //check if this character can act
+            if (TryGetComponent(out PFStatusComponent statusComponent))
+            {
+                return
+                    !statusComponent.HasStatus(PFConstants.s_DyingStatusGuid) &&
+                    !statusComponent.HasStatus(PFConstants.s_UnconsciousStatusGuid);
+
+            }
+
+            return false;
         }
 
         void OnDestroy()

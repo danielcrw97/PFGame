@@ -51,7 +51,7 @@ MonoBehaviour:
       Data: UnityEngine.Localization.Tables.TableEntryReference, Unity.Localization
     - Name: m_KeyId
       Entry: 3
-      Data: 12872978070863872
+      Data: 18286285437673472
     - Name: m_Key
       Entry: 1
       Data: 
@@ -86,7 +86,7 @@ MonoBehaviour:
     - Name: Modifiers
       Entry: 6
       Data: 
-    - Name: AddedActions
+    - Name: PassiveEffects
       Entry: 6
       Data: 
     - Name: ActionImmunity
@@ -107,7 +107,7 @@ MonoBehaviour:
       Data: 
     - Name: MaxRank
       Entry: 3
-      Data: 4
+      Data: 1
     - Name: _appliesConditions
       Entry: 7
       Data: 2|System.Collections.Generic.List`1[[PFGame.Data.AppliesConditionData,

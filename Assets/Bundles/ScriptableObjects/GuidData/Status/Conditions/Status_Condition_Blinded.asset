@@ -50,7 +50,7 @@ MonoBehaviour:
       Data: UnityEngine.Localization.Tables.TableEntryReference, Unity.Localization
     - Name: m_KeyId
       Entry: 3
-      Data: 12873055887785984
+      Data: 18286302357495808
     - Name: m_Key
       Entry: 1
       Data: 
@@ -85,7 +85,7 @@ MonoBehaviour:
     - Name: Modifiers
       Entry: 6
       Data: 
-    - Name: AddedActions
+    - Name: PassiveEffects
       Entry: 6
       Data: 
     - Name: ActionImmunity

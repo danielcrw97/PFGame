@@ -142,7 +142,7 @@ MonoBehaviour:
       Data: 
     - Name: MaxRank
       Entry: 3
-      Data: 0
+      Data: 4
     - Name: _appliesConditions
       Entry: 6
       Data: 
