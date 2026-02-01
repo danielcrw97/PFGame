@@ -114,11 +114,19 @@ namespace PFGame.Player
             {
                 gridVisualsManager.SetMoveTargetNode(_currentPathToTarget.path[_currentPathToTarget.path.Count - 1]);
 
+                int successPercentage = 0;
+                if (_targetValid)
+                {
+                    ref readonly ActionData strikeData = ref GuidManagerMap.ActionManager.GetGuidObject(PFConstants.s_StrikeGuid);
+                    successPercentage = Mathf.RoundToInt(ActionHelpers.EstimateActionSuccessChance(in strikeData, activeCharacter, _targetCharacter) * 100.0f);
+                }
+
                 s_displayTargetsList.Add(new TargetSelectionDisplayParams
                 {
                     CurrentTarget = _targetCharacter,
                     IsValidTarget = _targetValid,
                     TotalActionCost = (byte)(_pathCost + 1),
+                    SuccessPercentage = successPercentage,
                     InvalidTargetReason = _invalidTargetReason != null ? _invalidTargetReason : ""
                 });
             }
@@ -305,6 +313,15 @@ namespace PFGame.Player
             {
                 _targetValid = false;
                 _invalidTargetReason = ActionHelpers.GetInvalidTargetReasonString(InvalidTargetReason.NoPath, false);
+                return;
+            }
+
+            ref readonly ActionData strikeAction = ref GuidManagerMap.ActionManager.GetGuidObject(PFConstants.s_StrikeGuid);
+            ActionHelperFlags helperFlags = ActionHelperFlags.IgnoreRange | ActionHelperFlags.IgnoreLoS;
+            if(!ActionHelpers.IsCharacterValidActionTarget(activeCharacter, _targetCharacter, new CharacterAction(PFConstants.s_StrikeGuid), in strikeAction, helperFlags, out InvalidActionOutput invalidOutput))
+            {
+                _targetValid = false;
+                _invalidTargetReason = ActionHelpers.GetInvalidTargetReasonString(invalidOutput.Reason, invalidOutput.Inverse);
                 return;
             }
 
