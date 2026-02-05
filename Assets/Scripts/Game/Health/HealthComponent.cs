@@ -21,6 +21,7 @@ namespace PFGame.Health
 
         public event Action<PFDamageEffect.DamageContext> E_HealthDepleted;
         public event Action<PFDamageEffect.DamageContext> E_DamageDealt;
+        public event Action E_HealthRestored;
         
 
         void Awake()
@@ -58,10 +59,12 @@ namespace PFGame.Health
 
         public void Heal(short health)
         {
-            if (health <= 0)
-                return;
-
             _currentHealth += health;
+            if (_currentHealth > _maxHealth)
+            {
+                _currentHealth = _maxHealth;
+            }
+            E_HealthRestored?.Invoke();
         }
 
    

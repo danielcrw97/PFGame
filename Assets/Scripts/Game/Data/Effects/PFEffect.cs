@@ -193,6 +193,7 @@ namespace PFGame.Data
             DealDamage(ref context, diceResult, DamageRoll.DamageType);
         }
     }
+    
 
     public class PFEffectSpawnProjectile : PFEffect
     {
@@ -286,6 +287,28 @@ namespace PFGame.Data
                 return;
 
             targetStatusComp.RemoveStatus(StatusGuid.GetGuid());
+        }
+
+        public override bool TriggersResultFeedback()
+        {
+            return true;
+        }
+    }
+    
+    public class PFEffectHeal : PFEffect
+    {
+        public DiceRoll DiceRoll;
+
+        public override void ApplyEffect(ref EffectContext context)
+        {
+
+            PFCharacter character = GetEffectCharacter(ref context);
+            if (!character || !character.TryGetComponent<HealthComponent>(out HealthComponent targetHealthComp))
+                return;
+
+            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
+            int healAmount = diceManager.RollDice(DiceRoll, out int diceNumber);
+            targetHealthComp.Heal((short)healAmount);
         }
 
         public override bool TriggersResultFeedback()

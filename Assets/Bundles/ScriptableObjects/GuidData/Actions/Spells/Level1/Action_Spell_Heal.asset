@@ -1,0 +1,352 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67dab2842d3cceb499b17e45200cddf2, type: 3}
+  m_Name: Action_Spell_Heal
+  m_EditorClassIdentifier: Assembly-CSharp::PFGame.Data.ActionSO
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: Guid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: 6e1b429240474108bd7c8ec3a65b458d
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ActionData
+      Entry: 7
+      Data: PFGame.Data.ActionData, Assembly-CSharp
+    - Name: Name
+      Entry: 7
+      Data: 0|UnityEngine.Localization.LocalizedString, Unity.Localization
+    - Name: m_TableReference
+      Entry: 7
+      Data: UnityEngine.Localization.Tables.TableReference, Unity.Localization
+    - Name: m_TableCollectionName
+      Entry: 1
+      Data: GUID:03c503e3ff81b1e488f9442d9005d95c
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: m_TableEntryReference
+      Entry: 7
+      Data: UnityEngine.Localization.Tables.TableEntryReference, Unity.Localization
+    - Name: m_KeyId
+      Entry: 3
+      Data: 17549683279142912
+    - Name: m_Key
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: m_FallbackState
+      Entry: 3
+      Data: 0
+    - Name: m_WaitForCompletion
+      Entry: 5
+      Data: false
+    - Name: m_LocalVariables
+      Entry: 7
+      Data: 1|System.Collections.Generic.List`1[[UnityEngine.Localization.SmartFormat.PersistentVariables.VariableNameValuePair,
+        Unity.Localization]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ActionCost
+      Entry: 3
+      Data: 1
+    - Name: Traits
+      Entry: 3
+      Data: 3584
+    - Name: WeaponTraits
+      Entry: 3
+      Data: 0
+    - Name: SelectionType
+      Entry: 3
+      Data: 0
+    - Name: SelectionFlags
+      Entry: 3
+      Data: 0
+    - Name: NumTargets
+      Entry: 3
+      Data: 0
+    - Name: TargetCondition
+      Entry: 6
+      Data: 
+    - Name: RangeConstant
+      Entry: 3
+      Data: 0
+    - Name: RangeExpression
+      Entry: 7
+      Data: 2|PFGame.Data.PFExpressionTouchRange, Assembly-CSharp
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Behaviours
+      Entry: 7
+      Data: 3|System.Collections.Generic.List`1[[PFGame.Data.PFBehaviour, Assembly-CSharp]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 1
+    - Name: 
+      Entry: 7
+      Data: 4|PFGame.Data.PFBehaviourAbilityTask, Assembly-CSharp
+    - Name: Check
+      Entry: 7
+      Data: PFGame.Data.PFCheck, Assembly-CSharp
+    - Name: CheckProficiency
+      Entry: 3
+      Data: 0
+    - Name: DCProficiency
+      Entry: 3
+      Data: 0
+    - Name: CharacterToPerformCheck
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: BasicDamage
+      Entry: 6
+      Data: 
+    - Name: Effects
+      Entry: 7
+      Data: PFGame.Data.EffectBlock, Assembly-CSharp
+    - Name: CritSuccessEffects
+      Entry: 6
+      Data: 
+    - Name: SuccessEffects
+      Entry: 6
+      Data: 
+    - Name: FailureEffects
+      Entry: 6
+      Data: 
+    - Name: CritFailureEffects
+      Entry: 6
+      Data: 
+    - Name: CommonEffects
+      Entry: 7
+      Data: 5|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect, Assembly-CSharp]],
+        mscorlib
+    - Name: 
+      Entry: 12
+      Data: 2
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.ConditionalEffect, Assembly-CSharp
+    - Name: Condition
+      Entry: 7
+      Data: 6|PFGame.Data.PFConditionHasMonsterTrait, Assembly-CSharp
+    - Name: MonsterTrait
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Effect
+      Entry: 6
+      Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.ConditionalEffect, Assembly-CSharp
+    - Name: Condition
+      Entry: 7
+      Data: 7|PFGame.Data.PFConditionNot, Assembly-CSharp
+    - Name: Condition
+      Entry: 7
+      Data: 8|PFGame.Data.PFConditionHasMonsterTrait, Assembly-CSharp
+    - Name: MonsterTrait
+      Entry: 3
+      Data: 2
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Effect
+      Entry: 7
+      Data: 9|PFGame.Data.PFEffectHeal, Assembly-CSharp
+    - Name: CharacterEnum
+      Entry: 3
+      Data: 1
+    - Name: DiceRoll
+      Entry: 7
+      Data: PFGame.Dice.DiceRoll, Assembly-CSharp
+    - Name: DiceType
+      Entry: 3
+      Data: 8
+    - Name: NumDice
+      Entry: 3
+      Data: 1
+    - Name: Bonus
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: TargetIdentifier
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AnimClip
+      Entry: 7
+      Data: 10|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
+        UnityEngine.AnimationModule]], Unity.Addressables
+    - Name: m_AssetGUID
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectName
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectType
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectGUID
+      Entry: 6
+      Data: 
+    - Name: m_EditorAssetChanged
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: AnimationType
+      Entry: 3
+      Data: 0
+    - Name: AbilityVFX
+      Entry: 7
+      Data: PFGame.VFX.VFXSpawnInfo, Assembly-CSharp
+    - Name: VFXPrefab
+      Entry: 7
+      Data: 11|UnityEngine.AddressableAssets.AssetReferenceGameObject, Unity.Addressables
+    - Name: m_AssetGUID
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectName
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectType
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectGUID
+      Entry: 6
+      Data: 
+    - Name: m_EditorAssetChanged
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: CharacterSpawnEnum
+      Entry: 3
+      Data: 0
+    - Name: CharacterSpawnBone
+      Entry: 3
+      Data: 0
+    - Name: Offset
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 4
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: Flags
+      Entry: 3
+      Data: 0
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: ActionScorer
+      Entry: 6
+      Data: 
+    - Name: ActionImage
+      Entry: 7
+      Data: 12|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+        UnityEngine.CoreModule]], Unity.Addressables
+    - Name: m_AssetGUID
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectName
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectType
+      Entry: 6
+      Data: 
+    - Name: m_SubObjectGUID
+      Entry: 6
+      Data: 
+    - Name: m_EditorAssetChanged
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 

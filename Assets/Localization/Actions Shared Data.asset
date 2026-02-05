@@ -31,6 +31,10 @@ MonoBehaviour:
     m_Key: Breathe_Fire
     m_Metadata:
       m_Items: []
+  - m_Id: 17549683279142912
+    m_Key: Heal
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -18,6 +18,7 @@ namespace PFGame.Data
     public enum MonsterTraits
     {
         None = 0,
+        Undead = 1 << 1,
     }
 
     [System.Flags]
@@ -33,6 +34,8 @@ namespace PFGame.Data
         Mental = 1 << 7,
         Hostile = 1 << 8,
         Manipulate = 1 << 9,
+        Healing = 1 << 10,
+        Vitality = 1 << 11,
     }
 
     [System.Flags]

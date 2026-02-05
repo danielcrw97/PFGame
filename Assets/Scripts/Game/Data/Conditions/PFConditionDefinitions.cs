@@ -56,4 +56,21 @@ namespace PFGame.Data
             return InvalidTargetReason.IsEnemy;
         }
     }
+    
+    public class PFConditionHasMonsterTrait : PFCondition
+    {
+        public MonsterTraits MonsterTrait;
+        protected override bool EvaluateInternal(ConditionContext context, ref ConditionOutput output)
+        {
+            if (!context.Target.CharacterTarget)
+                return false;
+
+            return CharacterHelpers.HasMonsterTrait(context.Target.CharacterTarget, MonsterTrait);
+        }
+
+        protected override InvalidTargetReason GetInvalidReason()
+        {
+            return InvalidTargetReason.None;
+        }
+    }
 }

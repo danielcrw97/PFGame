@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using PFGame.Combat;
 
 namespace PFGame.Data
 {
@@ -56,4 +57,18 @@ namespace PFGame.Data
             return 5;
         }
     }
+    
+    public class PFExpressionTouchRange : PFExpression
+    {
+
+        public override int Evaluate(PFExpressionContext expressionContext)
+        {
+            if (!expressionContext.Character)
+                return 0;
+
+            return CombatHelpers.GetMeleeReach(expressionContext.Character);
+        }
+    }
+    
+    
 }

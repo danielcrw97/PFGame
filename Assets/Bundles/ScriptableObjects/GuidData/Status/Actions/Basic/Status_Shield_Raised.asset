@@ -97,6 +97,12 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: MaxRank
+      Entry: 3
+      Data: 0
+    - Name: _appliesConditions
+      Entry: 6
+      Data: 
     - Name: 
       Entry: 8
       Data: 

@@ -1,5 +1,7 @@
 using System;
+using PFGame.Data;
 using Unity.Collections;
+using Unity.Properties;
 using UnityEditor.ShaderKeywordFilter;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -20,6 +22,8 @@ namespace PFGame.Character
         public sbyte ArmorClass;
 
         public short BaseHP;
+        
+        public MonsterTraits MonsterTraits;
     }
 }
 
