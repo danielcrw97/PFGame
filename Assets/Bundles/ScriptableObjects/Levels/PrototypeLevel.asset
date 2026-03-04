@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: PrototypeLevel
   m_EditorClassIdentifier: 
   SceneRef:
-    m_AssetGUID: 99c9720ab356a0642a771bea13969a05
+    m_AssetGUID: cb2563f426901f047bf7de65b34b1741
     m_SubObjectName: 
     m_SubObjectType: 
     m_SubObjectGUID: 
-    m_EditorAssetChanged: 0
+    m_EditorAssetChanged: 1
   LevelName: PrototypeScene
   SpawnPosition: {x: 0, y: 0, z: -3}
   SpawnFacingDir: {x: 0, y: 0, z: 0}
