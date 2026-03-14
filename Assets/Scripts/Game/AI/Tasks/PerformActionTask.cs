@@ -50,6 +50,9 @@ namespace PFGame.AI
                 return;
             }
 
+            if (_taskParams.ActionContext.CalculatedPath != null)
+                _taskParams.ActionContext.CalculatedPath.Claim(this);
+
             if(GetCharacter().TryGetComponent<PFCombatComponent>(out _combatComponent))
             {
                 if(!_taskParams.MakeActionFree)
@@ -111,6 +114,9 @@ namespace PFGame.AI
             base.OnExit();
 
             ref readonly ActionData actionData = ref GuidManagerMap.ActionManager.GetGuidObject(_taskParams.CharacterAction.ActionGuid);
+
+            if (_taskParams.ActionContext.CalculatedPath != null)
+                _taskParams.ActionContext.CalculatedPath.Release(this);
 
             if (_combatComponent)
             {

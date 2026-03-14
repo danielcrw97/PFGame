@@ -130,6 +130,31 @@ namespace PFGame.Combat
             }
         }
 
+        public PFCharacter GetNearestEnemy(PFCharacter character)
+        {
+            RelationshipComponent characterRelationship = character.RelationshipComponent;
+            if (!characterRelationship)
+                return null;
+
+            PFCharacter closestEnemy = null;
+            float closestDistSq = float.MaxValue;
+            foreach(EncounterParticipant encounterParticipant in _orderedParticipants)
+            {
+                if(encounterParticipant.Character.RelationshipComponent != null && 
+                    encounterParticipant.Character.RelationshipComponent.GetRelationshipToCharacter(character) == Relationship.Enemy)
+                {
+                    float distanceToEnemySq = (encounterParticipant.Character.transform.position - character.transform.position).sqrMagnitude;
+                    if(distanceToEnemySq < closestDistSq)
+                    {
+                        closestEnemy = encounterParticipant.Character;
+                        closestDistSq = distanceToEnemySq;
+                    }
+                }
+            }
+
+            return closestEnemy;
+        }
+
         bool CanAddToEncounter(PFCharacter character)
         {
             if (_participants.Contains(character.GetInstanceID()))

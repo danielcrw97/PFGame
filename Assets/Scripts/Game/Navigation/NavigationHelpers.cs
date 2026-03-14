@@ -24,6 +24,11 @@ namespace PFGame.Navigation
             return singleActionReachableSpeed;
         }
 
+        public static int ConvertRemainingActionsToNodeDistance(sbyte currentSpeed, byte remainingActions)
+        {
+            return ConvertPFSpeedToNodeDistance(currentSpeed) * remainingActions;
+        }
+
         public static byte ConvertPathLengthToActionCost(Pathfinding.Path path, float pathLength, sbyte currentSpeed)
         {
             if (path.path.IsNullOrEmpty())
@@ -31,6 +36,7 @@ namespace PFGame.Navigation
 
             if (path.StartNode == path.EndNode)
                 return 0;
+
 
             float gridNodeSize = AstarPath.active.data.gridGraph.nodeSize;
             float numNodes = pathLength / gridNodeSize;

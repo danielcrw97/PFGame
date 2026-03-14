@@ -16,12 +16,15 @@ namespace PFGame
         {
             base.Init();
 
+            // TODO Init ABPath pool for use
+            /*
             for(int i = 0; i < _abPathPoolSize; ++i)
             {
                 ABPath abPath = ABPath.Construct(Vector3.zero, Vector3.zero);
                 abPath.Claim(this);
                 abPath.Release(this);
             }
+            */
         }
 
         public async override UniTask OnLoadLevel(LevelData levelData)

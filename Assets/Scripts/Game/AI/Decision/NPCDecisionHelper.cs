@@ -129,6 +129,25 @@ namespace PFGame.AI
                 await UniTask.NextFrame();
             }
 
+            // Backup to just moving to the nearest enemy
+            if(_decisionOutput.BestAction.ActionGuid == Guid.Empty)
+            {
+                GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+                PFCharacter closestEnemy = encounterManager.GetNearestEnemy(_source);
+                if(closestEnemy != null)
+                {
+                    ABPath nearestPath = _navComponent.CalculateNearestPathToPosition(closestEnemy.transform.position);
+                    
+                    _decisionOutput = new NPCDecisionOutput
+                    {
+                        BestAction = new CharacterAction(PFConstants.s_StrideGuid),
+                        BestTarget = nearestPath != null ? new PFTarget((Vector3)nearestPath.EndNode.position) : new PFTarget(closestEnemy.transform.position),
+                        ActionCost = _source.CombatComponent.GetRemainingActions(),
+                        ActionPath = nearestPath
+                    };
+                }
+            }
+
             _finishedCalculation = true;
         }
 

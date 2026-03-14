@@ -62,7 +62,7 @@ namespace PFGame.AI
 
                 NPCDecisionOutput decisionOutput = _decisionHelper.GetDecisionOutput();
                 CharacterAction bestAction = decisionOutput.BestAction;
-                Guid bestActionGuid = bestAction.ActionGuid; ;
+                Guid bestActionGuid = bestAction.ActionGuid;
 
                 if(bestActionGuid != Guid.Empty)
                 {
