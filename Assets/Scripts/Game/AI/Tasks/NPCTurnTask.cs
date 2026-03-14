@@ -73,7 +73,7 @@ namespace PFGame.AI
                         CalculatedPath = decisionOutput.ActionPath,
                     };
 
-                    if (decisionOutput.ActionPath != null)
+                    if (decisionOutput.ActionPath != null && decisionOutput.BestAction.ActionGuid != PFConstants.s_StrideGuid)
                     {
                         // Perform two actions, striding first to a already calculated position
                         // TODO not sure about allocating here - fine for now
