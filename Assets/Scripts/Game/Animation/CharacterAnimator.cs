@@ -27,6 +27,7 @@ namespace PFGame.Animation
         static readonly int _inCombatHash = Animator.StringToHash("InCombat");
         static readonly int _rhAttackHash = Animator.StringToHash("RHAttack");
         static readonly int _triggerAbilityHash = Animator.StringToHash("TriggerAbility");
+        static readonly int _isProneHash = Animator.StringToHash("Prone");
         private static readonly int _killedTriggerHash = Animator.StringToHash("IsKilled");
 
         int _lowerBodyMovementLayerIndex;
@@ -65,6 +66,8 @@ namespace PFGame.Animation
             const float movementLayerWeightThreshold = 0.2f;
             float movementWeight = Mathf.Clamp(currentSpeed / movementLayerWeightThreshold, 0.0f, 1.0f);
             _animator.SetLayerWeight(_lowerBodyMovementLayerIndex, movementWeight);
+
+            _animator.SetBool(_isProneHash, _character.StatusComponent.IsProne());
         }
 
         public void SetInCombat(bool inCombat)

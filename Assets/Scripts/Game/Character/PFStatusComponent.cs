@@ -73,6 +73,25 @@ namespace PFGame.Status
 
             return false;
         }
+
+        public bool StatusPreventsMovement()
+        {
+            foreach(Status status in _statuses)
+            {
+                ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.GetGuidObject(status.StatusGuid);
+
+                if (statusData.Flags.HasFlag(StatusFlags.PreventMovement))
+                    return true;
+            }
+
+            return false;
+        }
+
+        public bool IsProne()
+        {
+            return HasStatus(PFConstants.s_ProneGuid);
+        }
+
         public ulong AddStatus(Guid statusGuid, PFCharacter source, PFDuration duration, byte rank = 1)
         {
             ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out bool success);

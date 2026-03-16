@@ -28,11 +28,19 @@ namespace PFGame.Data
         AllowDuplicates = 1 << 0,
     }
 
+    [Flags]
+    public enum ActionFlags : byte
+    {
+        None = 0,
+        AllowWhileProne = 1 << 0,
+    }
+
     public struct ActionData
     {
         [Header("General")]
         public LocalizedString Name;
         public byte ActionCost;
+        public ActionFlags ActionFlags;
 
         [Header("Traits")]
         public ActionTraits Traits;

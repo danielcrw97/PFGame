@@ -15,6 +15,7 @@ namespace PFGame.Data
         ImmunityToActionsFromSource = 1 << 3,
         RemoveOnModifierApplied = 1 << 4,
         Invisible = 1 << 5,
+        PreventMovement = 1 << 6,
     }
 
     public struct StatusData

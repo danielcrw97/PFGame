@@ -1,19 +1,13 @@
-﻿using Data;
-using HighlightPlus;
-using Library.Math;
+﻿using Library.Math;
 using PFGame.Character;
 using PFGame.Data;
 using PFGame.Debug;
 using PFGame.Equipment;
 using PFGame.Navigation;
-using PFGame.Spell;
 using PFGame.Weapon;
 using Sirenix.Utilities;
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Localization.Plugins.XLIFF.V12;
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
 
 namespace PFGame.Combat
@@ -172,7 +166,7 @@ namespace PFGame.Combat
             {
                 ref readonly SpellData spellData = ref GuidManagerMap.SpellManager.TryGetGuidObject(characterAction.SpellGuid, out bool success);
 
-                if (success)
+                if (success) 
                 {
                     Spell.KnownSpell knownSpell = new Spell.KnownSpell
                     {
@@ -183,6 +177,11 @@ namespace PFGame.Combat
                     if (!characterAction.SpellbookSource.CanCastSpell(knownSpell))
                         return false;
                 }
+            }
+
+            if(source.StatusComponent.IsProne() && !actionData.ActionFlags.HasFlag(ActionFlags.AllowWhileProne))
+            {
+                return false;
             }
 
             return true;

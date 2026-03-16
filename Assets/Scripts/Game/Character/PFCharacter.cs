@@ -192,6 +192,9 @@ namespace PFGame.Character
 
         public sbyte GetCurrentSpeed()
         {
+            if (!CanMove())
+                return 0;
+
             const int minSpeed = 5;
             const int maxSpeed = 100;
 
@@ -214,6 +217,14 @@ namespace PFGame.Character
 
             sbyte finalAC = acModifierBlock.GetResultFromModifiers(_characterData.ArmorClass);
             return _characterData.ArmorClass;
+        }
+
+        public bool CanMove()
+        {
+            if (_statusComponent.StatusPreventsMovement())
+                return false;
+
+            return true;
         }
 
         protected void InitComponentsFromCharacterData()
