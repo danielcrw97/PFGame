@@ -82,6 +82,9 @@ MonoBehaviour:
     - Name: ActionCost
       Entry: 3
       Data: 2
+    - Name: ActionFlags
+      Entry: 3
+      Data: 0
     - Name: Traits
       Entry: 3
       Data: 784

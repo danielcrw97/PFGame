@@ -22,7 +22,6 @@ namespace PFGame.Data
     {
         public LocalizedString Name;
         public StatusFlags Flags;
-        public PFModifier[] Modifiers;
         public PFPassive[] PassiveEffects; 
         public GuidObjectRef<ActionSO> ActionImmunity;
     }

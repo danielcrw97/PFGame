@@ -82,9 +82,6 @@ MonoBehaviour:
     - Name: Flags
       Entry: 3
       Data: 0
-    - Name: Modifiers
-      Entry: 6
-      Data: 
     - Name: PassiveEffects
       Entry: 7
       Data: 2|PFGame.Passive.PFPassive[], Assembly-CSharp

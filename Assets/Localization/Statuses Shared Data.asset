@@ -27,6 +27,10 @@ MonoBehaviour:
     m_Key: Off_Guard
     m_Metadata:
       m_Items: []
+  - m_Id: 34380832977182720
+    m_Key: Prone
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

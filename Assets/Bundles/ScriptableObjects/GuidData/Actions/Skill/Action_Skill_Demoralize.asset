@@ -34,11 +34,57 @@ MonoBehaviour:
       Entry: 7
       Data: PFGame.Data.ActionData, Assembly-CSharp
     - Name: Name
-      Entry: 6
+      Entry: 7
+      Data: 0|UnityEngine.Localization.LocalizedString, Unity.Localization
+    - Name: m_TableReference
+      Entry: 7
+      Data: UnityEngine.Localization.Tables.TableReference, Unity.Localization
+    - Name: m_TableCollectionName
+      Entry: 1
+      Data: GUID:03c503e3ff81b1e488f9442d9005d95c
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: m_TableEntryReference
+      Entry: 7
+      Data: UnityEngine.Localization.Tables.TableEntryReference, Unity.Localization
+    - Name: m_KeyId
+      Entry: 3
+      Data: 33629375332081664
+    - Name: m_Key
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: m_FallbackState
+      Entry: 3
+      Data: 0
+    - Name: m_WaitForCompletion
+      Entry: 5
+      Data: false
+    - Name: m_LocalVariables
+      Entry: 7
+      Data: 1|System.Collections.Generic.List`1[[UnityEngine.Localization.SmartFormat.PersistentVariables.VariableNameValuePair,
+        Unity.Localization]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
       Data: 
     - Name: ActionCost
       Entry: 3
       Data: 1
+    - Name: ActionFlags
+      Entry: 3
+      Data: 0
     - Name: Traits
       Entry: 3
       Data: 504
@@ -56,10 +102,10 @@ MonoBehaviour:
       Data: 0
     - Name: TargetCondition
       Entry: 7
-      Data: 0|PFGame.Data.PFConditionNot, Assembly-CSharp
+      Data: 2|PFGame.Data.PFConditionNot, Assembly-CSharp
     - Name: Condition
       Entry: 7
-      Data: 1|PFGame.Data.PFConditionIsSelf, Assembly-CSharp
+      Data: 3|PFGame.Data.PFConditionIsSelf, Assembly-CSharp
     - Name: 
       Entry: 8
       Data: 
@@ -74,14 +120,14 @@ MonoBehaviour:
       Data: 
     - Name: Behaviours
       Entry: 7
-      Data: 2|System.Collections.Generic.List`1[[PFGame.Data.PFBehaviour, Assembly-CSharp]],
+      Data: 4|System.Collections.Generic.List`1[[PFGame.Data.PFBehaviour, Assembly-CSharp]],
         mscorlib
     - Name: 
       Entry: 12
       Data: 1
     - Name: 
       Entry: 7
-      Data: 3|PFGame.Data.PFBehaviourAbilityTask, Assembly-CSharp
+      Data: 5|PFGame.Data.PFBehaviourAbilityTask, Assembly-CSharp
     - Name: Check
       Entry: 7
       Data: PFGame.Data.PFCheck, Assembly-CSharp
@@ -105,7 +151,7 @@ MonoBehaviour:
       Data: PFGame.Data.EffectBlock, Assembly-CSharp
     - Name: CritSuccessEffects
       Entry: 7
-      Data: 4|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect, Assembly-CSharp]],
+      Data: 6|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect, Assembly-CSharp]],
         mscorlib
     - Name: 
       Entry: 12
@@ -118,7 +164,7 @@ MonoBehaviour:
       Data: 
     - Name: Effect
       Entry: 7
-      Data: 5|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
+      Data: 7|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
     - Name: CharacterEnum
       Entry: 3
       Data: 1
@@ -170,7 +216,7 @@ MonoBehaviour:
       Data: 
     - Name: SuccessEffects
       Entry: 7
-      Data: 6|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect, Assembly-CSharp]],
+      Data: 8|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect, Assembly-CSharp]],
         mscorlib
     - Name: 
       Entry: 12
@@ -183,7 +229,7 @@ MonoBehaviour:
       Data: 
     - Name: Effect
       Entry: 7
-      Data: 7|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
+      Data: 9|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
     - Name: CharacterEnum
       Entry: 3
       Data: 1
@@ -241,8 +287,8 @@ MonoBehaviour:
       Data: 
     - Name: CommonEffects
       Entry: 7
-      Data: 8|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect, Assembly-CSharp]],
-        mscorlib
+      Data: 10|System.Collections.Generic.List`1[[PFGame.Data.ConditionalEffect,
+        Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
       Data: 1
@@ -254,7 +300,7 @@ MonoBehaviour:
       Data: 
     - Name: Effect
       Entry: 7
-      Data: 9|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
+      Data: 11|PFGame.Data.PFEffectApplyStatus, Assembly-CSharp
     - Name: CharacterEnum
       Entry: 3
       Data: 1
@@ -309,7 +355,7 @@ MonoBehaviour:
       Data: 
     - Name: AnimClip
       Entry: 7
-      Data: 10|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
+      Data: 12|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.AnimationClip,
         UnityEngine.AnimationModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 1
@@ -380,7 +426,7 @@ MonoBehaviour:
       Data: 
     - Name: ActionImage
       Entry: 7
-      Data: 11|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
+      Data: 13|UnityEngine.AddressableAssets.AssetReferenceT`1[[UnityEngine.Sprite,
         UnityEngine.CoreModule]], Unity.Addressables
     - Name: m_AssetGUID
       Entry: 1

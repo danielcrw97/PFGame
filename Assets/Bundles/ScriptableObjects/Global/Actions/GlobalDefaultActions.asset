@@ -27,7 +27,7 @@ MonoBehaviour:
         Assembly-CSharp]], Assembly-CSharp]], mscorlib
     - Name: 
       Entry: 12
-      Data: 1
+      Data: 2
     - Name: 
       Entry: 7
       Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.ActionSO, Assembly-CSharp]],
@@ -38,6 +38,22 @@ MonoBehaviour:
     - Name: SysGuid
       Entry: 2
       Data: 7e20f55905ea4a43b4c26b99e42a1bad
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: PFGame.Data.GuidObjectRef`1[[PFGame.Data.ActionSO, Assembly-CSharp]],
+        Assembly-CSharp
+    - Name: SysGuid
+      Entry: 7
+      Data: Library.SGuid, Assembly-CSharp
+    - Name: SysGuid
+      Entry: 2
+      Data: 92096464ad4a44c4b5428a1482724d3b
     - Name: 
       Entry: 8
       Data: 

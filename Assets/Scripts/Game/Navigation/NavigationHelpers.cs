@@ -19,6 +19,9 @@ namespace PFGame.Navigation
 
         public static int ConvertPFSpeedToNodeDistance(sbyte currentSpeed)
         {
+            if (currentSpeed == 0)
+                return 0;
+
             float gridNodeSize = AstarPath.active.data.gridGraph.nodeSize;
             int singleActionReachableSpeed = ((int)((gridNodeSize * 1000.0f * currentSpeed) / SpeedPerNode)) + ((int)(1000.0f * gridNodeSize));
             return singleActionReachableSpeed;

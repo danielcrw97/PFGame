@@ -39,9 +39,6 @@ MonoBehaviour:
     - Name: Flags
       Entry: 3
       Data: 40
-    - Name: Modifiers
-      Entry: 6
-      Data: 
     - Name: PassiveEffects
       Entry: 6
       Data: 

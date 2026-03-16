@@ -30,6 +30,10 @@ MonoBehaviour:
     m_Localized: Breathe Fire
     m_Metadata:
       m_Items: []
+  - m_Id: 33627709576830976
+    m_Localized: Trip
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

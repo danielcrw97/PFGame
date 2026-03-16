@@ -31,6 +31,14 @@ MonoBehaviour:
     m_Key: Breathe_Fire
     m_Metadata:
       m_Items: []
+  - m_Id: 33627709576830976
+    m_Key: Trip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33629375332081664
+    m_Key: Demoralize
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

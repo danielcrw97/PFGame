@@ -213,6 +213,13 @@ namespace PFGame.Combat
         {
             invalidTargetOutput = new InvalidActionOutput();
 
+            // Cannot self target with hostile actions
+            if(actionData.Traits.HasFlag(ActionTraits.Hostile) && source == target.CharacterTarget)
+            {
+                invalidTargetOutput.Reason = InvalidTargetReason.IsSelf;
+                return false;
+            }
+
             int actionRange = ActionHelpers.GetRangeForAction(source, in actionData);
             float maxRealDist = NavigationHelpers.ConvertPFDistanceToRangeDistance(actionRange);
             if (!flags.HasFlag(ActionHelperFlags.IgnoreRange) && (target.GetPosition().GetXZDist(source.transform.position) >= maxRealDist))

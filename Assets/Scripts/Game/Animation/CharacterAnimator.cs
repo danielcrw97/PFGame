@@ -44,7 +44,7 @@ namespace PFGame.Animation
                 _animator.runtimeAnimatorController = _overrides;
             }
 
-            _lowerBodyMovementLayerIndex = _animator.GetLayerIndex("Movement_Override");
+            _lowerBodyMovementLayerIndex = _animator.GetLayerIndex("Combat_Movement_Override");
         }
 
         public void SetAnimatorOverrides(AnimatorOverrideController overrides)
@@ -64,7 +64,9 @@ namespace PFGame.Animation
             _animator.SetFloat(_speedHash, currentSpeed);
 
             const float movementLayerWeightThreshold = 0.2f;
-            float movementWeight = Mathf.Clamp(currentSpeed / movementLayerWeightThreshold, 0.0f, 1.0f);
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+
+            float movementWeight = encounterManager.IsInEncounter(_character) ? Mathf.Clamp(currentSpeed / movementLayerWeightThreshold, 0.0f, 1.0f) : 0.0f;
             _animator.SetLayerWeight(_lowerBodyMovementLayerIndex, movementWeight);
 
             _animator.SetBool(_isProneHash, _character.StatusComponent.IsProne());
