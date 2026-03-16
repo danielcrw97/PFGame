@@ -163,7 +163,8 @@ namespace PFGame.Combat
         {
             if (!source.CombatComponent)
                 return false;
-
+            if (!source.CombatComponent.GetCanAct())
+                return false;
             byte baseActionCost = actionData.ActionCost;
             if (baseActionCost > source.CombatComponent.GetRemainingActions())
                 return false;

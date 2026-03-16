@@ -45,11 +45,16 @@ namespace PFGame.UI.Controller
         public void UpdateForCharacter(PFHero hero)
         {
             _currentHero = hero;
+            Refresh();
+        }
 
-            PFCombatComponent combatComp = hero.CombatComponent;
+        public void Refresh()
+        {
+            UnityEngine.Debug.Log("Refresh was called");
+            PFCombatComponent combatComp = _currentHero.CombatComponent;
             byte actionsRemaining = combatComp ? combatComp.GetRemainingActions() : (byte)0;
 
-            _barView.UpdateActionBarWithActions(hero, hero.GetActionBarList());
+            _barView.UpdateActionBarWithActions(_currentHero, _currentHero.GetActionBarList());
         }
 
         public void HideBar()

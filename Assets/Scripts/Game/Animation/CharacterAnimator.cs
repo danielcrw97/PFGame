@@ -28,6 +28,8 @@ namespace PFGame.Animation
         static readonly int _rhAttackHash = Animator.StringToHash("RHAttack");
         static readonly int _triggerAbilityHash = Animator.StringToHash("TriggerAbility");
         private static readonly int _killedTriggerHash = Animator.StringToHash("IsKilled");
+        private static readonly int _recoveredFromDyingTriggerHash = Animator.StringToHash("IsRecovered");
+        private static readonly int _isDyingTriggerHash = Animator.StringToHash("IsDying");
 
         int _lowerBodyMovementLayerIndex;
 
@@ -90,6 +92,16 @@ namespace PFGame.Animation
         public void TriggerDeath()
         {
             _animator.SetTrigger(_killedTriggerHash);
+        }
+        
+        public void TriggerDying()
+        {
+            _animator.SetTrigger(_isDyingTriggerHash);
+        }
+
+        public void TriggerRecoveredFromDying()
+        {
+            _animator.SetTrigger(_recoveredFromDyingTriggerHash);
         }
         
 

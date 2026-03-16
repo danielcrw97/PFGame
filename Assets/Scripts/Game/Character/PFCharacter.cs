@@ -43,10 +43,11 @@ namespace PFGame.Character
         Thievery,
         AC,
         Perception,
+        DeathSavingThrow,
 
     }
 
-    public class PFCharacter : MonoBehaviour
+    public class PFCharacter : MonoBehaviour, IStatusSource
     {
         [SerializeField, HideInPlayMode]
         PFCombatComponent _combatComponent;
@@ -116,8 +117,7 @@ namespace PFGame.Character
         {
             GetComponents<ICharacterComponent>(_characterComponents);
             PopulateActions();
-
-            _healthComponent.E_HealthDepleted += OnDeath;
+            _healthComponent.E_HealthDepleted += OnHealthDepleted;
         }
 
         public string GetCharacterName()
@@ -243,16 +243,14 @@ namespace PFGame.Character
             _availableActions.Add(characterAction);
         }
 
-        protected virtual void OnDeath()
+        protected virtual void OnHealthDepleted(PFEffectDealDamage.DamageContext damageContext)
         {
             if (TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComponent))
             {
                 var deathTask = new PFGame.AI.DeathTask(GetComponent<PFCharacter>());
                 taskComponent.SetNewTask(deathTask);
             }
-            
-            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
-            encounterManager.RemoveParticipant(this);
+            // maybe apply dead status effect here if we want to keep the body around
            
         }
 

@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using PFGame.Character;
+using PFGame.Combat;
 
 namespace PFGame.AI
 {
@@ -23,7 +24,8 @@ namespace PFGame.AI
             base.OnEnter();
             _animatorComponent.TriggerDeath();
             
-
+            GameEncounterManager encounterManager = GameManagerMap.GetManager<GameEncounterManager>();
+            encounterManager.RemoveParticipant(GetCharacter());
         }
         
         

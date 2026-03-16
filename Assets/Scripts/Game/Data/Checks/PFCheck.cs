@@ -216,4 +216,23 @@ namespace PFGame.Data
             }
         }
     }
+    
+    public class FlatCheckMaker
+    {
+        int _flatDC;
+        CheckResult _result;
+        public CheckResult Result => _result;
+        public FlatCheckMaker(int flatDC)
+        {
+            _flatDC = flatDC;
+        }
+
+        public void MakeCheck()
+        {
+            GameDiceManager diceManager = GameManagerMap.GetManager<GameDiceManager>();
+            _result = diceManager.RollCheck(0, (sbyte)_flatDC);
+        }
+        
+        
+    }
 }

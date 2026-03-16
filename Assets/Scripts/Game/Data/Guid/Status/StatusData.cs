@@ -16,6 +16,17 @@ namespace PFGame.Data
         RemoveOnModifierApplied = 1 << 4,
         Invisible = 1 << 5,
     }
+    
+    [Serializable]
+    public struct AppliesConditionData
+    {
+        public StatusSO ConditionRef;
+        public int Rank;
+
+        // can child conditions even have independent durations?
+        //public bool removeWithSelf;
+        //public bool duration;
+    }
 
     public struct StatusData
     {
@@ -24,5 +35,19 @@ namespace PFGame.Data
         public PFModifier[] Modifiers;
         public PFPassive[] PassiveEffects; 
         public GuidObjectRef<ActionSO> ActionImmunity;
+        public int MaxRank;
+        
+        public List<AppliesConditionData> _appliesConditions;
+
+        public List<AppliesConditionData> AppliesConditions
+        {
+            get
+            {
+                _appliesConditions ??= new List<AppliesConditionData>();
+                return _appliesConditions;
+            }
+        }
+        
+        
     }
 }

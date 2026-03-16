@@ -27,6 +27,22 @@ MonoBehaviour:
     m_Key: Off_Guard
     m_Metadata:
       m_Items: []
+  - m_Id: 18286285437673472
+    m_Key: Dying
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18286289950744576
+    m_Key: Wounded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18286300356812800
+    m_Key: Unconscious
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18286302357495808
+    m_Key: Blinded
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -3,30 +3,37 @@ using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
 using PFGame.Debug;
+using Sirenix.OdinInspector.Editor;
 using PFGame.Passive;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Unity.Collections.LowLevel.Unsafe;
+using Unity.Entities.UniversalDelegates;
 using UnityEngine;
 
 namespace PFGame.Status
 {
+    public interface IStatusSource
+    {
+        
+    }
     [Flags]
     public enum StatusInstanceFlags : byte
     {
         None = 0,
-        Forced = 1 << 0,
+        Forced
     }
 
-    public struct Status
+    public struct Status : IStatusSource
     {
+
         public Guid StatusGuid;
         public ulong StatusInstanceID;
         public StatusInstanceFlags InstanceFlags;
         public PFDuration Duration;
-        public PFCharacter Source;
+        public IStatusSource Source;
         public byte StatusRank;
     }
 
@@ -57,7 +64,7 @@ namespace PFGame.Status
             }
         }
 
-        public bool IsImmuneToActionFromSource(Guid action, PFCharacter source)
+        public bool IsImmuneToActionFromSource(Guid action, IStatusSource source)
         {
             foreach(Status status in _statuses)
             {
@@ -73,7 +80,7 @@ namespace PFGame.Status
 
             return false;
         }
-        public ulong AddStatus(Guid statusGuid, PFCharacter source, PFDuration duration, byte rank = 1)
+        public ulong AddStatus(Guid statusGuid, IStatusSource source, PFDuration duration, byte rank = 1)
         {
             ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out bool success);
             if (!success)
@@ -87,15 +94,17 @@ namespace PFGame.Status
 
             STATUS_ID_COUNTER = (STATUS_ID_COUNTER + 1) == 0 ? 1 : STATUS_ID_COUNTER + 1;
             ulong statusInstanceID = STATUS_ID_COUNTER;
-
-            _statuses.Add(new Status
+            
+            var newStatus = new Status
             {
                 StatusGuid = statusGuid,
                 StatusInstanceID = statusInstanceID,
                 Duration = duration,
                 Source = source,
                 StatusRank = rank
-            });
+            };
+            
+            _statuses.Add(newStatus);
 
             if (_statusCount.ContainsKey(statusGuid))
             {
@@ -115,8 +124,40 @@ namespace PFGame.Status
                 _statusCount.Add(statusGuid, 1);
             }
 
-            TrySpawnStatusText(in statusData, rank);
+            TrySpawnStatusAddedText(in statusData, rank);
+            // add children
+
+            if (statusData._appliesConditions != null)
+            {
+                foreach (AppliesConditionData childCondition in statusData._appliesConditions)
+                {
+                    AddStatus(childCondition.ConditionRef.Guid.SysGuid, newStatus, new PFDuration(), (byte)childCondition.Rank);
+                }
+            }
             return statusInstanceID;
+        }
+        
+        public void ModifyStatusRank(Guid statusGuid, int increaseAmount)
+        {   
+            // if it doesn't exist do nothing
+            if (!_statusCount.ContainsKey(statusGuid) || _statusCount[statusGuid] == 0) return;
+            ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out bool success);
+            for (int i = 0; i < _statuses.Count; ++i)
+            {
+                Status status = _statuses[i];
+                if (status.StatusGuid == statusGuid)
+                {
+                    
+                    status.StatusRank = (byte)Math.Clamp(increaseAmount + status.StatusRank, 0, statusData.MaxRank)  ;
+                    _statuses[i] = status;
+                    if (status.StatusRank == 0)
+                    {
+                        RemoveStatus(statusGuid);
+                    }
+                    
+                    break;
+                }
+            }
         }
 
         public void RemoveStatus(Guid statusGuid)
@@ -131,6 +172,7 @@ namespace PFGame.Status
                 // Ignore forced statuses - they must be removed by whatever system manages them (e.g. passives)
                 if(status.StatusGuid == statusGuid && !status.InstanceFlags.HasFlag(StatusInstanceFlags.Forced))
                 {
+                    
                     RemoveStatusAtIndex(i, statusGuid);
                     --i;
                 }
@@ -155,6 +197,14 @@ namespace PFGame.Status
             return _statusCount.ContainsKey(statusID);
         }
 
+        public void ApplyChildrenStatus(IStatusSource statusAsSource)
+        {
+            // what happens if the child status already exists on the character?
+            // keep both and only have 1 be effective?
+    
+
+        }
+
         void OnTurnEnded()
         {
             for(int i = 0; i < _statuses.Count; ++i)
@@ -173,15 +223,12 @@ namespace PFGame.Status
 
                 Status newStatus = status;
                 newStatus.StatusRank -= 1;
-
+                _statuses[i] = newStatus;
                 if(newStatus.StatusRank == 0)
                 {
                     RemoveStatus(newStatus.StatusGuid);
                 }
-                else
-                {
-                    _statuses[i] = newStatus;
-                }
+
                 
             }
         }
@@ -202,6 +249,9 @@ namespace PFGame.Status
 
         void RemoveStatusAtIndex(int removeIndex, Guid statusGuid)
         {
+            var statusToRemove = _statuses[removeIndex];
+             ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.TryGetGuidObject(statusGuid, out bool success);
+            TrySpawnStatusRemovedText(statusData, statusToRemove.StatusRank );
             _statuses.RemoveAt(removeIndex);
 
             if(_statusCount.ContainsKey(statusGuid))
@@ -211,14 +261,20 @@ namespace PFGame.Status
                 {
                     _statusCount.Remove(statusGuid);
 
-                    ref readonly StatusData statusData = ref GuidManagerMap.StatusManager.GetGuidObject(statusGuid);
-
                     // Now the status is gone, remove all passives it added
                     if(statusData.PassiveEffects != null)
                     {
                         foreach(PFPassive passive in statusData.PassiveEffects)
                         {
                             _character.PassiveComponent.RemovePassive(passive);
+                        }
+                    }
+                    // and all children statuses as well
+                    if (statusData._appliesConditions != null)
+                    {
+                        foreach (AppliesConditionData childCondition in statusData._appliesConditions)
+                        {
+                            RemoveStatus(childCondition.ConditionRef.Guid.SysGuid);
                         }
                     }
                 }
@@ -229,7 +285,7 @@ namespace PFGame.Status
             }
         }
 
-        void TrySpawnStatusText(in StatusData statusData, byte rank)
+        void TrySpawnStatusAddedText(in StatusData statusData, byte rank)
         {
             if (statusData.Name == null)
                 return;
@@ -239,6 +295,33 @@ namespace PFGame.Status
 
             GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
             globalPopups.InfoText.Spawn(_character.GetPosAtTopOfCharacter(), CalculateStatusString(statusData, rank), transform);
+        }
+
+        void TrySpawnStatusRemovedText(in StatusData statusData, byte rank)
+        {
+            if (statusData.Name == null)
+                return;
+
+            if (statusData.Flags.HasFlag(StatusFlags.Invisible))
+                return;
+
+            GlobalPopups globalPopups = GlobalSOManager.GetGlobalSO<GlobalPopups>();
+            globalPopups.InfoText.Spawn(_character.GetPosAtTopOfCharacter(), CalculateStatusString(statusData, rank), transform);
+        }
+
+        public int GetRankForStatus(Guid statusGuid)
+        {
+            int rank = 0;
+            foreach(Status status in _statuses)
+            {
+                if(status.StatusGuid == statusGuid)
+                {
+                    rank = status.StatusRank;
+                    break;
+                }
+            }
+
+            return rank;
         }
     }
 }

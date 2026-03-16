@@ -8,9 +8,12 @@ using PFGame.Debug;
 using PFGame.Weapon;
 using System;
 using System.Collections.Generic;
+using PFGame.Combat;
+using PFGame.Health;
+using PFGame.Status;
 using UnityEngine;
 
-namespace PFGame.Character
+namespace PFGame.Character 
 {
     public enum PFProficiencyRank : sbyte
     {
@@ -40,7 +43,9 @@ namespace PFGame.Character
         PFHeroData _heroData;
 
         List<CharacterAction> _actionBarList = new List<CharacterAction>(10);
-
+        
+        
+        
         protected override void Awake()
         {
             Unity.Assertions.Assert.IsNotNull(HeroInitData, string.Format("PFHero::Awake - Hero {0} has null init data!", gameObject.name));
@@ -125,6 +130,7 @@ namespace PFGame.Character
                 }
             }
         }
+        
 
         public sbyte GetAttributeModifier(PFAttribute abilityScore)
         {
@@ -187,7 +193,7 @@ namespace PFGame.Character
 
         static PFAttribute GetAttributeForProficiency(PFProficiency proficiency)
         {
-            switch(proficiency)
+            switch (proficiency)
             {
                 case PFProficiency.SimpleWeapons:
                 case PFProficiency.MartialWeapons:
@@ -229,9 +235,26 @@ namespace PFGame.Character
                     return PFAttribute.Charisma;
 
                 default:
-                    GameLogger.LogWarning("PFHero::GetAttributeForProficiency - Could not find attribute for given proficiency");
+                    GameLogger.LogWarning(
+                        "PFHero::GetAttributeForProficiency - Could not find attribute for given proficiency");
                     return PFAttribute.Intelligence;
             }
         }
+
+        protected override void OnHealthDepleted(PFEffectDealDamage.DamageContext damageContext)
+        {
+            // Start hero dying task
+            if (TryGetComponent<PFTaskComponent>(out PFTaskComponent taskComponent))
+            {
+                var damageTaskParams = new PFGame.AI.DyingTaskParams()
+                {
+                    KillingHitDamageContext = damageContext
+                };
+                var dyingTask = new PFGame.AI.DyingTask(damageTaskParams,GetComponent<PFCharacter>());
+                taskComponent.SetNewTask(dyingTask);
+                
+            }
+        }
+        
     }
 }

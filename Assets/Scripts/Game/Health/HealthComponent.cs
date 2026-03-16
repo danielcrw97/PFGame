@@ -1,5 +1,10 @@
 ﻿using PFGame.Character;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using PFGame.Data;
 using UnityEngine;
 
 namespace PFGame.Health
@@ -14,7 +19,9 @@ namespace PFGame.Health
 
         bool _isDead;
 
-        public event Action E_HealthDepleted;
+        public event Action<PFDamageEffect.DamageContext> E_HealthDepleted;
+        public event Action<PFDamageEffect.DamageContext> E_DamageDealt;
+        
 
         void Awake()
         {
@@ -29,22 +36,24 @@ namespace PFGame.Health
             _isDead = false;
         }
 
-        public void DealDamage(short damage, DamageType damageType, DamageFlags flags)
+        public void DealDamage(PFDamageEffect.DamageContext damageContext)
         {
-            if (damage < 0)
+            if (damageContext.DamageAmount < 0)
                 return;
             var previousHealth = _currentHealth;
-            _currentHealth = (short)Mathf.Max(_currentHealth - damage, 0);
-            
+            _currentHealth -= (short)damageContext.DamageAmount;
+            E_DamageDealt?.Invoke(damageContext);
             if (previousHealth > 0 && _currentHealth <= 0)
             {
-                if(!_characterComp.IsHero())
-                {
-                    _isDead = true;
-                }
-
-                E_HealthDepleted?.Invoke();
+                E_HealthDepleted?.Invoke(damageContext);
             }
+            
+            if (_currentHealth <= 0)
+            {
+                _currentHealth = 0;
+            }
+            
+            
         }
 
         public void Heal(short health)
@@ -54,6 +63,8 @@ namespace PFGame.Health
 
             _currentHealth += health;
         }
+
+   
 
         public bool IsDead()
         {
