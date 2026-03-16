@@ -78,7 +78,7 @@ MonoBehaviour:
       Data: 25
     - Name: Perception
       Entry: 3
-      Data: 0
+      Data: 15
     - Name: FortSave
       Entry: 3
       Data: 0
@@ -123,7 +123,7 @@ MonoBehaviour:
       Data: 
     - Name: 
       Entry: 12
-      Data: 3
+      Data: 4
     - Name: 
       Entry: 7
       Data: 
@@ -161,6 +161,18 @@ MonoBehaviour:
       Entry: 8
       Data: 
     - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 3
+      Data: 25
+    - Name: $v
+      Entry: 3
+      Data: 8
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
       Entry: 13
       Data: 
     - Name: 
@@ -183,7 +195,7 @@ MonoBehaviour:
       Data: 0
     - Name: Wisdom
       Entry: 3
-      Data: 0
+      Data: 4
     - Name: Charisma
       Entry: 3
       Data: 1
