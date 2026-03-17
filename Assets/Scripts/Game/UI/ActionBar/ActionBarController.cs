@@ -127,5 +127,10 @@ namespace PFGame.UI.Controller
             PlayerSelectDirectionState selectDirectionState = new PlayerSelectDirectionState(selectDirectionParams);
             playerManager.SetPlayerState(selectDirectionState);
         }
+
+        void StartSelfSelect(CharacterAction action, in ActionData actionData)
+        {
+
+        }
     }
 }

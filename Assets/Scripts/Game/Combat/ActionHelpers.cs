@@ -213,10 +213,11 @@ namespace PFGame.Combat
         {
             invalidTargetOutput = new InvalidActionOutput();
 
-            // Cannot self target with hostile actions
-            if(actionData.Traits.HasFlag(ActionTraits.Hostile) && source == target.CharacterTarget)
+            // Check we can target ourself
+            if(source == target.CharacterTarget && !CanTargetSelf(source, characterAction, in actionData, flags))
             {
                 invalidTargetOutput.Reason = InvalidTargetReason.IsSelf;
+                invalidTargetOutput.Inverse = true;
                 return false;
             }
 
@@ -325,6 +326,16 @@ namespace PFGame.Combat
                     GameLogger.LogWarning(string.Format("Could not get invalid target reason string for reason {0}", invalidReason.ToString()));
                     return "";
             }
+        }
+
+        static bool CanTargetSelf(PFCharacter source, CharacterAction characterAction, in ActionData actionData, ActionHelperFlags flags)
+        {
+            if (actionData.Traits.HasFlag(ActionTraits.Hostile))
+            {
+                return false;
+            }
+
+            return true;
         }
     }
 }

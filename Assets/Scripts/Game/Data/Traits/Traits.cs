@@ -33,6 +33,7 @@ namespace PFGame.Data
         Mental = 1 << 7,
         Hostile = 1 << 8,
         Manipulate = 1 << 9,
+        Move = 1 << 10,
     }
 
     [System.Flags]
