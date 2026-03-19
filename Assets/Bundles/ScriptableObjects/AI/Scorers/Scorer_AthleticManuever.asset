@@ -48,16 +48,16 @@ MonoBehaviour:
       Data: 1
     - Name: m_Time
       Entry: 4
-      Data: -0.0006790161
+      Data: 0
     - Name: m_Value
       Entry: 4
-      Data: 0.977816
+      Data: 0
     - Name: m_InTangent
       Entry: 4
-      Data: 0.02216896
+      Data: 0
     - Name: m_OutTangent
       Entry: 4
-      Data: 0.02216896
+      Data: 0
     - Name: m_TangentMode
       Entry: 3
       Data: 34
@@ -84,13 +84,13 @@ MonoBehaviour:
       Data: 1
     - Name: m_Value
       Entry: 4
-      Data: 1
+      Data: 0
     - Name: m_InTangent
       Entry: 4
-      Data: 0.02216896
+      Data: 0
     - Name: m_OutTangent
       Entry: 4
-      Data: 0.02216896
+      Data: 0
     - Name: m_TangentMode
       Entry: 3
       Data: 34
@@ -144,16 +144,16 @@ MonoBehaviour:
       Data: 1
     - Name: m_Time
       Entry: 4
-      Data: 0.00999832153
+      Data: 0
     - Name: m_Value
       Entry: 4
-      Data: 0.9204407
+      Data: 0.1
     - Name: m_InTangent
       Entry: 4
-      Data: 0.08036282
+      Data: 0.9
     - Name: m_OutTangent
       Entry: 4
-      Data: 0.08036282
+      Data: 0.9
     - Name: m_TangentMode
       Entry: 3
       Data: 34
@@ -183,10 +183,10 @@ MonoBehaviour:
       Data: 1
     - Name: m_InTangent
       Entry: 4
-      Data: 0.08036282
+      Data: 0.9
     - Name: m_OutTangent
       Entry: 4
-      Data: 0.08036282
+      Data: 0.9
     - Name: m_TangentMode
       Entry: 3
       Data: 34

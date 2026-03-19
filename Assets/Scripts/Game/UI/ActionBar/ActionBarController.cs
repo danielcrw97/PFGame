@@ -1,12 +1,11 @@
 using Assets.Scripts.Game.Player.State;
-using NUnit.Framework;
+using PFGame.AI;
 using PFGame.Character;
 using PFGame.Combat;
 using PFGame.Data;
 using PFGame.Party;
 using PFGame.Player;
 using PFGame.UI.View;
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -81,6 +80,10 @@ namespace PFGame.UI.Controller
                     StartDirectionalTargetSelect(action, in actionData);
                     break;
 
+                case SelectionType.Self:
+                    StartSelfSelect(action, in actionData);
+                    break;
+
                 default:
                     break;
             }
@@ -130,7 +133,20 @@ namespace PFGame.UI.Controller
 
         void StartSelfSelect(CharacterAction action, in ActionData actionData)
         {
+            ActionTaskParams taskParams = new ActionTaskParams
+            {
+                CharacterAction = action,
+                ActionContext = new PFActionContext
+                {
+                    Source = _currentHero,
+                    MainTarget = new PFTarget(_currentHero),
+                },
+            };
 
+            _currentHero.TaskComponent.SetNewTask(new PerformActionTask(_currentHero, taskParams));
+
+            GamePlayerManager playerManager = GameManagerMap.GetManager<GamePlayerManager>();
+            playerManager.SetPlayerState(new PlayerWaitForActionState(_currentHero));
         }
     }
 }

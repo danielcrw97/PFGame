@@ -39,6 +39,10 @@ MonoBehaviour:
     m_Key: Demoralize
     m_Metadata:
       m_Items: []
+  - m_Id: 33979751918985216
+    m_Key: Stand_Up
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

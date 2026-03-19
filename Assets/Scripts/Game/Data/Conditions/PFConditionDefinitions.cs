@@ -1,5 +1,7 @@
 ﻿using PFGame.Character;
 using PFGame.Combat;
+using PFGame.Status;
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 namespace PFGame.Data
@@ -54,6 +56,27 @@ namespace PFGame.Data
         protected override InvalidTargetReason GetInvalidReason()
         {
             return InvalidTargetReason.IsEnemy;
+        }
+    }
+
+    public class PFConditionHasStatus : PFCondition
+    {
+        public GuidObjectRef<StatusSO> StatusGuidRef;
+        protected override bool EvaluateInternal(ConditionContext context, ref ConditionOutput output)
+        {
+            if (!context.Target.CharacterTarget)
+                return false;
+
+            PFStatusComponent statusComponent = context.Target.CharacterTarget.StatusComponent;
+            if (!statusComponent)
+                return false;
+
+            return statusComponent.HasStatus(StatusGuidRef.GetGuid());
+        }
+
+        protected override InvalidTargetReason GetInvalidReason()
+        {
+            return InvalidTargetReason.HasStatus;
         }
     }
 }

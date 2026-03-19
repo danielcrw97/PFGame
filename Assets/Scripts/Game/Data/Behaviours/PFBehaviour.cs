@@ -111,6 +111,7 @@ namespace PFGame.Data
         public AssetReferenceT<AnimationClip> AnimClip;
         public AbilityAnimationType AnimationType;
         public VFXSpawnInfo AbilityVFX;
+        public AbilityFlags AbilityFlags;
 
         public override BaseTask CreateTaskFromBehaviour(in PFActionContext context, Guid actionGuid)
         {
@@ -123,6 +124,7 @@ namespace PFGame.Data
                 AbilityAnim = AnimClip,
                 AbilityVFX = AbilityVFX,
                 BasicDamage = BasicDamage,
+                Flags = AbilityFlags,
             };
 
             return new AbilityTask(context.Source, abilityParams, context);

@@ -34,6 +34,10 @@ MonoBehaviour:
     m_Localized: Trip
     m_Metadata:
       m_Items: []
+  - m_Id: 33979751918985216
+    m_Localized: Stand
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

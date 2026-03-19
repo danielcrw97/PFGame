@@ -1,7 +1,5 @@
 using Cysharp.Threading.Tasks;
 using Pathfinding;
-using Pathfinding.Pooling;
-using UnityEditor;
 using UnityEngine;
 
 namespace PFGame

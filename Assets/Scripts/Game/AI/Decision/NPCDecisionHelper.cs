@@ -182,6 +182,10 @@ namespace PFGame.AI
                     CalculateValidTargets_SingleTarget(charAction, actionData);
                     return;
 
+                case SelectionType.Self:
+                    _actionTargets.Add(new PFTarget(_source));
+                    return;
+
                 default:
                     Unity.Assertions.Assert.IsTrue(false, string.Format("NPCDecisionHelper::CalculateValidTargetsForAction - Selection type {0} not handled", actionData.SelectionType.ToString()));
                     return;

@@ -1,8 +1,3 @@
-using System;
-using Unity.Collections;
-using UnityEditor.ShaderKeywordFilter;
-using UnityEngine;
-using UnityEngine.AddressableAssets;
 using UnityEngine.Localization;
 
 namespace PFGame.Character

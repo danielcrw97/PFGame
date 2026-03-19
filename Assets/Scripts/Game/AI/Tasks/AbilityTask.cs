@@ -12,6 +12,13 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace PFGame.AI
 {
+    [Flags]
+    public enum AbilityFlags : byte
+    {
+        None = 0,
+        TriggerInstantly = 1 << 0,
+    }
+
     public enum AbilityAnimationType
     {
         Ability,
@@ -25,6 +32,7 @@ namespace PFGame.AI
         public PFCheck AbilityCheck;
         public EffectBlock EffectBlock;
         public DamageRoll[] BasicDamage;
+        public AbilityFlags Flags;
 
         public AbilityAnimationType AbilityAnimType;
         public AssetReferenceT<AnimationClip> AbilityAnim;
@@ -88,6 +96,13 @@ namespace PFGame.AI
                 }
                 _actionContext.BasicDamageResults = _basicDamageResult;
 
+            }
+
+            if(_abilityParams.Flags.HasFlag(AbilityFlags.TriggerInstantly))
+            {
+                ApplyOutcome();
+                QuitState();
+                return;
             }
 
             if(_abilityParams.AbilityAnim != null && !string.IsNullOrEmpty(_abilityParams.AbilityAnim.AssetGUID))

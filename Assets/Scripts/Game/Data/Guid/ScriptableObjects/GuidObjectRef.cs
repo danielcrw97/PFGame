@@ -1,7 +1,6 @@
 ﻿using Library;
 using Sirenix.OdinInspector;
 using System;
-using UnityEditor;
 using UnityEngine;
 
 namespace PFGame.Data
@@ -49,11 +48,11 @@ namespace PFGame.Data
             if (SysGuid == SGuid.NullGuid)
                 return null;
 
-            string[] guids = AssetDatabase.FindAssets($"t:{typeof(T).Name}");
+            string[] guids = UnityEditor.AssetDatabase.FindAssets($"t:{typeof(T).Name}");
             foreach (string guid in guids)
             {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
-                GuidObjectSO asset = (GuidObjectSO)AssetDatabase.LoadAssetAtPath<T>(path);
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+                GuidObjectSO asset = (GuidObjectSO)UnityEditor.AssetDatabase.LoadAssetAtPath<T>(path);
                 if (asset != null && asset.Guid == SysGuid)
                     return (T)asset;
             }

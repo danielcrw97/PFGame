@@ -18,7 +18,8 @@ namespace PFGame.Data
         Cone,
         Line,
         Burst,
-        Emanation
+        Emanation,
+        Self
     }
 
     [Flags]

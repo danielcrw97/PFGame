@@ -1,14 +1,8 @@
 ﻿using PFGame.AI;
 using PFGame.Character;
-using PFGame.Combat;
 using PFGame.Data;
-using PFGame.Debug;
 using PFGame.Player;
-using System;
 using System.Collections.Generic;
-using System.Text;
-using UnityEditor.Timeline.Actions;
-using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Assets.Scripts.Game.Player.State

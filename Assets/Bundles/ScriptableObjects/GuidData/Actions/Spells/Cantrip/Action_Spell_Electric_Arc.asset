@@ -459,6 +459,9 @@ MonoBehaviour:
     - Name: 
       Entry: 8
       Data: 
+    - Name: AbilityFlags
+      Entry: 3
+      Data: 0
     - Name: 
       Entry: 8
       Data: 

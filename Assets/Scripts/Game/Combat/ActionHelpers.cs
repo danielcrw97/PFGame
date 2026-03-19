@@ -30,6 +30,7 @@ namespace PFGame.Combat
         LineOfSight,
         NoPath,
         NotEnoughActions,
+        HasStatus
     }
 
     public struct InvalidActionOutput
@@ -184,6 +185,12 @@ namespace PFGame.Combat
                 return false;
             }
 
+            // If this action is a self action, the self must be a valid target
+            if(actionData.SelectionType == SelectionType.Self && !IsCharacterValidActionTarget(source, source, characterAction, in actionData, ActionHelperFlags.IgnoreRange | ActionHelperFlags.IgnoreLoS, out InvalidActionOutput invalidOutput))
+            {
+                return false;
+            }
+
             return true;
         }
 
@@ -321,6 +328,9 @@ namespace PFGame.Combat
 
                 case InvalidTargetReason.NotEnoughActions:
                     return "Not enough actions";
+
+                case InvalidTargetReason.HasStatus:
+                    return inverse ? "Has status" : "Does not have status";
 
                 default:
                     GameLogger.LogWarning(string.Format("Could not get invalid target reason string for reason {0}", invalidReason.ToString()));
